@@ -80,6 +80,7 @@ class Application(wx.App):
     def switch_frontend(self, key, initial=False):
         if self.frontend and self.frontend.key == key:
             return
+        window_open = any(window.IsShown() for window in wx.GetTopLevelWindows() if not isinstance(window, wx.Dialog))
         if self.frontend:
             self.frontend.stop()
         self.frontend = self.frontend_classes[key](self)
@@ -87,6 +88,8 @@ class Application(wx.App):
             self.settings.last_frontend = key
             self.settings.save()
         self.frontend.start(initial=initial)
+        if window_open and not initial:
+            self.frontend.show_main_window()
         self.update_dock_icon()
 
     def update_dock_icon(self):
