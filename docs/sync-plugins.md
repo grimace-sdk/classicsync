@@ -246,6 +246,17 @@ giraffe = "classicsync_giraffe:GiraffeScores"
 
 A later conduit with the same name replaces an earlier one, so a plugin can replace a built-in.
 
+## File conversion formats
+
+A plugin can add file formats to `classicsync convert` and the File Conversion settings. Export `CONVERSION_FORMATS`, a list of `classicsync.convert.Format`, and optionally `DESKTOP_DEFAULTS` and `DEVICE_DEFAULTS` (source format name to default target), from a `.py` plugin file or a module named by the `classicsync.converters` entry point group:
+
+```toml
+[project.entry-points."classicsync.converters"]
+cmf = "classicsync_cmf.formats"
+```
+
+`Format(name, kind, extensions, description, device, reader, writer, writer_options=(), sniff=None)`: formats convert within the same `kind`; `device` marks the handheld side; `reader(data, report, **options)` returns a model that the target's `writer(model, report, **options)` turns into bytes; `sniff(data)` recognises the format by content. [classicsync-cmf](https://github.com/grimace-sdk/classicsync-cmf) adds CASIO Movie Format video this way.
+
 ## From the GUI
 
 ```python
