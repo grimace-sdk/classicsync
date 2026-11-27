@@ -52,6 +52,8 @@ async def command_palm_backup(arguments):
         await client.end_of_sync()
     for name, count in result.written:
         print(_("backed up {name} ({count} entries)").format(name=name, count=count))
+    for name, reason in result.failed:
+        print(_("could not back up {name}: {reason}").format(name=name, reason=reason))
     print(_("{written} written, {unchanged} unchanged, {skipped} not backed up").format(
         written=len(result.written), unchanged=len(result.unchanged), skipped=len(result.skipped)))
 

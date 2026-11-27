@@ -99,8 +99,8 @@ class BackupConduit(FreeformConduit):
         if context.dry_run:
             return
         result = await backup_handheld(context.client, context.folder / BACKUP_FOLDER)
-        if result.written:
-            context.log(_("Backed up {count} databases").format(count=len(result.written)))
+        for name, reason in result.failed:
+            context.log(_("Could not back up {name}: {reason}").format(name=name, reason=reason))
 
 
 CONDUITS = [AddressConduit, DatebookConduit, ToDoConduit, MemoConduit, BackupConduit]

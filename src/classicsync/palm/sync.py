@@ -1,5 +1,6 @@
 from datetime import datetime, timezone
 
+from ..sync.device import DeviceSourceError
 from ..sync.engine import synchronize
 from ..sync.objects import DeviceInfo
 from ..sync.plugins import discover_plugins, conduits_from_sources, providers_from_sources
@@ -73,7 +74,7 @@ async def synchronize_handheld(client, partnership, pc_id, options=None, progres
                 on_conduit(conduit)
             try:
                 await conduit.run(context)
-            except (OSError, ValueError, ConnectionError) as error:
+            except (OSError, ValueError, ConnectionError, DeviceSourceError) as error:
                 report.errors.append(f"{conduit.display_name}: {error}")
     if not options.dry_run:
         await set_user(client, user.name or partnership.name, pc_id, user_id=partnership.partner_id)

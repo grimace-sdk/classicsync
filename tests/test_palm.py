@@ -292,3 +292,31 @@ def test_set_user_keeps_an_existing_id_and_records_the_pc(run):
     assert 0x100 <= user_id <= 0x7FFF
     assert request[:4] == bytes.fromhex("1101201b") and request[4:16] == struct.pack(">III", user_id, 0, 0x1234)
     assert request[24:] == bytes.fromhex("ff05") + b"Phil\0"
+
+
+def test_backup_skips_databases_that_cannot_be_opened(run, tmp_path):
+    entries = database_entry("Locked", "DATA", "Lock", 0x0008, 0) + database_entry("MemoDB", "DATA", "memo", 0x0008, 1)
+
+    def open_database(payload):
+        if b"Locked" in payload:
+            return bytes.fromhex("9700000a")
+        return bytes.fromhex("97010000200101")
+
+    handheld = FakeHandheld(m500_replies())
+    handheld.replies.update({
+        0x16: database_list_reply(entries, 2, 1, False),
+        0x17: open_database,
+        0x2B: bytes.fromhex("ab01000020020000"),
+        0x1B: bytes.fromhex("9b000005"),
+        0x1D: bytes.fromhex("9d000005"),
+        0x19: bytes.fromhex("99000000"),
+    })
+
+    async def scenario():
+        link = NetSyncLink(handheld)
+        await link.accept()
+        return await backup_handheld(DlpClient(link), tmp_path)
+
+    result = run(scenario)
+    assert result.written == [("MemoDB.PDB", 0)]
+    assert result.failed == [("Locked", "open_db 'Locked': cant open")]

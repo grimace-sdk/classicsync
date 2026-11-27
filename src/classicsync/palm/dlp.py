@@ -116,14 +116,15 @@ class DlpStatus(IntEnum):
 
 
 class DlpError(DeviceSourceError):
-    def __init__(self, command, status):
+    def __init__(self, command, status, subject=""):
         self.command = command
         self.status = status
         try:
             name = DlpStatus(status).name.lower().replace("_", " ")
         except ValueError:
             name = f"error {status:#x}"
-        super().__init__(f"{DlpCommand(command).name.lower()}: {name}")
+        target = f" {subject}" if subject else ""
+        super().__init__(f"{DlpCommand(command).name.lower()}{target}: {name}")
 
 
 def encode_argument(index, data, short=False):
@@ -317,7 +318,10 @@ class DlpClient:
         await self.call(DlpCommand.END_OF_SYNC, struct.pack(">H", status))
 
     async def open_database(self, name, mode=OPEN_READ | OPEN_SECRET, card=0):
-        arguments = await self.call(DlpCommand.OPEN_DB, struct.pack(">BB", card, mode) + name.encode("latin-1") + b"\0")
+        try:
+            arguments = await self.call(DlpCommand.OPEN_DB, struct.pack(">BB", card, mode) + name.encode("latin-1") + b"\0")
+        except DlpError as error:
+            raise DlpError(error.command, error.status, repr(name)) from None
         return arguments[FIRST_ARGUMENT][0]
 
     async def close_database(self, handle, update_backup_date=False):

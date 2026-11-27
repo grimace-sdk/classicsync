@@ -15,6 +15,7 @@ class BackupResult:
     written: list = field(default_factory=list)
     unchanged: list = field(default_factory=list)
     skipped: list = field(default_factory=list)
+    failed: list = field(default_factory=list)
 
 
 def backup_file_name(database):
@@ -81,7 +82,11 @@ async def backup_handheld(client, folder, everything=False, progress=None):
             continue
         if progress:
             progress(info.name)
-        database = await read_database(client, info)
+        try:
+            database = await read_database(client, info)
+        except DlpError as error:
+            result.failed.append((info.name, str(error)))
+            continue
         path.write_bytes(write_pdb(database))
         result.written.append((path.name, len(database.resources if database.is_resource else database.records)))
     return result
