@@ -29,15 +29,15 @@ def provider_source(class_name, provider_name, extra=""):
             f"{extra}")
 
 
-def build_wheel(directory, name, version, provider_name, requires=(), tag="py3-none-any"):
+def build_wheel(directory, name, version, provider_name, requires=(), tag="py3-none-any", module_source=None, entry_points=None):
     module = name.replace("-", "_")
     dist_info = f"{module}-{version}.dist-info"
     metadata = f"Metadata-Version: 2.1\nName: {name}\nVersion: {version}\n" + "".join(f"Requires-Dist: {item}\n" for item in requires)
     files = {
-        f"{module}.py": provider_source("WheelProvider", provider_name),
+        f"{module}.py": module_source or provider_source("WheelProvider", provider_name),
         f"{dist_info}/METADATA": metadata,
         f"{dist_info}/WHEEL": f"Wheel-Version: 1.0\nGenerator: test\nRoot-Is-Purelib: true\nTag: {tag}\n",
-        f"{dist_info}/entry_points.txt": f"[classicsync.sync_providers]\n{provider_name} = {module}:WheelProvider\n",
+        f"{dist_info}/entry_points.txt": entry_points or f"[classicsync.sync_providers]\n{provider_name} = {module}:WheelProvider\n",
     }
     encoded = {path: text.encode() for path, text in files.items()}
     record = "".join(f"{path},{record_hash(data)},{len(data)}\n" for path, data in encoded.items()) + f"{dist_info}/RECORD,,\n"
@@ -260,3 +260,15 @@ def test_conversion_plugins_add_formats(tmp_path, monkeypatch):
     assert registry.format_for_extension(".SHOUT") == "shout" and registry.sniff_format(b"!Hello") == "shout"
     assert registry.convert(b"!Hello").data == b"!hello"
     assert registry.convert(b"Hello", "quiet").data == b"HELLO"
+
+
+def test_converter_only_wheel_installs(plugin_home, tmp_path, no_installer):
+    from classicsync.sync.plugins import discover_plugins
+    source = ("from classicsync.convert import Format\n"
+              "CONVERSION_FORMATS = [Format('whisper', 'loudness', ('.whisper',), 'Whisper', True, None, None)]\n")
+    wheel = build_wheel(tmp_path, "whisper-plugin", "1.0", "whisper", module_source=source,
+                        entry_points="[classicsync.converters]\nwhisper = whisper_plugin\n")
+    entries = install_plugin(str(wheel))
+    assert [entry.name for entry in entries] == ["whisper-plugin"]
+    converters = [module for found in discover_plugins() for module in found.converters]
+    assert [format.name for module in converters for format in module.CONVERSION_FORMATS] == ["whisper"]
