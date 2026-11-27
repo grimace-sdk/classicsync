@@ -3,7 +3,7 @@ from pathlib import Path
 import wx
 
 from .... import __version__
-from ....i18n import _
+from ....i18n import N_, _
 from ....install import InstallError, install_file
 from ....pcconnect.nand import dump_nand
 from ...branding import about_headline, casio_disclaimer, rebrand, title
@@ -22,6 +22,12 @@ STARTER_MODULE = "PCLSTART.exe"
 TOOLBAR_SIZE = 48
 TOOLBAR_COUNT = 3
 BACKUP_NAME = "BE-300 backup.bin"
+SYNCHRONIZE_UNAVAILABLE = N_("ClassicSync cannot synchronize CASSIOPEIA data yet: the Casio record formats for Addresses, Schedule "
+                             "and To Do are still being worked out.\n\nTo copy files, use Tools > Explore. To install "
+                             "programs, use Tools > Install Application.")
+RESTORE_UNAVAILABLE = N_("ClassicSync cannot restore the CASSIOPEIA yet. Restoring rewrites the whole flash memory in Safe Mode, "
+                         "which needs more testing before it is safe to offer.\n\nBackups made here are kept as complete images "
+                         "for when restore is available.")
 
 ORIGINAL_ID_OFFSET = 30000
 ID_PROPERTIES = 32776 - ORIGINAL_ID_OFFSET
@@ -114,14 +120,10 @@ class MainWindow(wx.Frame):
 
     def update_state(self, state, announcement):
         connected = state == STATE_CONNECTED
-        for identifier in (ID_BACKUP, ID_EXPLORE, ID_INSTALL, ID_PROPERTIES):
+        for identifier in (ID_SYNCHRONIZE, ID_BACKUP, ID_RESTORE, ID_EXPLORE, ID_INSTALL, ID_PROPERTIES):
             self.GetMenuBar().Enable(identifier, connected)
             if self.GetToolBar().FindById(identifier):
                 self.GetToolBar().EnableTool(identifier, connected)
-        for identifier in (ID_SYNCHRONIZE, ID_RESTORE, ID_DATA_SYNC_SETTINGS, ID_FOLDER_SYNC_SETTINGS):
-            self.GetMenuBar().Enable(identifier, False)
-            if self.GetToolBar().FindById(identifier):
-                self.GetToolBar().EnableTool(identifier, False)
         self.listing.DeleteAllItems()
         if connected and announcement is not None:
             rows = list(self.frontend.device_properties(announcement))
@@ -142,6 +144,10 @@ class MainWindow(wx.Frame):
                 dialog.ShowModal()
         elif identifier == ID_BACKUP:
             frontend.back_up(self)
+        elif identifier in (ID_SYNCHRONIZE, ID_DATA_SYNC_SETTINGS, ID_FOLDER_SYNC_SETTINGS):
+            wx.MessageBox(_(SYNCHRONIZE_UNAVAILABLE), TITLE, wx.OK | wx.ICON_INFORMATION, self)
+        elif identifier == ID_RESTORE:
+            wx.MessageBox(_(RESTORE_UNAVAILABLE), TITLE, wx.OK | wx.ICON_INFORMATION, self)
         elif identifier == ID_EXPLORE:
             frontend.show_explore()
         elif identifier == ID_INSTALL:

@@ -20,6 +20,7 @@ log = logging.getLogger("classicsync.sync")
 ENTRY_POINT_GROUP = "classicsync.sync_providers"
 CONDUIT_ENTRY_POINT_GROUP = "classicsync.palm_conduits"
 CONVERTER_ENTRY_POINT_GROUP = "classicsync.converters"
+PLUGIN_ENTRY_POINT_GROUPS = (ENTRY_POINT_GROUP, CONDUIT_ENTRY_POINT_GROUP, CONVERTER_ENTRY_POINT_GROUP)
 LIBRARY_FOLDER = "lib"
 
 ORIGIN_BUILTIN = "built-in"
@@ -114,7 +115,7 @@ def is_inside(path, directory):
 
 def distribution_entry_points(distribution):
     return [entry_point for entry_point in distribution.entry_points
-            if entry_point.group in (ENTRY_POINT_GROUP, CONDUIT_ENTRY_POINT_GROUP, CONVERTER_ENTRY_POINT_GROUP)]
+            if entry_point.group in PLUGIN_ENTRY_POINT_GROUPS]
 
 
 def source_from_distribution(distribution, origin):

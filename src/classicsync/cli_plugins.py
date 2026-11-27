@@ -51,6 +51,11 @@ def print_installed_plugins(sources, manifest):
             if active.get(provider.name) is not provider:
                 line += "  " + _("(replaced by a later plugin)")
             print(line)
+        for conduit in source.conduits:
+            print("  " + _("Palm conduit {name}: {title}").format(name=conduit.name, title=_(conduit.display_name)))
+        for module in source.converters:
+            names = ", ".join(format.name for format in getattr(module, "CONVERSION_FORMATS", ()))
+            print("  " + _("conversion formats: {names}").format(names=names))
         for error in source.errors:
             print("  " + _("failed to load: {error}").format(error=error))
     for name, entry in sorted(manifest.items()):

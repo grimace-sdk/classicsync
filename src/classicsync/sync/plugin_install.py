@@ -18,7 +18,7 @@ from .. import __version__
 from ..i18n import _
 from ..paths import plugins_directory
 from .plugins import (
-    ENTRY_POINT_GROUP, ORIGIN_FILE, ORIGIN_LIBRARY, discover_plugins, distribution_location, is_inside, library_directory,
+    ORIGIN_FILE, ORIGIN_LIBRARY, PLUGIN_ENTRY_POINT_GROUPS, conduits_in_module, discover_plugins, distribution_location, is_inside, library_directory,
     library_tag, load_plugin_module, normalized_name, providers_in_module,
 )
 from .state import read_json, write_json_atomically
@@ -200,7 +200,7 @@ def library_distributions(library):
         name = distribution.metadata["Name"]
         if not name:
             continue
-        entry_points = [entry_point.name for entry_point in distribution.entry_points if entry_point.group == ENTRY_POINT_GROUP]
+        entry_points = [entry_point.name for entry_point in distribution.entry_points if entry_point.group in PLUGIN_ENTRY_POINT_GROUPS]
         found[normalized_name(name)] = LibraryDistribution(name, distribution.version, path, list(distribution.requires or []),
                                                            entry_points)
     return found
@@ -385,7 +385,7 @@ def install_distributions(spec, library, installer, upgrade, known_names=()):
         for distribution in changed:
             remove_distribution(library, distribution)
         raise PluginError(_("{spec} has no {group} entry points, so it is not a classicsync plugin").format(
-            spec=spec, group=ENTRY_POINT_GROUP))
+            spec=spec, group=", ".join(PLUGIN_ENTRY_POINT_GROUPS)))
     return plugins
 
 
@@ -393,10 +393,11 @@ def install_file(path, plugin_directory):
     try:
         module = load_plugin_module(path)
         providers = providers_in_module(module)
+        extras = conduits_in_module(module) or getattr(module, "CONVERSION_FORMATS", None)
     except Exception as error:
         raise PluginError(_("{file} failed to load: {error}").format(file=path.name, error=error)) from error
-    if not providers:
-        raise PluginError(_("{file} defines no sync provider (a Provider subclass with a name)").format(file=path.name))
+    if not providers and not extras:
+        raise PluginError(_("{file} defines no sync provider, Palm conduit or conversion format").format(file=path.name))
     plugin_directory.mkdir(parents=True, exist_ok=True)
     target = plugin_directory / path.name
     if path.resolve() != target.resolve():
