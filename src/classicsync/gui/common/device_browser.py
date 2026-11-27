@@ -78,7 +78,8 @@ IMAGE_DEVICE = 3
 
 
 def root_name(announcement):
-    platform = announcement.info.platform if announcement and announcement.info else ""
+    info = getattr(announcement, "info", None)
+    platform = info.platform if info else ""
     return _(ROOT_NAMES.get(platform, HANDHELD_ROOT_NAME))
 
 

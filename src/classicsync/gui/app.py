@@ -12,7 +12,7 @@ from ..sync import Partnership, create_partnership, delete_partnership, find_par
 from ..sync.partners import clear_device_partner, describe_device, rename_device
 from .common.backup import BackupRunner
 from .common.sync_runner import SyncRunner
-from .frontends import AUTOMATIC, DEFAULT_IDLE, available_frontends, frontend_for_version
+from .frontends import AUTOMATIC, DEFAULT_IDLE, PC_CONNECT_FRONTEND, available_frontends, frontend_for_version
 from .palm.hotsync import HotSyncManager
 from .palm.service import PalmService
 from .service import STATE_CONNECTED, DeviceService
@@ -28,6 +28,13 @@ def wx_language(code):
 
 def operating_system_text(major, minor, build):
     return _("Windows CE {version} (build {build})").format(version=f"{major}.{minor:02d}", build=build)
+
+
+PC_CONNECT_OS_MAJOR = 3
+
+
+def is_pc_connect(announcement):
+    return bool(getattr(announcement, "pc_connect", False))
 
 
 class Application(wx.App):
@@ -103,6 +110,8 @@ class Application(wx.App):
     def device_major_version(self, announcement):
         if announcement is None:
             return None
+        if is_pc_connect(announcement):
+            return PC_CONNECT_OS_MAJOR
         if announcement.legacy:
             return 1
         return announcement.info.os_major
@@ -112,7 +121,9 @@ class Application(wx.App):
         self.device_partners = None
         if state == STATE_CONNECTED:
             self.device_details = {}
-            if self.settings.frontend == AUTOMATIC:
+            if self.settings.frontend == AUTOMATIC and is_pc_connect(announcement) and PC_CONNECT_FRONTEND in self.frontend_classes:
+                self.switch_frontend(PC_CONNECT_FRONTEND)
+            elif self.settings.frontend == AUTOMATIC:
                 self.switch_frontend(frontend_for_version(self.device_major_version(announcement), self.frontend_classes))
             self._fetch_device_details(announcement)
         self.frontend.on_state(state, announcement, error)
@@ -147,7 +158,8 @@ class Application(wx.App):
                 details["memory"] = await client.get_memory_status()
             except RapiError:
                 pass
-            details["partnership"] = await find_partnership(client, self.announced_partner_ids(announcement))
+            if not is_pc_connect(announcement):
+                details["partnership"] = await find_partnership(client, self.announced_partner_ids(announcement))
             return details
 
         def finished(future):
@@ -169,11 +181,11 @@ class Application(wx.App):
         if self.partnership:
             self.sync.start_on_connect()
             self.backup.schedule_automatic()
-        else:
+        elif not is_pc_connect(announcement):
             self.frontend.offer_partnership(announcement)
 
     def announced_partner_ids(self, announcement):
-        if announcement is None or announcement.info is None:
+        if getattr(announcement, "info", None) is None:
             return ()
         return tuple(partner_id for partner_id in announcement.info.partner_ids if partner_id)
 
@@ -245,7 +257,8 @@ class Application(wx.App):
             self.frontend.on_sync_event(kind, payload)
 
     def device_name(self, announcement):
-        return self.device_details.get("name") or (announcement.info.name if announcement and announcement.info else "")
+        info = getattr(announcement, "info", None)
+        return self.device_details.get("name") or (info.name if info else "")
 
     def device_label(self, announcement):
         name = self.device_name(announcement)
@@ -254,7 +267,7 @@ class Application(wx.App):
 
     def device_properties(self, announcement):
         rows = []
-        info = announcement.info if announcement else None
+        info = getattr(announcement, "info", None)
         details = self.device_details
         name = self.device_name(announcement)
         if name:
@@ -279,7 +292,11 @@ class Application(wx.App):
                                                                                 total=f"{store.store_size // 1024:,}")))
         if info and info.oem_info:
             rows.append((_("OEM"), info.oem_info))
-        if announcement:
+        if announcement and is_pc_connect(announcement):
+            rows.append((_("Connection"), _("PC Connect")))
+            rows.append((_("Unit ID"), announcement.uuid or _("unknown")))
+            rows.append((_("PC Connect server"), announcement.server_version_text))
+        elif announcement:
             port = _("Network") if self.service.is_network() else self.settings.serial_port
             rows.append((_("Connection"), f"{port} ({announcement.address})"))
             rows.append((_("Partnership"), self.partnership.name if self.partnership else _("Guest")))

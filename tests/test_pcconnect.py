@@ -397,3 +397,51 @@ def test_link_refuses_calls_when_closed(run):
             await WilClient(link).version()
 
     run(scenario)
+
+
+def test_dump_nand_writes_every_sector_and_can_stop(run, tmp_path, monkeypatch):
+    from classicsync.pcconnect import nand
+    monkeypatch.setattr(nand, "TOTAL_SECTORS", 96)
+
+    async def scenario():
+        session, device = await connected_session()
+        try:
+            progress = []
+            geometry = await nand.dump_nand(session.wil, tmp_path / "full.bin", lambda done, total: progress.append(done))
+            stopped = await nand.dump_nand(session.wil, tmp_path / "part.bin", cancelled=lambda: True)
+        finally:
+            await session.close()
+        return geometry, progress, stopped
+
+    geometry, progress, stopped = run(scenario)
+    assert geometry is not None and progress == [32, 64, 96] and stopped is None
+    assert (tmp_path / "full.bin").stat().st_size == 96 * 512
+
+
+def test_device_service_runs_pc_connect_sessions(run, tmp_path, monkeypatch):
+    from classicsync.gui.service import STATE_CONNECTED, DeviceService
+    from classicsync.gui.settings import Settings
+    monkeypatch.setenv("CLASSICSYNC_HOME", str(tmp_path))
+    fake = ThreadedFakeDevice()
+    fake.thread.start()
+    fake.ready.wait(5)
+    settings = Settings(serial_enabled=False, usb_enabled=False, pcconnect_port=f"tcp:127.0.0.1:{fake.port}", rapi_proxy="127.0.0.1:0")
+    states = []
+
+    async def scenario():
+        service = DeviceService(settings, lambda state, announcement, error: states.append((state, announcement)))
+        service.client_lock = asyncio.Lock()
+        supervisor = asyncio.create_task(service._supervise())
+        for _ in range(200):
+            if service.state == STATE_CONNECTED:
+                break
+            await asyncio.sleep(0.05)
+        client = await service.rapi()
+        version = await client.get_version()
+        supervisor.cancel()
+        await service._close_desktop()
+        return version
+
+    version = run(scenario)
+    connected = [announcement for state, announcement in states if state == STATE_CONNECTED]
+    assert connected and connected[0].pc_connect and version.major == 3

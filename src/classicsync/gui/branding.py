@@ -12,6 +12,7 @@ PRODUCT_TITLES = {
     "ceservices22": "Windows CE Services",
     "activesync31": "ActiveSync",
     "hotsync40": "HotSync Manager",
+    "pcconnect10": "PC Connect",
 }
 
 AUTHENTIC_TITLES = {
@@ -19,6 +20,7 @@ AUTHENTIC_TITLES = {
     "ceservices22": "Microsoft Windows CE Services",
     "activesync31": "Microsoft ActiveSync",
     "hotsync40": "HotSync Manager",
+    "pcconnect10": "PC Connect for CASSIOPEIA",
 }
 
 FRONTEND_STYLES = {
@@ -26,6 +28,7 @@ FRONTEND_STYLES = {
     "ceservices22": "Windows CE Services 2.2",
     "activesync31": "ActiveSync 3.1",
     "hotsync40": "HotSync Manager 4.0",
+    "pcconnect10": "Casio PC Connect 1.01",
 }
 
 ORIGINAL_PRODUCT_NAMES = {
@@ -33,6 +36,7 @@ ORIGINAL_PRODUCT_NAMES = {
     "ceservices22": ("Microsoft Windows CE Services", "Windows CE Services"),
     "activesync31": ("Microsoft ActiveSync", "ActiveSync"),
     "hotsync40": ("HotSync Manager",),
+    "pcconnect10": ("PC Connect for CASSIOPEIA", "PC Connect"),
 }
 
 ORIGINAL_VERSION_LINES = {
@@ -40,6 +44,7 @@ ORIGINAL_VERSION_LINES = {
     "ceservices22": N_("Microsoft\u00ae Windows\u00ae CE Services Version 2.2"),
     "activesync31": N_("Microsoft\u00ae ActiveSync\u00ae Version 3.1"),
     "hotsync40": N_("HotSync\u00ae Manager Version 4.0.1"),
+    "pcconnect10": N_("PC Connect Version 1.01.05 [US]"),
 }
 
 REGISTERED_MARK = "\u00ae"
@@ -97,6 +102,10 @@ def about_headline(frontend_key, version):
 def disclaimer():
     return _("ClassicSync is not affiliated with Microsoft. Windows CE, Handheld PC Explorer and ActiveSync are trademarks of "
              "Microsoft Corporation.")
+
+
+def casio_disclaimer():
+    return _("ClassicSync is not affiliated with Casio. CASSIOPEIA and PC Connect are trademarks of Casio Computer Co., Ltd.")
 
 
 def palm_disclaimer():

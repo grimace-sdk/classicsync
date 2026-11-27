@@ -34,6 +34,8 @@ class Settings:
     palm_pc_id: int = 0
     palm_usb_enabled: bool = True
     show_hotsync_tray: bool = True
+    pcconnect_enabled: bool = True
+    pcconnect_port: str = ""
 
     @classmethod
     def path(cls):

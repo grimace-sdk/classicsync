@@ -17,6 +17,7 @@ from .i18n import _, ngettext, set_language
 from .link.transport import open_transport
 from .palm import DlpError
 from .pcconnect import PcConnectSession, open_pc_connect_transport
+from .pcconnect.nand import dump_nand
 from .rapi import cedb
 from .rapi.client import (
     REG_BINARY, REG_DWORD, REG_EXPAND_SZ, REG_MULTI_SZ, REG_SZ, ROOT_KEYS, RapiClient, RapiError,
@@ -26,8 +27,6 @@ from .sync.partners import PartnershipError
 
 DEFAULT_PROXY = "127.0.0.1:9990"
 DEFAULT_BAUD = 19200
-NAND_SECTORS_PER_READ = 32
-NAND_TOTAL_SECTORS = 32768
 REGISTRY_TYPE_NAMES = {REG_SZ: "string", REG_EXPAND_SZ: "expand", REG_BINARY: "binary", REG_DWORD: "dword", REG_MULTI_SZ: "multi"}
 REGISTRY_TYPES = {name: value for value, name in REGISTRY_TYPE_NAMES.items()}
 
@@ -407,22 +406,14 @@ async def command_nand_dump(arguments):
         print(_("waiting for a device on {port}").format(port=session.transport.name), file=sys.stderr)
         device = await session.wait_for_device(arguments.timeout)
         print(_("connected: {device}").format(device=describe_device(device)), file=sys.stderr)
-        wil = session.wil
-        handle = await wil.nand_open()
-        try:
-            geometry = await wil.nand_get_info(handle)
-            print(_("NAND window {sectors} sectors of {size} bytes").format(sectors=geometry.sectors, size=geometry.sector_size), file=sys.stderr)
-            with open(arguments.output, "wb") as output:
-                for sector in range(0, NAND_TOTAL_SECTORS, NAND_SECTORS_PER_READ):
-                    count = min(NAND_SECTORS_PER_READ, NAND_TOTAL_SECTORS - sector)
-                    output.write(await wil.nand_read_sectors(handle, sector, count))
-                    if sys.stderr.isatty():
-                        print("\r" + _("reading sector {sector} of {total}").format(sector=sector + count, total=NAND_TOTAL_SECTORS),
-                              end="", file=sys.stderr)
+        def progress(done, total):
             if sys.stderr.isatty():
-                print(file=sys.stderr)
-        finally:
-            await wil.nand_close(handle)
+                print("\r" + _("reading sector {sector} of {total}").format(sector=done, total=total), end="", file=sys.stderr)
+
+        geometry = await dump_nand(session.wil, arguments.output, progress)
+        if sys.stderr.isatty():
+            print(file=sys.stderr)
+        print(_("NAND window {sectors} sectors of {size} bytes").format(sectors=geometry.sectors, size=geometry.sector_size), file=sys.stderr)
         print(_("saved {path}").format(path=arguments.output), file=sys.stderr)
     finally:
         await session.close()

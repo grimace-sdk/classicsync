@@ -1,6 +1,6 @@
 # ClassicSync
 
-Connect Windows CE 1.x, 2.x and 3.x devices (Handheld PC, Palm-size PC, Pocket PC 2000/2002) to a modern Linux, macOS or Windows computer. ClassicSync recreates H/PC Explorer 1.1, Windows CE Services 2.2 and ActiveSync 3.1: browse and copy files, install programs, back up and restore, and synchronize contacts, calendar, tasks and documents.
+Connect Windows CE 1.x, 2.x and 3.x devices (Handheld PC, Palm-size PC, Pocket PC 2000/2002), the Casio BE-300 and Palm OS handhelds to a modern Linux, macOS or Windows computer. ClassicSync recreates H/PC Explorer 1.1, Windows CE Services 2.2, ActiveSync 3.1, Casio PC Connect and Palm HotSync Manager: browse and copy files, install programs, back up and restore, and synchronize contacts, calendar, tasks and documents.
 
 <img src="docs/screenshots/activesync31-main.png" width="478" alt="ActiveSync 3.1 style window showing a synchronized Handheld PC">
 
@@ -53,6 +53,8 @@ On Linux, wxPython has no prebuilt wheel on PyPI; add `--find-links https://extr
 | USB cradle (iPAQ, Jornada, Cassiopeia E-series) | Nothing to choose: with "Allow USB connection" ticked (the default), ClassicSync connects as soon as a known cradle appears, alongside the serial port. On Windows the cradle first needs the WinUSB driver (install it with Zadig). On Linux the cradle may instead appear as `/dev/ttyUSB0`; choose that port. Tested with an HP Jornada 720 USB dock on macOS. |
 | Infrared | an IR serial port, where your computer has one |
 | An emulator offering its serial port over TCP | `tcp:HOST:PORT` |
+| Casio BE-300 cradle (USB) | Nothing to choose: ClassicSync switches to PC Connect when the BE-300 docks. Explore, install `.cbea` programs and back up the whole flash memory; PIM synchronization is not available. |
+| Palm OS handheld in a USB cradle (m500 series and similar) | Nothing to choose: press the HotSync button. The HotSync Manager icon and Settings > Palm control it; addresses, date book, to do items and memos synchronize, and databases are backed up. |
 | Network card, Wi-Fi or dial-in (CE 2.x and 3.x, after a first sync by cable) | Tick "Allow network" in Connection Settings. See [docs/network-sync.md](docs/network-sync.md). |
 
 When the device connects you can browse it (Explore), copy files in both directions, and add or remove programs. Pocket Word and Pocket Excel documents are converted to Word and Excel files as they are copied, and back again.

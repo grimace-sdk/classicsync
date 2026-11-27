@@ -6,10 +6,12 @@ FRONTENDS = {
     "hpcexplorer11": ("classicsync.gui.frontends.hpcexplorer11", "HpcExplorerFrontend", "H/PC Explorer 1.1", (1,)),
     "ceservices22": ("classicsync.gui.frontends.ceservices22", "CeServicesFrontend", "Windows CE Services 2.2", (2,)),
     "activesync31": ("classicsync.gui.frontends.activesync31", "ActiveSyncFrontend", "ActiveSync 3.1", (3,)),
+    "pcconnect10": ("classicsync.gui.frontends.pcconnect10", "PcConnectFrontend", "Casio PC Connect 1.0", ()),
 }
 
 AUTOMATIC = "auto"
 DEFAULT_IDLE = "activesync31"
+PC_CONNECT_FRONTEND = "pcconnect10"
 
 
 def available_frontends():

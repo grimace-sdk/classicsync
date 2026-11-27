@@ -13,7 +13,9 @@ from ..connection.status_channel import (
 from ..connection.scanner import AUTOBAUD_SPEEDS, DTR_DROP_SECONDS
 from ..i18n import _
 from ..link.transport import open_transport, port_has_baud
-from ..link.usb import attached_devices, usb_available
+from ..link.pcconnect import DEFAULT_USB_SPEC as PC_CONNECT_USB_SPEC
+from ..link.usb import attached_devices, parse_spec, require_pyusb, usb_available, usb_backend
+from ..pcconnect import PcConnectSession, open_pc_connect_transport
 from ..rapi.structures import datetime_to_filetime
 from ..sync import Partnership
 from ..sync.partners import match_partnership
@@ -28,7 +30,19 @@ STATE_CONNECTED = "connected"
 RESTART_SECONDS = 3.0
 USB_POLL_SECONDS = 0.5
 AUTOBAUD_ATTEMPT_SECONDS = 30.0
+PC_CONNECT_POLL_SECONDS = 1.0
+PC_CONNECT_USB_SETTING = "usb"
 REMOTE_STATUS_WAIT = 30.0
+
+
+def pc_connect_attached():
+    try:
+        core, _util = require_pyusb()
+        vendor_id, product_id = parse_spec(PC_CONNECT_USB_SPEC)
+        return core.find(backend=usb_backend(), idVendor=vendor_id, idProduct=product_id) is not None
+    except Exception as error:
+        log.info("USB enumeration unavailable: %s", error)
+        return False
 
 
 class DeviceService:
@@ -167,7 +181,12 @@ class DeviceService:
         return self.desktop is not None and self.desktop is self.network
 
     def _serial_port(self):
+        if self.settings.pcconnect_enabled and self.settings.pcconnect_port not in ("", PC_CONNECT_USB_SETTING):
+            return self.settings.pcconnect_port
         return self.settings.serial_port if self.settings.serial_enabled else ""
+
+    def is_pc_connect(self, port):
+        return port == PC_CONNECT_USB_SPEC or bool(self.settings.pcconnect_port) and port == self.settings.pcconnect_port
 
     async def _usb_enabled(self):
         if not self.settings.usb_enabled:
@@ -178,7 +197,11 @@ class DeviceService:
 
     async def _attached_usb(self):
         devices = await asyncio.to_thread(attached_devices)
-        return devices[0][0] if devices else None
+        if devices:
+            return devices[0][0]
+        if self.settings.pcconnect_enabled and await asyncio.to_thread(pc_connect_attached):
+            return PC_CONNECT_USB_SPEC
+        return None
 
     async def _usb_while_waiting(self):
         while True:
@@ -285,6 +308,9 @@ class DeviceService:
         return self.settings.serial_baud or self.settings.last_baud or AUTOBAUD_SPEEDS[0]
 
     async def _run_session(self, port):
+        if self.is_pc_connect(port):
+            await self._run_pc_connect_session(port)
+            return
         transport = open_transport(port, self._starting_baud())
         self.desktop = Desktop(transport, password_provider=self._password_provider, partnership_policy=self._partnership_policy)
         await self.desktop.start()
@@ -296,6 +322,40 @@ class DeviceService:
         finally:
             if autobaud:
                 autobaud.cancel()
+
+    async def _run_pc_connect_session(self, port):
+        session = PcConnectSession(open_pc_connect_transport(port))
+        self.desktop = session
+        await session.start()
+        host, _separator, proxy_port = self.settings.rapi_proxy.rpartition(":")
+        try:
+            self.proxy_server = await session.serve_rapi_proxy(host or "127.0.0.1", int(proxy_port))
+        except OSError as error:
+            log.warning("RAPI proxy unavailable on %s: %s", self.settings.rapi_proxy, error)
+        self._set_state(STATE_WAITING)
+        connected = None
+        while True:
+            device = session.device
+            if device is not connected:
+                if self.client:
+                    self.client.close()
+                    self.client = None
+                connected = device
+                if device:
+                    self._set_state(STATE_CONNECTED, device)
+                    if self.settings.sync_clock_on_connect:
+                        asyncio.create_task(self._sync_clock())
+                else:
+                    self._set_state(STATE_WAITING)
+            if session.run_task.done():
+                raise ConnectionError(_("the PC Connect session stopped"))
+            if not device and port == PC_CONNECT_USB_SPEC and not await asyncio.to_thread(pc_connect_attached):
+                return
+            session.device_changed.clear()
+            try:
+                await asyncio.wait_for(session.device_changed.wait(), PC_CONNECT_POLL_SECONDS)
+            except asyncio.TimeoutError:
+                pass
 
     async def _autobaud(self, transport):
         speeds = list(AUTOBAUD_SPEEDS)
