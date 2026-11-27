@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: classicsync\n"
-"POT-Creation-Date: 2026-11-27 08:02+0000\n"
+"POT-Creation-Date: 2026-11-27 08:18+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -973,7 +973,7 @@ msgstr ""
 msgid "A&utomatically synchronize upon connecting."
 msgstr ""
 
-#: classicsync/cli.py:204
+#: classicsync/cli.py:205
 msgid "AC"
 msgstr ""
 
@@ -1841,7 +1841,7 @@ msgstr ""
 msgid "Connecting..."
 msgstr ""
 
-#: classicsync/gui/app.py:296 classicsync/gui/app.py:301 classicsync/gui/frontends/activesync31/connection_settings.py:50 classicsync/gui/frontends/ceservices22/mobile_devices.py:82 classicsync/gui/frontends/pcconnect10/__init__.py:129
+#: classicsync/gui/app.py:301 classicsync/gui/app.py:306 classicsync/gui/frontends/activesync31/connection_settings.py:50 classicsync/gui/frontends/ceservices22/mobile_devices.py:82 classicsync/gui/frontends/pcconnect10/__init__.py:129
 msgid "Connection"
 msgstr ""
 
@@ -2139,7 +2139,7 @@ msgstr ""
 msgid "Deleting the selected partnership deletes all device-specific information from this computer. However, any existing backup file for this partnership will not be deleted.\n\nAre you sure you want to delete this partnership?"
 msgstr ""
 
-#: classicsync/gui/app.py:276 classicsync/gui/frontends/ceservices22/mobile_devices.py:82
+#: classicsync/gui/app.py:281 classicsync/gui/frontends/ceservices22/mobile_devices.py:82
 msgid "Description"
 msgstr ""
 
@@ -2259,11 +2259,11 @@ msgstr ""
 msgid "Device n&ame:"
 msgstr ""
 
-#: classicsync/gui/app.py:274
+#: classicsync/gui/app.py:279
 msgid "Device name"
 msgstr ""
 
-#: classicsync/cli.py:62
+#: classicsync/cli.py:63
 msgid "Device password: "
 msgstr ""
 
@@ -2651,7 +2651,7 @@ msgstr ""
 msgid "Greek"
 msgstr ""
 
-#: classicsync/gui/app.py:302 classicsync/gui/frontends/activesync31/main_window.py:313 classicsync/gui/frontends/base.py:95 classicsync/gui/frontends/ceservices22/__init__.py:255 classicsync/gui/frontends/ceservices22/__init__.py:267 classicsync/gui/frontends/ceservices22/activesync.py:136 classicsync/gui/frontends/ceservices22/mobile_devices.py:406 classicsync/gui/frontends/ceservices22/tray.py:37
+#: classicsync/gui/app.py:307 classicsync/gui/frontends/activesync31/main_window.py:313 classicsync/gui/frontends/base.py:95 classicsync/gui/frontends/ceservices22/__init__.py:255 classicsync/gui/frontends/ceservices22/__init__.py:267 classicsync/gui/frontends/ceservices22/activesync.py:136 classicsync/gui/frontends/ceservices22/mobile_devices.py:406 classicsync/gui/frontends/ceservices22/tray.py:37
 msgid "Guest"
 msgstr ""
 
@@ -3031,7 +3031,7 @@ msgstr ""
 msgid "Mobile Devices"
 msgstr ""
 
-#: classicsync/gui/app.py:266
+#: classicsync/gui/app.py:271
 msgid "Mobile device"
 msgstr ""
 
@@ -3087,7 +3087,7 @@ msgstr ""
 msgid "N&o, I want to synchronize with two computers."
 msgstr ""
 
-#: classicsync/cli.py:416
+#: classicsync/cli.py:417
 msgid "NAND window {sectors} sectors of {size} bytes"
 msgstr ""
 
@@ -3131,7 +3131,7 @@ msgstr ""
 msgid "Ne&w Folder"
 msgstr ""
 
-#: classicsync/gui/app.py:300
+#: classicsync/gui/app.py:305
 msgid "Network"
 msgstr ""
 
@@ -3315,7 +3315,7 @@ msgstr ""
 msgid "Now synchronizing mobile device data with desktop computer data."
 msgstr ""
 
-#: classicsync/gui/app.py:294
+#: classicsync/gui/app.py:299
 msgid "OEM"
 msgstr ""
 
@@ -3327,11 +3327,11 @@ msgstr ""
 msgid "OK {conduit}"
 msgstr ""
 
-#: classicsync/cli.py:195
+#: classicsync/cli.py:196
 msgid "Object store: unavailable ({error})"
 msgstr ""
 
-#: classicsync/cli.py:193
+#: classicsync/cli.py:194
 msgid "Object store: {free} free of {total}"
 msgstr ""
 
@@ -3475,7 +3475,7 @@ msgstr ""
 msgid "Opens the selected folder."
 msgstr ""
 
-#: classicsync/gui/app.py:281 classicsync/gui/app.py:283
+#: classicsync/gui/app.py:286 classicsync/gui/app.py:288
 msgid "Operating system"
 msgstr ""
 
@@ -3535,7 +3535,7 @@ msgstr ""
 msgid "P&roperties..."
 msgstr ""
 
-#: classicsync/gui/app.py:296
+#: classicsync/gui/app.py:301
 msgid "PC Connect"
 msgstr ""
 
@@ -3543,7 +3543,7 @@ msgstr ""
 msgid "PC Connect Version 1.01.05 [US]"
 msgstr ""
 
-#: classicsync/gui/app.py:298
+#: classicsync/gui/app.py:303
 msgid "PC Connect server"
 msgstr ""
 
@@ -3567,7 +3567,7 @@ msgstr ""
 msgid "Partner H/PC Setup is not complete. If you quit Setup, you may not have access to some partner H/PC features."
 msgstr ""
 
-#: classicsync/gui/app.py:302
+#: classicsync/gui/app.py:307
 msgid "Partnership"
 msgstr ""
 
@@ -3655,7 +3655,7 @@ msgstr ""
 msgid "Plain text (.txt)"
 msgstr ""
 
-#: classicsync/gui/app.py:278
+#: classicsync/gui/app.py:283
 msgid "Platform"
 msgstr ""
 
@@ -3719,7 +3719,7 @@ msgstr ""
 msgid "Port resources are not available"
 msgstr ""
 
-#: classicsync/cli.py:206
+#: classicsync/cli.py:207
 msgid "Power: {source}, main battery {percent}"
 msgstr ""
 
@@ -3751,7 +3751,7 @@ msgstr ""
 msgid "Proceed with Restore?"
 msgstr ""
 
-#: classicsync/gui/app.py:286 classicsync/gui/app.py:288
+#: classicsync/gui/app.py:291 classicsync/gui/app.py:293
 msgid "Processor"
 msgstr ""
 
@@ -3763,7 +3763,7 @@ msgstr ""
 msgid "Processor Type:"
 msgstr ""
 
-#: classicsync/cli.py:190
+#: classicsync/cli.py:191
 msgid "Processor: {processor}, page size {page_size}"
 msgstr ""
 
@@ -3771,7 +3771,7 @@ msgstr ""
 msgid "Program description"
 msgstr ""
 
-#: classicsync/cli.py:198
+#: classicsync/cli.py:199
 msgid "Program memory: {free} free of {total}"
 msgstr ""
 
@@ -4407,7 +4407,7 @@ msgstr ""
 msgid "Storage (*.STG)|*.STG|All Files (*.*)|*.*|"
 msgstr ""
 
-#: classicsync/gui/app.py:291
+#: classicsync/gui/app.py:296
 msgid "Storage free"
 msgstr ""
 
@@ -4659,7 +4659,7 @@ msgstr ""
 msgid "System default"
 msgstr ""
 
-#: classicsync/cli.py:433
+#: classicsync/cli.py:434
 msgid "Talk to Windows CE 1.x-3.x and Palm OS devices."
 msgstr ""
 
@@ -5075,7 +5075,7 @@ msgstr ""
 msgid "Undoes the last Rename, Copy, or Move."
 msgstr ""
 
-#: classicsync/gui/app.py:297
+#: classicsync/gui/app.py:302
 msgid "Unit ID"
 msgstr ""
 
@@ -5263,7 +5263,7 @@ msgstr ""
 msgid "Windows CE"
 msgstr ""
 
-#: classicsync/cli.py:78
+#: classicsync/cli.py:79
 msgid "Windows CE 1.x device at {address}"
 msgstr ""
 
@@ -5279,11 +5279,11 @@ msgstr ""
 msgid "Windows CE Version {major}.{minor:02d} (Build {build})"
 msgstr ""
 
-#: classicsync/gui/app.py:30
+#: classicsync/gui/app.py:31
 msgid "Windows CE {version} (build {build})"
 msgstr ""
 
-#: classicsync/cli.py:188
+#: classicsync/cli.py:189
 msgid "Windows CE {version} build {build} ({platform})"
 msgstr ""
 
@@ -5407,7 +5407,7 @@ msgstr ""
 msgid "backed up {name} ({count} entries)"
 msgstr ""
 
-#: classicsync/cli.py:204
+#: classicsync/cli.py:205
 msgid "battery"
 msgstr ""
 
@@ -5419,7 +5419,7 @@ msgstr ""
 msgid "build translation catalogs from English and localized copies of the original installers"
 msgstr ""
 
-#: classicsync/sync/plugins.py:29
+#: classicsync/sync/plugins.py:30
 msgid "built-in"
 msgstr ""
 
@@ -5471,7 +5471,7 @@ msgstr ""
 msgid "choose the sync provider for a partnership"
 msgstr ""
 
-#: classicsync/cli.py:463 classicsync/cli_sync.py:236
+#: classicsync/cli.py:464 classicsync/cli_sync.py:236
 msgid "classicsync serve address (default {address})"
 msgstr ""
 
@@ -5491,15 +5491,15 @@ msgstr ""
 msgid "conflict policy, one of {policies}, for all types or one type"
 msgstr ""
 
-#: classicsync/cli.py:462 classicsync/cli_sync.py:234
+#: classicsync/cli.py:463 classicsync/cli_sync.py:234
 msgid "connect directly on this serial port or tcp:HOST:PORT instead of using 'serve'"
 msgstr ""
 
-#: classicsync/cli.py:454
+#: classicsync/cli.py:455
 msgid "connect once and report what the device sends"
 msgstr ""
 
-#: classicsync/cli.py:391 classicsync/cli.py:408 classicsync/cli.py:93 classicsync/cli.py:382 classicsync/cli.py:144
+#: classicsync/cli.py:392 classicsync/cli.py:409 classicsync/cli.py:94 classicsync/cli.py:383 classicsync/cli.py:145
 msgid "connected: {device}"
 msgstr ""
 
@@ -5511,11 +5511,11 @@ msgstr ""
 msgid "converted the existing {name} partnership (partner {partner})"
 msgstr ""
 
-#: classicsync/cli.py:470
+#: classicsync/cli.py:471
 msgid "copy a file from the device"
 msgstr ""
 
-#: classicsync/cli.py:473
+#: classicsync/cli.py:474
 msgid "copy a file to the device"
 msgstr ""
 
@@ -5535,7 +5535,7 @@ msgstr ""
 msgid "could not start {program}: {error}"
 msgstr ""
 
-#: classicsync/cli.py:477
+#: classicsync/cli.py:478
 msgid "create a device folder"
 msgstr ""
 
@@ -5551,7 +5551,7 @@ msgstr ""
 msgid "delete a partnership from this computer"
 msgstr ""
 
-#: classicsync/cli.py:476
+#: classicsync/cli.py:477
 msgid "delete device files"
 msgstr ""
 
@@ -5575,11 +5575,11 @@ msgstr ""
 msgid "device disconnected"
 msgstr ""
 
-#: classicsync/cli.py:429
+#: classicsync/cli.py:430
 msgid "device password, if it has one"
 msgstr ""
 
-#: classicsync/cli.py:152
+#: classicsync/cli.py:153
 msgid "disconnected"
 msgstr ""
 
@@ -5591,7 +5591,7 @@ msgstr ""
 msgid "don't compress, for viewers without SysZLib"
 msgstr ""
 
-#: classicsync/cli.py:491
+#: classicsync/cli.py:492
 msgid "e.g. HKCU\\ControlPanel\\Comm"
 msgstr ""
 
@@ -5647,7 +5647,7 @@ msgstr ""
 msgid "hhpcex11.exe, WCES22-2.EXE or msasync.exe (or another copy of those installers)"
 msgstr ""
 
-#: classicsync/cli.py:437
+#: classicsync/cli.py:438
 msgid "hold the connection to a device and offer RAPI to other commands"
 msgstr ""
 
@@ -5695,7 +5695,7 @@ msgstr ""
 msgid "installed"
 msgstr ""
 
-#: classicsync/sync/plugins.py:29
+#: classicsync/sync/plugins.py:30
 msgid "installed package"
 msgstr ""
 
@@ -5743,15 +5743,15 @@ msgstr ""
 msgid "link did not come up"
 msgstr ""
 
-#: classicsync/cli.py:388
+#: classicsync/cli.py:389
 msgid "link up: desktop {desktop}, device {device}"
 msgstr ""
 
-#: classicsync/cli.py:469
+#: classicsync/cli.py:470
 msgid "list a device folder"
 msgstr ""
 
-#: classicsync/cli.py:496
+#: classicsync/cli.py:497
 msgid "list or dump object store databases"
 msgstr ""
 
@@ -5771,11 +5771,11 @@ msgstr ""
 msgid "list, create and delete partnerships"
 msgstr ""
 
-#: classicsync/cli.py:137
+#: classicsync/cli.py:138
 msgid "listening for a device on {port}; RAPI on {address}"
 msgstr ""
 
-#: classicsync/cli.py:449
+#: classicsync/cli.py:450
 msgid "local RAPI address (default {address})"
 msgstr ""
 
@@ -5807,11 +5807,11 @@ msgstr ""
 msgid "more than one partnership; choose one with --device: {names}"
 msgstr ""
 
-#: classicsync/cli.py:479
+#: classicsync/cli.py:480
 msgid "move or rename a device file"
 msgstr ""
 
-#: classicsync/cli.py:402
+#: classicsync/cli.py:403
 msgid "nand-dump talks to the device directly: give --port and --pc-connect"
 msgstr ""
 
@@ -5819,7 +5819,7 @@ msgstr ""
 msgid "network connections are not available"
 msgstr ""
 
-#: classicsync/cli.py:162
+#: classicsync/cli.py:163
 msgid "network sync failed: {error}"
 msgstr ""
 
@@ -5839,7 +5839,7 @@ msgstr ""
 msgid "no English build of the same product for: {names}"
 msgstr ""
 
-#: classicsync/cli.py:106
+#: classicsync/cli.py:107
 msgid "no classicsync server at {address} ({error}); run 'classicsync serve PORT' or pass --port"
 msgstr ""
 
@@ -5971,15 +5971,15 @@ msgstr ""
 msgid "path not found"
 msgstr ""
 
-#: classicsync/cli.py:383
+#: classicsync/cli.py:384
 msgid "platform release: {release}"
 msgstr ""
 
-#: classicsync/sync/plugins.py:30
+#: classicsync/sync/plugins.py:31
 msgid "plugin file"
 msgstr ""
 
-#: classicsync/sync/plugins.py:29
+#: classicsync/sync/plugins.py:30
 msgid "plugin library"
 msgstr ""
 
@@ -6003,7 +6003,7 @@ msgstr ""
 msgid "provider: {provider} ({folder})"
 msgstr ""
 
-#: classicsync/cli.py:489
+#: classicsync/cli.py:490
 msgid "read and write the device registry"
 msgstr ""
 
@@ -6011,7 +6011,7 @@ msgstr ""
 msgid "read failed: {error}"
 msgstr ""
 
-#: classicsync/cli.py:411
+#: classicsync/cli.py:412
 msgid "reading sector {sector} of {total}"
 msgstr ""
 
@@ -6019,7 +6019,7 @@ msgstr ""
 msgid "records"
 msgstr ""
 
-#: classicsync/cli.py:287
+#: classicsync/cli.py:288
 msgid "registry path must start with HKLM, HKCU, HKCR or HKU: {path}"
 msgstr ""
 
@@ -6039,7 +6039,7 @@ msgstr ""
 msgid "remove a program from the device with Unload.exe"
 msgstr ""
 
-#: classicsync/cli.py:478
+#: classicsync/cli.py:479
 msgid "remove an empty device folder"
 msgstr ""
 
@@ -6071,15 +6071,15 @@ msgstr ""
 msgid "resource"
 msgstr ""
 
-#: classicsync/cli.py:486
+#: classicsync/cli.py:487
 msgid "save the whole NAND flash of a Casio BE-300 (with --port and --pc-connect)"
 msgstr ""
 
-#: classicsync/cli.py:417
+#: classicsync/cli.py:418
 msgid "saved {path}"
 msgstr ""
 
-#: classicsync/cli.py:428
+#: classicsync/cli.py:429
 msgid "seconds to wait for a device"
 msgstr ""
 
@@ -6087,19 +6087,19 @@ msgstr ""
 msgid "seconds to wait for the handheld"
 msgstr ""
 
-#: classicsync/cli.py:438
+#: classicsync/cli.py:439
 msgid "serial device (/dev/ttyUSB0, /dev/cu.usbserial-X, COM1), usb, usb:VVVV:PPPP, tcp:HOST:PORT, or network to wait for devices syncing over the network"
 msgstr ""
 
-#: classicsync/cli.py:423
+#: classicsync/cli.py:424
 msgid "serial speed (default 19200, or 115200 with --pc-connect)"
 msgstr ""
 
-#: classicsync/cli.py:485
+#: classicsync/cli.py:486
 msgid "set the device clock from this computer"
 msgstr ""
 
-#: classicsync/cli.py:450
+#: classicsync/cli.py:451
 msgid "set the device clock from this computer on connect"
 msgstr ""
 
@@ -6135,7 +6135,7 @@ msgstr ""
 msgid "sheet number to write to CSV (from 0)"
 msgstr ""
 
-#: classicsync/cli.py:468
+#: classicsync/cli.py:469
 msgid "show device version, memory and power"
 msgstr ""
 
@@ -6171,7 +6171,7 @@ msgstr ""
 msgid "skipped {source}: {reason}"
 msgstr ""
 
-#: classicsync/cli.py:482
+#: classicsync/cli.py:483
 msgid "start a program on the device"
 msgstr ""
 
@@ -6179,7 +6179,7 @@ msgstr ""
 msgid "started \\Windows\\Unload.exe \"{name}\"; check the device screen"
 msgstr ""
 
-#: classicsync/cli.py:274
+#: classicsync/cli.py:275
 msgid "started process {process}"
 msgstr ""
 
@@ -6203,7 +6203,7 @@ msgstr ""
 msgid "synchronize only this type: files, contacts, calendar, tasks or mail (repeatable)"
 msgstr ""
 
-#: classicsync/cli.py:425
+#: classicsync/cli.py:426
 msgid "talk Casio PC Connect (BE-300) instead of ActiveSync; PORT 'usb' means usb:07cf:2002"
 msgstr ""
 
@@ -6271,7 +6271,7 @@ msgstr ""
 msgid "transport closed"
 msgstr ""
 
-#: classicsync/cli.py:81 classicsync/cli.py:204 classicsync/cli.py:205 classicsync/cli.py:383 classicsync/gui/app.py:297 classicsync/pcconnect/session.py:38 classicsync/pcconnect/session.py:39 classicsync/pcconnect/session.py:39
+#: classicsync/cli.py:82 classicsync/cli.py:205 classicsync/cli.py:206 classicsync/cli.py:384 classicsync/gui/app.py:302 classicsync/pcconnect/session.py:38 classicsync/pcconnect/session.py:39 classicsync/pcconnect/session.py:39
 msgid "unknown"
 msgstr ""
 
@@ -6279,7 +6279,7 @@ msgstr ""
 msgid "unknown setting {key}; known settings: {keys}"
 msgstr ""
 
-#: classicsync/cli.py:519
+#: classicsync/cli.py:521
 msgid "unrecognized arguments: {arguments}"
 msgstr ""
 
@@ -6291,11 +6291,11 @@ msgstr ""
 msgid "vCard version for new contacts"
 msgstr ""
 
-#: classicsync/cli.py:127
+#: classicsync/cli.py:128
 msgid "waiting for a USB device ({error})"
 msgstr ""
 
-#: classicsync/cli.py:378 classicsync/cli.py:406 classicsync/cli.py:91
+#: classicsync/cli.py:379 classicsync/cli.py:407 classicsync/cli.py:92
 msgid "waiting for a device on {port}"
 msgstr ""
 
@@ -6315,15 +6315,15 @@ msgstr ""
 msgid "where to save the .pdb (default: the document name)"
 msgstr ""
 
-#: classicsync/cli.py:441
+#: classicsync/cli.py:442
 msgid "with network: address and port to accept devices on (default {address})"
 msgstr ""
 
-#: classicsync/cli.py:444
+#: classicsync/cli.py:445
 msgid "with network: port the device reports sync status on (default {port}; 0 to turn off)"
 msgstr ""
 
-#: classicsync/cli.py:447
+#: classicsync/cli.py:448
 msgid "with network: reach the device's RAPI here instead of at its own address, for example through an SSH tunnel"
 msgstr ""
 
@@ -6487,7 +6487,7 @@ msgstr ""
 msgid "{file} failed to load: {error}"
 msgstr ""
 
-#: classicsync/gui/app.py:291
+#: classicsync/gui/app.py:296
 msgid "{free} KB of {total} KB"
 msgstr ""
 
@@ -6551,7 +6551,7 @@ msgstr ""
 msgid "{name} (partner {partner})"
 msgstr ""
 
-#: classicsync/cli.py:80
+#: classicsync/cli.py:81
 msgid "{name} ({platform}, Windows CE {version} build {build}, {processor})"
 msgstr ""
 
@@ -6685,7 +6685,7 @@ msgid_plural "{size} bytes"
 msgstr[0] ""
 msgstr[1] ""
 
-#: classicsync/cli.py:173
+#: classicsync/cli.py:174
 msgid "{source} -> {destination} ({count} byte)"
 msgid_plural "{source} -> {destination} ({count} bytes)"
 msgstr[0] ""

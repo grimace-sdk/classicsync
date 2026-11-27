@@ -13,6 +13,7 @@ from ..sync.partners import clear_device_partner, describe_device, rename_device
 from .common.backup import BackupRunner
 from .common.sync_runner import SyncRunner
 from .frontends import AUTOMATIC, DEFAULT_IDLE, PC_CONNECT_FRONTEND, available_frontends, frontend_for_version
+from ..sync.plugins import load_conversion_plugins
 from .palm.hotsync import HotSyncManager
 from .palm.service import PalmService
 from .service import STATE_CONNECTED, DeviceService
@@ -43,6 +44,7 @@ class Application(wx.App):
         self.settings = Settings.load()
         set_language(self.settings.language or None)
         set_naming(self.settings.naming)
+        load_conversion_plugins()
         self.wx_locale = wx.Locale(wx_language(self.settings.language))
         self.device_details = {}
         self.partnership = None

@@ -24,6 +24,7 @@ from .rapi.client import (
 )
 from .rapi.structures import FILE_ATTRIBUTE_DIRECTORY, PLATFORM_NAMES, datetime_to_filetime, filetime_to_datetime
 from .sync.partners import PartnershipError
+from .sync.plugins import load_conversion_plugins
 
 DEFAULT_PROXY = "127.0.0.1:9990"
 DEFAULT_BAUD = 19200
@@ -510,6 +511,7 @@ def build_parser():
 
 def main(argv=None):
     set_language(Settings.load().language or None)
+    load_conversion_plugins()
     parser = build_parser()
     arguments, leftovers = parser.parse_known_args(argv)
     if leftovers:

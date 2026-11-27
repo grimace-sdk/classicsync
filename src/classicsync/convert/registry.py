@@ -33,6 +33,7 @@ class Format:
     reader: object
     writer: object
     writer_options: tuple = field(default=())
+    sniff: object = None
 
 
 @dataclass
@@ -98,6 +99,15 @@ DEVICE_DEFAULTS = {"rtf": "pwd", "txt": "pwd", "html": "pwd", "docx": "pwd", "od
                    "bmp": "2bp", "png": "2bp"}
 
 
+def register_formats(formats, desktop_defaults=None, device_defaults=None):
+    for format in formats:
+        FORMATS[format.name] = format
+        for extension in format.extensions:
+            EXTENSIONS[extension.lower()] = format.name
+    DESKTOP_DEFAULTS.update(desktop_defaults or {})
+    DEVICE_DEFAULTS.update(device_defaults or {})
+
+
 def format_for_extension(extension):
     extension = extension.lower()
     if not extension.startswith("."):
@@ -145,7 +155,7 @@ def sniff_format(data):
     head = data[:512].lower()
     if b"<html" in head or b"<!doctype html" in head:
         return "html"
-    return None
+    return next((format.name for format in FORMATS.values() if format.sniff and format.sniff(data)), None)
 
 
 def resolve_source(path_or_bytes, source_format):

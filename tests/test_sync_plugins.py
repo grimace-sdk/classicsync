@@ -234,3 +234,29 @@ def test_install_wheel_with_uv(plugin_home, tmp_path, monkeypatch):
     assert update_plugin("uv-plugin")[0].version == "1.0"
     remove_plugin("uv-plugin")
     assert not list(library.glob("*.dist-info"))
+
+
+def test_conversion_plugins_add_formats(tmp_path, monkeypatch):
+    from classicsync.convert import registry
+    from classicsync.sync.plugins import discover_plugins, register_converters
+
+    monkeypatch.setattr(registry, "FORMATS", dict(registry.FORMATS))
+    monkeypatch.setattr(registry, "EXTENSIONS", dict(registry.EXTENSIONS))
+    monkeypatch.setattr(registry, "DESKTOP_DEFAULTS", dict(registry.DESKTOP_DEFAULTS))
+    monkeypatch.setattr(registry, "DEVICE_DEFAULTS", dict(registry.DEVICE_DEFAULTS))
+    plugins = tmp_path / "plugins"
+    plugins.mkdir()
+    (plugins / "shout.py").write_text(
+        "from classicsync.convert import Format\n"
+        "CONVERSION_FORMATS = [\n"
+        "    Format('shout', 'loudness', ('.shout',), 'Shouting', True, lambda data, report, **options: data.decode(),\n"
+        "           lambda text, report, **options: text.upper().encode(), sniff=lambda data: data.startswith(b'!')),\n"
+        "    Format('quiet', 'loudness', ('.quiet',), 'Quiet', False, lambda data, report, **options: data.decode(),\n"
+        "           lambda text, report, **options: text.lower().encode()),\n"
+        "]\n"
+        "DESKTOP_DEFAULTS = {'shout': 'quiet'}\n"
+        "DEVICE_DEFAULTS = {'quiet': 'shout'}\n")
+    register_converters(discover_plugins(plugins))
+    assert registry.format_for_extension(".SHOUT") == "shout" and registry.sniff_format(b"!Hello") == "shout"
+    assert registry.convert(b"!Hello").data == b"!hello"
+    assert registry.convert(b"Hello", "quiet").data == b"HELLO"

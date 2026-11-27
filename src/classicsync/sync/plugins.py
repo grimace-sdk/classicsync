@@ -19,6 +19,7 @@ log = logging.getLogger("classicsync.sync")
 
 ENTRY_POINT_GROUP = "classicsync.sync_providers"
 CONDUIT_ENTRY_POINT_GROUP = "classicsync.palm_conduits"
+CONVERTER_ENTRY_POINT_GROUP = "classicsync.converters"
 LIBRARY_FOLDER = "lib"
 
 ORIGIN_BUILTIN = "built-in"
@@ -40,6 +41,7 @@ class PluginSource:
     providers: list = field(default_factory=list)
     errors: list = field(default_factory=list)
     conduits: list = field(default_factory=list)
+    converters: list = field(default_factory=list)
 
 
 def normalized_name(name):
@@ -112,7 +114,7 @@ def is_inside(path, directory):
 
 def distribution_entry_points(distribution):
     return [entry_point for entry_point in distribution.entry_points
-            if entry_point.group in (ENTRY_POINT_GROUP, CONDUIT_ENTRY_POINT_GROUP)]
+            if entry_point.group in (ENTRY_POINT_GROUP, CONDUIT_ENTRY_POINT_GROUP, CONVERTER_ENTRY_POINT_GROUP)]
 
 
 def source_from_distribution(distribution, origin):
@@ -128,7 +130,9 @@ def source_from_distribution(distribution, origin):
             log.warning("sync provider %s failed to load: %s", entry_point.name, error)
             source.errors.append(f"{entry_point.name}: {error}")
             continue
-        if entry_point.group == CONDUIT_ENTRY_POINT_GROUP:
+        if entry_point.group == CONVERTER_ENTRY_POINT_GROUP:
+            source.converters.append(loaded)
+        elif entry_point.group == CONDUIT_ENTRY_POINT_GROUP:
             source.conduits.extend(conduits_in_module(loaded) if inspect.ismodule(loaded) else [loaded])
         else:
             source.providers.extend(providers_in_module(loaded) if inspect.ismodule(loaded) else [loaded])
@@ -184,6 +188,8 @@ def file_sources(directory):
             module = load_plugin_module(path)
             source.providers = providers_in_module(module)
             source.conduits = conduits_in_module(module)
+            if getattr(module, "CONVERSION_FORMATS", None):
+                source.converters = [module]
             source.version = str(getattr(module, "__version__", ""))
         except Exception as error:
             log.warning("sync plugin %s failed to load: %s", path, error)
@@ -240,3 +246,25 @@ def conduits_from_sources(sources):
 
 def load_conduits(plugin_directory=None):
     return conduits_from_sources(discover_plugins(plugin_directory))
+
+
+def register_converters(sources):
+    from ..convert.registry import register_formats
+    for source in sources:
+        for module in source.converters:
+            try:
+                register_formats(list(module.CONVERSION_FORMATS), getattr(module, "DESKTOP_DEFAULTS", None),
+                                 getattr(module, "DEVICE_DEFAULTS", None))
+            except Exception as error:
+                log.warning("conversion plugin %s failed to load: %s", getattr(module, "__name__", module), error)
+                source.errors.append(str(error))
+
+
+_loaded_conversion_directories = set()
+
+
+def load_conversion_plugins(plugin_directory=None):
+    if plugin_directory in _loaded_conversion_directories:
+        return
+    _loaded_conversion_directories.add(plugin_directory)
+    register_converters(discover_plugins(plugin_directory))
