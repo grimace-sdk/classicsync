@@ -73,9 +73,9 @@ def test_todo_keeps_palm_priority():
 
 
 class FakePalm(Transport):
-    def __init__(self, databases, user_name="Phil Howard", user_id=0x1234):
+    def __init__(self, databases, user_name="Phil Howard", user_id=0x1234, user=None):
         self.databases = databases
-        self.user = {"id": user_id, "name": user_name, "pc": 0}
+        self.user = user if user is not None else {"id": user_id, "name": user_name, "pc": 0, "last_sync": bytes(8)}
         self.handles = {}
         self.incoming = asyncio.Queue()
         self.pending = b""
@@ -128,11 +128,12 @@ class FakePalm(Transport):
         arguments = self.arguments(payload)
         if command == 0x10:
             name = self.user["name"].encode() + b"\0"
-            return self.reply(0x10, struct.pack(">III", self.user["id"], 0, self.user["pc"]) + bytes(16)
+            return self.reply(0x10, struct.pack(">III", self.user["id"], 0, self.user["pc"]) + self.user["last_sync"] * 2
                               + bytes([len(name), 0]) + name)
         if command == 0x11:
             data = arguments[0]
             self.user["id"], _viewer, self.user["pc"] = struct.unpack_from(">III", data)
+            self.user["last_sync"] = data[12:20]
             self.user["name"] = data[22:].split(b"\0")[0].decode()
             return self.reply(0x11)
         if command == 0x17:
@@ -213,7 +214,8 @@ def test_palm_sync_copies_handheld_records_and_back(run, tmp_path):
     databases = handheld_databases()
     partnership = create_palm_partnership("Phil Howard", 0x1234, base=tmp_path / "partnerships")
     folder = tmp_path / "desktop"
-    report = run(lambda: sync_once(FakePalm(databases), partnership, folder))
+    user = FakePalm(databases).user
+    report = run(lambda: sync_once(FakePalm(databases, user=user), partnership, folder))
     assert not report.errors and report.device == "Phil Howard"
     contact = next((folder / "Contacts").glob("*.vcf")).read_text()
     assert "Fellows" in contact and "jane@example.com" in contact and "CATEGORIES:Business" in contact
@@ -225,9 +227,9 @@ def test_palm_sync_copies_handheld_records_and_back(run, tmp_path):
 
     task_path.write_text(task_path.read_text().replace("Buy batteries", "Buy AA batteries").replace("CATEGORIES:Personal",
                                                                                                    "CATEGORIES:Errands"))
-    palm = FakePalm(databases)
+    palm = FakePalm(databases, user=user)
     report = run(lambda: sync_once(palm, partnership, folder))
-    assert not report.errors
+    assert not report.errors and not report.slow_sync
     record_id, _attributes, category, data = databases["ToDoDB"]["records"][0]
     assert record_id == 0x400003 and records.parse_todo(data).description == "Buy AA batteries"
     assert records.parse_categories(databases["ToDoDB"]["app_info"]).name_of(category) == "Errands"
@@ -302,3 +304,42 @@ def test_conduits_load_from_plugin_files_and_run(run, tmp_path):
     report = run(scenario)
     assert not report.errors and "giraffe ran" in messages
     assert sys.modules["classicsync_sync_plugin_giraffe"].RUNS == ["Phil Howard"]
+
+
+class TickingClock:
+    moment = None
+
+    @classmethod
+    def now(cls, tz=None):
+        from datetime import datetime, timedelta
+        cls.moment = (cls.moment or datetime(2026, 11, 27, 12, 0, 0)) + timedelta(seconds=1)
+        return cls.moment
+
+
+def test_two_handhelds_sharing_a_user_never_lose_records(run, tmp_path, monkeypatch):
+    from classicsync.palm import sync as palm_sync
+    monkeypatch.setattr(palm_sync, "datetime", TickingClock)
+    first = handheld_databases()
+    second = handheld_databases()
+    for database in second.values():
+        database["records"] = []
+    second["MemoDB"]["records"] = [(0x700001, 0x40, 0, records.build_memo("Only on the second handheld"))]
+    partnership = create_palm_partnership("Phil Howard", 0x1234, base=tmp_path / "partnerships")
+    folder = tmp_path / "desktop"
+    first_user = FakePalm(first).user
+    second_user = FakePalm(second).user
+    assert not run(lambda: sync_once(FakePalm(first, user=first_user), partnership, folder)).errors
+    memo_files = sorted(path.name for path in (folder / "Notes").rglob("*.md"))
+    report = run(lambda: sync_once(FakePalm(second, user=second_user), partnership, folder))
+    assert report.slow_sync and not report.errors
+    assert not any(action.action == "delete" for action in report.actions)
+    assert set(memo_files) <= {path.name for path in (folder / "Notes").rglob("*.md")}
+    second_memos = {records.parse_memo(data) for _id, _a, _c, data in second["MemoDB"]["records"]}
+    assert {"Shopping list\nmilk: 2 pints\n", "Only on the second handheld"} <= second_memos
+    assert len(second["AddressDB"]["records"]) == 1 and len(second["ToDoDB"]["records"]) == 1
+    report = run(lambda: sync_once(FakePalm(first, user=first_user), partnership, folder))
+    assert report.slow_sync and not any(action.action == "delete" for action in report.actions)
+    first_memos = [records.parse_memo(data) for _id, _a, _c, data in first["MemoDB"]["records"]]
+    assert "Only on the second handheld" in first_memos and len(first_memos) == len(set(first_memos))
+    report = run(lambda: sync_once(FakePalm(first, user=first_user), partnership, folder))
+    assert not report.slow_sync
