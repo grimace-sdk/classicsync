@@ -4,6 +4,7 @@ from pathlib import Path
 
 from ..paths import data_directory
 from .appmgr import AppManagerComponent, read_appmgr_ini
+from .cbea import read_cbea
 from .package import InstallError, read_cab_package
 
 RECORD_FILE_NAME = "apps.json"
@@ -20,6 +21,7 @@ class DesktopApp:
     ini_path: str
     cab_files: list = field(default_factory=list)
     uninstall: str = ""
+    cbea_path: str = ""
 
     def to_component(self):
         return AppManagerComponent(
@@ -92,13 +94,27 @@ class DesktopAppRecords:
         self.save()
         return app
 
+    def add_cbea(self, path):
+        package = read_cbea(path)
+        app = DesktopApp(
+            name=package.program,
+            description=package.describe(),
+            ini_path="",
+            cbea_path=str(Path(path).resolve()),
+        )
+        self.apps[app.name.lower()] = app
+        self.save()
+        return app
+
     def add_file(self, path):
         path = Path(path)
+        if path.suffix.lower() == ".cbea":
+            return [self.add_cbea(path)]
         if path.suffix.lower() == ".ini":
             return [self.add_component(component) for component in read_appmgr_ini(path)]
         if path.suffix.lower() == ".cab":
             return [self.add_cab(read_cab_package(path))]
-        raise InstallError(f"{path.name}: expected a .ini or .cab file")
+        raise InstallError(f"{path.name}: expected a .ini, .cab or .cbea file")
 
     def remove(self, name):
         removed = self.apps.pop(name.lower(), None)

@@ -312,6 +312,31 @@ def test_cbea_install_stages_package_and_runs_coinstall(run, tmp_path):
     run(scenario)
 
 
+def test_desktop_records_keep_cbea_packages(tmp_path, monkeypatch):
+    from classicsync.install import DesktopAppRecords
+    monkeypatch.setenv("CLASSICSYNC_HOME", str(tmp_path))
+    path = tmp_path / "Hello.cbea"
+    path.write_bytes(sample_package())
+    DesktopAppRecords().add_file(path)
+    app = DesktopAppRecords().get("Hello Casio")
+    assert app.cbea_path == str(path.resolve())
+    assert app.to_component().packages() == []
+
+
+def test_add_remove_programs_takes_only_cbea_from_a_cassiopeia(tmp_path, monkeypatch):
+    pytest.importorskip("wx")
+    from classicsync.gui.common.app_manager import add_package_files
+    from classicsync.install import DesktopAppRecords
+    monkeypatch.setenv("CLASSICSYNC_HOME", str(tmp_path))
+    package = tmp_path / "Hello.cbea"
+    package.write_bytes(sample_package())
+    records = DesktopAppRecords()
+    problems = add_package_files(records, [tmp_path / "App.cab", tmp_path / "App.ini", package], casio=True)
+    assert len(problems) == 2 and all(".cbea packages only" in problem for problem in problems)
+    assert [app.name for app in records.all()] == ["Hello Casio"]
+    assert add_package_files(DesktopAppRecords(tmp_path / "other.json"), [package], casio=False)
+
+
 class StreamTransport:
     def __init__(self, reader, writer):
         self.reader = reader

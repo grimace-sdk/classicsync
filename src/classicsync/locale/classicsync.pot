@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: classicsync\n"
-"POT-Creation-Date: 2026-11-27 11:05+0000\n"
+"POT-Creation-Date: 2026-11-29 20:11+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -49,15 +49,15 @@ msgid_plural "  {count} free slots"
 msgstr[0] ""
 msgstr[1] ""
 
-#: classicsync/gui/frontends/hpcexplorer11/browser.py:31
+#: classicsync/gui/frontends/hpcexplorer11/browser.py:32
 msgid " (Free space: %d.%dMB)"
 msgstr ""
 
-#: classicsync/gui/frontends/hpcexplorer11/explorer.py:25
+#: classicsync/gui/frontends/hpcexplorer11/explorer.py:27
 msgid " All Folders"
 msgstr ""
 
-#: classicsync/gui/frontends/hpcexplorer11/explorer.py:26
+#: classicsync/gui/frontends/hpcexplorer11/explorer.py:28
 msgid " Contents of '%s'"
 msgstr ""
 
@@ -77,11 +77,11 @@ msgstr ""
 msgid " with {count} message(s)"
 msgstr ""
 
-#: classicsync/gui/common/device_browser.py:160
+#: classicsync/gui/common/device_browser.py:153
 msgid "%1 (%2!d! bytes)"
 msgstr ""
 
-#: classicsync/gui/common/device_browser.py:149 classicsync/gui/frontends/ceservices22/device_properties.py:83
+#: classicsync/gui/common/device_browser.py:142 classicsync/gui/frontends/ceservices22/device_properties.py:83
 msgid "%1 Properties"
 msgstr ""
 
@@ -89,11 +89,11 @@ msgstr ""
 msgid "%1!d! items not synchronized"
 msgstr ""
 
-#: classicsync/gui/common/device_browser.py:313 classicsync/gui/common/device_browser.py:357 classicsync/gui/frontends/ceservices22/mobile_devices.py:468
+#: classicsync/gui/common/device_browser.py:310 classicsync/gui/common/device_browser.py:354 classicsync/gui/frontends/ceservices22/mobile_devices.py:470
 msgid "%1!d! object(s)"
 msgstr ""
 
-#: classicsync/gui/common/device_browser.py:355 classicsync/gui/frontends/ceservices22/mobile_devices.py:467
+#: classicsync/gui/common/device_browser.py:352 classicsync/gui/frontends/ceservices22/mobile_devices.py:469
 msgid "%1!d! object(s) selected"
 msgstr ""
 
@@ -109,19 +109,19 @@ msgstr ""
 msgid "%1!s!: %2!d! of 1 item completed"
 msgstr ""
 
-#: classicsync/gui/common/transfers.py:87
+#: classicsync/gui/common/transfers.py:84
 msgid "%1Copy (%3!d!) of %2"
 msgstr ""
 
-#: classicsync/gui/common/transfers.py:84
+#: classicsync/gui/common/transfers.py:81
 msgid "%1Copy of %2"
 msgstr ""
 
-#: classicsync/gui/common/transfers.py:97
+#: classicsync/gui/common/transfers.py:94
 msgid "%1Shortcut (%3!d!) to %2.lnk"
 msgstr ""
 
-#: classicsync/gui/common/transfers.py:94
+#: classicsync/gui/common/transfers.py:91
 msgid "%1Shortcut to %2.lnk"
 msgstr ""
 
@@ -157,11 +157,11 @@ msgstr ""
 msgid "%d items out-of-date."
 msgstr ""
 
-#: classicsync/gui/frontends/hpcexplorer11/browser.py:125
+#: classicsync/gui/frontends/hpcexplorer11/browser.py:126
 msgid "%d object(s)"
 msgstr ""
 
-#: classicsync/gui/frontends/hpcexplorer11/browser.py:133
+#: classicsync/gui/frontends/hpcexplorer11/browser.py:134
 msgid "%d object(s) selected"
 msgstr ""
 
@@ -201,7 +201,7 @@ msgstr ""
 msgid "%s Confirm Restore"
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:471 classicsync/gui/frontends/ceservices22/tray.py:40
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:473 classicsync/gui/frontends/ceservices22/tray.py:40
 msgid "%s Connected"
 msgstr ""
 
@@ -209,11 +209,11 @@ msgstr ""
 msgid "%s Connected, %s"
 msgstr ""
 
-#: classicsync/gui/common/device_browser.py:103
+#: classicsync/gui/common/device_browser.py:96
 msgid "%s File"
 msgstr ""
 
-#: classicsync/gui/common/app_manager.py:14
+#: classicsync/gui/common/app_manager.py:16
 msgid "%s K"
 msgstr ""
 
@@ -221,15 +221,15 @@ msgstr ""
 msgid "%s Properties"
 msgstr ""
 
-#: classicsync/gui/common/device_browser.py:108
+#: classicsync/gui/common/device_browser.py:101
 msgid "%s bytes"
 msgstr ""
 
-#: classicsync/gui/common/device_browser.py:109
+#: classicsync/gui/common/device_browser.py:102
 msgid "%sKB"
 msgstr ""
 
-#: classicsync/gui/frontends/hpcexplorer11/explorer.py:204
+#: classicsync/gui/frontends/hpcexplorer11/explorer.py:206
 msgid "&About H/PC Explorer..."
 msgstr ""
 
@@ -257,7 +257,7 @@ msgstr ""
 msgid "&ActiveSync Options..."
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:308
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:310
 msgid "&Application Manager..."
 msgstr ""
 
@@ -265,7 +265,7 @@ msgstr ""
 msgid "&Apply"
 msgstr ""
 
-#: classicsync/gui/frontends/hpcexplorer11/browser.py:167
+#: classicsync/gui/frontends/hpcexplorer11/browser.py:168
 msgid "&Arrange Icons"
 msgstr ""
 
@@ -273,7 +273,7 @@ msgstr ""
 msgid "&At all times (I plan to use my COM port only for connecting to my mobile device)."
 msgstr ""
 
-#: classicsync/gui/frontends/hpcexplorer11/browser.py:166
+#: classicsync/gui/frontends/hpcexplorer11/browser.py:167
 msgid "&Auto Arrange"
 msgstr ""
 
@@ -285,15 +285,15 @@ msgstr ""
 msgid "&Automatically synchronize upon connecting"
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:297
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:299
 msgid "&Back"
 msgstr ""
 
-#: classicsync/gui/frontends/hpcexplorer11/explorer.py:194
+#: classicsync/gui/frontends/hpcexplorer11/explorer.py:196
 msgid "&Back Up Now"
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:306
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:308
 msgid "&Back Up Now..."
 msgstr ""
 
@@ -313,7 +313,7 @@ msgstr ""
 msgid "&Backup/Restore..."
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:67 classicsync/gui/frontends/ceservices22/sync_status.py:36 classicsync/gui/frontends/hpcexplorer11/explorer.py:199
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:69 classicsync/gui/frontends/ceservices22/sync_status.py:36 classicsync/gui/frontends/hpcexplorer11/explorer.py:201
 msgid "&Best of the Web"
 msgstr ""
 
@@ -333,7 +333,7 @@ msgstr ""
 msgid "&Choose the point sizes to convert:"
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:266 classicsync/gui/frontends/ceservices22/sync_status.py:88 classicsync/gui/frontends/hpcexplorer11/explorer.py:181
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:268 classicsync/gui/frontends/ceservices22/sync_status.py:88 classicsync/gui/frontends/hpcexplorer11/explorer.py:183
 msgid "&Close"
 msgstr ""
 
@@ -345,7 +345,7 @@ msgstr ""
 msgid "&Combine the items on my device with the items on this computer."
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:313
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:315
 msgid "&Communications Troubleshooter"
 msgstr ""
 
@@ -369,11 +369,11 @@ msgstr ""
 msgid "&Convert files when synchronized, copied or moved"
 msgstr ""
 
-#: classicsync/gui/common/device_browser.py:412 classicsync/gui/frontends/ceservices22/mobile_devices.py:649 classicsync/gui/frontends/ceservices22/mobile_devices.py:271 classicsync/gui/frontends/hpcexplorer11/browser.py:179
+#: classicsync/gui/common/device_browser.py:409 classicsync/gui/frontends/ceservices22/mobile_devices.py:650 classicsync/gui/frontends/ceservices22/mobile_devices.py:273 classicsync/gui/frontends/hpcexplorer11/browser.py:180
 msgid "&Copy"
 msgstr ""
 
-#: classicsync/gui/frontends/hpcexplorer11/explorer.py:183
+#: classicsync/gui/frontends/hpcexplorer11/explorer.py:185
 msgid "&Copy\tCtrl+C"
 msgstr ""
 
@@ -385,7 +385,7 @@ msgstr ""
 msgid "&Data Synchronization Settings..."
 msgstr ""
 
-#: classicsync/gui/common/device_browser.py:416 classicsync/gui/frontends/activesync31/partnership_wizard.py:162 classicsync/gui/frontends/ceservices22/mobile_devices.py:258 classicsync/gui/frontends/ceservices22/mobile_devices.py:606 classicsync/gui/frontends/ceservices22/mobile_devices.py:651 classicsync/gui/frontends/ceservices22/partnership_wizard.py:161 classicsync/gui/frontends/hpcexplorer11/browser.py:180 classicsync/gui/frontends/hpcexplorer11/explorer.py:179
+#: classicsync/gui/common/device_browser.py:413 classicsync/gui/frontends/activesync31/partnership_wizard.py:162 classicsync/gui/frontends/ceservices22/mobile_devices.py:260 classicsync/gui/frontends/ceservices22/mobile_devices.py:607 classicsync/gui/frontends/ceservices22/mobile_devices.py:652 classicsync/gui/frontends/ceservices22/partnership_wizard.py:161 classicsync/gui/frontends/hpcexplorer11/browser.py:181 classicsync/gui/frontends/hpcexplorer11/explorer.py:181
 msgid "&Delete"
 msgstr ""
 
@@ -397,11 +397,11 @@ msgstr ""
 msgid "&Desktop software:"
 msgstr ""
 
-#: classicsync/gui/frontends/activesync31/main_window.py:161 classicsync/gui/frontends/ceservices22/mobile_devices.py:284 classicsync/gui/frontends/ceservices22/mobile_devices.py:624 classicsync/gui/frontends/hpcexplorer11/browser.py:159 classicsync/gui/frontends/hpcexplorer11/explorer.py:191
+#: classicsync/gui/frontends/activesync31/main_window.py:161 classicsync/gui/frontends/ceservices22/mobile_devices.py:286 classicsync/gui/frontends/ceservices22/mobile_devices.py:625 classicsync/gui/frontends/hpcexplorer11/browser.py:160 classicsync/gui/frontends/hpcexplorer11/explorer.py:193
 msgid "&Details"
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:65 classicsync/gui/frontends/ceservices22/sync_status.py:34 classicsync/gui/frontends/hpcexplorer11/explorer.py:197
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:67 classicsync/gui/frontends/ceservices22/sync_status.py:34 classicsync/gui/frontends/hpcexplorer11/explorer.py:199
 msgid "&Developer Forum"
 msgstr ""
 
@@ -417,7 +417,7 @@ msgstr ""
 msgid "&Don't prompt me, and always:"
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:275 classicsync/gui/frontends/ceservices22/sync_status.py:93 classicsync/gui/frontends/hpcexplorer11/explorer.py:206
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:277 classicsync/gui/frontends/ceservices22/sync_status.py:93 classicsync/gui/frontends/hpcexplorer11/explorer.py:208
 msgid "&Edit"
 msgstr ""
 
@@ -445,7 +445,7 @@ msgstr ""
 msgid "&Exit Setup"
 msgstr ""
 
-#: classicsync/gui/frontends/activesync31/main_window.py:145 classicsync/gui/frontends/ceservices22/mobile_devices.py:251 classicsync/gui/frontends/ceservices22/mobile_devices.py:601 classicsync/gui/frontends/ceservices22/mobile_devices.py:648
+#: classicsync/gui/frontends/activesync31/main_window.py:145 classicsync/gui/frontends/ceservices22/mobile_devices.py:253 classicsync/gui/frontends/ceservices22/mobile_devices.py:602 classicsync/gui/frontends/ceservices22/mobile_devices.py:649
 msgid "&Explore"
 msgstr ""
 
@@ -453,7 +453,7 @@ msgstr ""
 msgid "&Explore..."
 msgstr ""
 
-#: classicsync/gui/frontends/activesync31/main_window.py:152 classicsync/gui/frontends/ceservices22/mobile_devices.py:267 classicsync/gui/frontends/ceservices22/sync_status.py:89 classicsync/gui/frontends/hpcexplorer11/explorer.py:206 classicsync/gui/frontends/pcconnect10/__init__.py:101
+#: classicsync/gui/frontends/activesync31/main_window.py:152 classicsync/gui/frontends/ceservices22/mobile_devices.py:269 classicsync/gui/frontends/ceservices22/sync_status.py:89 classicsync/gui/frontends/hpcexplorer11/explorer.py:208 classicsync/gui/frontends/pcconnect10/__init__.py:101
 msgid "&File"
 msgstr ""
 
@@ -465,15 +465,15 @@ msgstr ""
 msgid "&Folder Synchronization Settings..."
 msgstr ""
 
-#: classicsync/gui/frontends/hpcexplorer11/explorer.py:188
+#: classicsync/gui/frontends/hpcexplorer11/explorer.py:190
 msgid "&Folders"
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:298
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:300
 msgid "&Forward"
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:65 classicsync/gui/frontends/ceservices22/sync_status.py:34 classicsync/gui/frontends/hpcexplorer11/explorer.py:196
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:67 classicsync/gui/frontends/ceservices22/sync_status.py:34 classicsync/gui/frontends/hpcexplorer11/explorer.py:198
 msgid "&Free Stuff"
 msgstr ""
 
@@ -481,7 +481,7 @@ msgstr ""
 msgid "&Get Connected..."
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:300
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:302
 msgid "&Go"
 msgstr ""
 
@@ -493,7 +493,7 @@ msgstr ""
 msgid "&H/PC Explorer"
 msgstr ""
 
-#: classicsync/gui/common/app_manager.py:149 classicsync/gui/common/backup_dialogs.py:286 classicsync/gui/common/conflicts.py:218 classicsync/gui/frontends/activesync31/main_window.py:177 classicsync/gui/frontends/ceservices22/mobile_devices.py:319 classicsync/gui/frontends/ceservices22/sync_status.py:116 classicsync/gui/frontends/hpcexplorer11/explorer.py:207 classicsync/gui/frontends/pcconnect10/__init__.py:118
+#: classicsync/gui/common/app_manager.py:187 classicsync/gui/common/backup_dialogs.py:286 classicsync/gui/common/conflicts.py:218 classicsync/gui/frontends/activesync31/main_window.py:177 classicsync/gui/frontends/ceservices22/mobile_devices.py:321 classicsync/gui/frontends/ceservices22/sync_status.py:116 classicsync/gui/frontends/hpcexplorer11/explorer.py:209 classicsync/gui/frontends/pcconnect10/__init__.py:118
 msgid "&Help"
 msgstr ""
 
@@ -525,7 +525,7 @@ msgstr ""
 msgid "&Install New Port"
 msgstr ""
 
-#: classicsync/gui/common/app_manager.py:48
+#: classicsync/gui/common/app_manager.py:50
 msgid "&Install program into the default installation folder"
 msgstr ""
 
@@ -537,7 +537,7 @@ msgstr ""
 msgid "&Install:"
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:274 classicsync/gui/frontends/ceservices22/sync_status.py:92 classicsync/gui/frontends/hpcexplorer11/explorer.py:185
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:276 classicsync/gui/frontends/ceservices22/sync_status.py:92 classicsync/gui/frontends/hpcexplorer11/explorer.py:187
 msgid "&Invert Selection"
 msgstr ""
 
@@ -553,7 +553,7 @@ msgstr ""
 msgid "&Language:"
 msgstr ""
 
-#: classicsync/gui/frontends/hpcexplorer11/browser.py:158
+#: classicsync/gui/frontends/hpcexplorer11/browser.py:159
 msgid "&Large Icons"
 msgstr ""
 
@@ -561,7 +561,7 @@ msgstr ""
 msgid "&Leave the item unresolved. (Click \"Resolve items...\" to choose which item to keep.)"
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:283 classicsync/gui/frontends/ceservices22/mobile_devices.py:623 classicsync/gui/frontends/hpcexplorer11/browser.py:159 classicsync/gui/frontends/hpcexplorer11/explorer.py:191
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:285 classicsync/gui/frontends/ceservices22/mobile_devices.py:624 classicsync/gui/frontends/hpcexplorer11/browser.py:160 classicsync/gui/frontends/hpcexplorer11/explorer.py:193
 msgid "&List"
 msgstr ""
 
@@ -601,7 +601,7 @@ msgstr ""
 msgid "&Network"
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:257 classicsync/gui/frontends/hpcexplorer11/explorer.py:178
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:259 classicsync/gui/frontends/hpcexplorer11/explorer.py:180
 msgid "&New Folder"
 msgstr ""
 
@@ -633,7 +633,7 @@ msgstr ""
 msgid "&Only while the Mobile Devices window is open (I may need to use my COM port for another purpose)."
 msgstr ""
 
-#: classicsync/gui/common/device_browser.py:406 classicsync/gui/frontends/ceservices22/mobile_devices.py:251 classicsync/gui/frontends/ceservices22/mobile_devices.py:601 classicsync/gui/frontends/ceservices22/mobile_devices.py:648 classicsync/gui/frontends/hpcexplorer11/browser.py:176 classicsync/gui/frontends/hpcexplorer11/explorer.py:178
+#: classicsync/gui/common/device_browser.py:403 classicsync/gui/frontends/ceservices22/mobile_devices.py:253 classicsync/gui/frontends/ceservices22/mobile_devices.py:602 classicsync/gui/frontends/ceservices22/mobile_devices.py:649 classicsync/gui/frontends/hpcexplorer11/browser.py:177 classicsync/gui/frontends/hpcexplorer11/explorer.py:180
 msgid "&Open"
 msgstr ""
 
@@ -653,7 +653,7 @@ msgstr ""
 msgid "&Open Mobile Devices"
 msgstr ""
 
-#: classicsync/gui/frontends/activesync31/main_window.py:165 classicsync/gui/frontends/ceservices22/activesync.py:245 classicsync/gui/frontends/ceservices22/mobile_devices.py:293 classicsync/gui/frontends/ceservices22/sync_status.py:102 classicsync/gui/frontends/hpcexplorer11/explorer.py:192 classicsync/gui/frontends/hpcexplorer11/synchronization.py:197 classicsync/gui/frontends/pcconnect10/__init__.py:114
+#: classicsync/gui/frontends/activesync31/main_window.py:165 classicsync/gui/frontends/ceservices22/activesync.py:245 classicsync/gui/frontends/ceservices22/mobile_devices.py:295 classicsync/gui/frontends/ceservices22/sync_status.py:102 classicsync/gui/frontends/hpcexplorer11/explorer.py:194 classicsync/gui/frontends/hpcexplorer11/synchronization.py:197 classicsync/gui/frontends/pcconnect10/__init__.py:114
 msgid "&Options..."
 msgstr ""
 
@@ -661,11 +661,11 @@ msgstr ""
 msgid "&Password:"
 msgstr ""
 
-#: classicsync/gui/common/device_browser.py:413 classicsync/gui/common/device_browser.py:421 classicsync/gui/frontends/ceservices22/mobile_devices.py:271 classicsync/gui/frontends/ceservices22/mobile_devices.py:637 classicsync/gui/frontends/hpcexplorer11/browser.py:169
+#: classicsync/gui/common/device_browser.py:410 classicsync/gui/common/device_browser.py:418 classicsync/gui/frontends/ceservices22/mobile_devices.py:273 classicsync/gui/frontends/ceservices22/mobile_devices.py:638 classicsync/gui/frontends/hpcexplorer11/browser.py:170
 msgid "&Paste"
 msgstr ""
 
-#: classicsync/gui/frontends/hpcexplorer11/explorer.py:183
+#: classicsync/gui/frontends/hpcexplorer11/explorer.py:185
 msgid "&Paste\tCtrl+V"
 msgstr ""
 
@@ -673,11 +673,11 @@ msgstr ""
 msgid "&Port:"
 msgstr ""
 
-#: classicsync/gui/frontends/hpcexplorer11/browser.py:178 classicsync/gui/frontends/hpcexplorer11/explorer.py:178
+#: classicsync/gui/frontends/hpcexplorer11/browser.py:179 classicsync/gui/frontends/hpcexplorer11/explorer.py:180
 msgid "&Print"
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:65 classicsync/gui/frontends/ceservices22/sync_status.py:34 classicsync/gui/frontends/hpcexplorer11/explorer.py:196
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:67 classicsync/gui/frontends/ceservices22/sync_status.py:34 classicsync/gui/frontends/hpcexplorer11/explorer.py:198
 msgid "&Product News"
 msgstr ""
 
@@ -693,11 +693,11 @@ msgstr ""
 msgid "&Provider..."
 msgstr ""
 
-#: classicsync/gui/common/device_browser.py:168
+#: classicsync/gui/common/device_browser.py:161
 msgid "&Read-only"
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:292 classicsync/gui/frontends/ceservices22/sync_status.py:102 classicsync/gui/frontends/hpcexplorer11/explorer.py:192
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:294 classicsync/gui/frontends/ceservices22/sync_status.py:102 classicsync/gui/frontends/hpcexplorer11/explorer.py:194
 msgid "&Refresh"
 msgstr ""
 
@@ -709,7 +709,7 @@ msgstr ""
 msgid "&Remove Duplicates"
 msgstr ""
 
-#: classicsync/gui/common/app_manager.py:145
+#: classicsync/gui/common/app_manager.py:183
 msgid "&Remove..."
 msgstr ""
 
@@ -781,7 +781,7 @@ msgstr ""
 msgid "&Skip All"
 msgstr ""
 
-#: classicsync/gui/frontends/hpcexplorer11/browser.py:158
+#: classicsync/gui/frontends/hpcexplorer11/browser.py:159
 msgid "&Small Icons"
 msgstr ""
 
@@ -789,7 +789,7 @@ msgstr ""
 msgid "&Start"
 msgstr ""
 
-#: classicsync/gui/frontends/hpcexplorer11/explorer.py:193
+#: classicsync/gui/frontends/hpcexplorer11/explorer.py:195
 msgid "&Synchronization Manager..."
 msgstr ""
 
@@ -805,11 +805,11 @@ msgstr ""
 msgid "&Synchronize {database}"
 msgstr ""
 
-#: classicsync/gui/frontends/activesync31/main_window.py:160 classicsync/gui/frontends/ceservices22/mobile_devices.py:278 classicsync/gui/frontends/ceservices22/sync_status.py:95 classicsync/gui/frontends/hpcexplorer11/explorer.py:188
+#: classicsync/gui/frontends/activesync31/main_window.py:160 classicsync/gui/frontends/ceservices22/mobile_devices.py:280 classicsync/gui/frontends/ceservices22/sync_status.py:95 classicsync/gui/frontends/hpcexplorer11/explorer.py:190
 msgid "&Toolbar"
 msgstr ""
 
-#: classicsync/gui/frontends/activesync31/main_window.py:171 classicsync/gui/frontends/ceservices22/mobile_devices.py:309 classicsync/gui/frontends/ceservices22/sync_status.py:109 classicsync/gui/frontends/hpcexplorer11/explorer.py:206 classicsync/gui/frontends/pcconnect10/__init__.py:109
+#: classicsync/gui/frontends/activesync31/main_window.py:171 classicsync/gui/frontends/ceservices22/mobile_devices.py:311 classicsync/gui/frontends/ceservices22/sync_status.py:109 classicsync/gui/frontends/hpcexplorer11/explorer.py:208 classicsync/gui/frontends/pcconnect10/__init__.py:109
 msgid "&Tools"
 msgstr ""
 
@@ -817,19 +817,19 @@ msgstr ""
 msgid "&Type:"
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:270
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:272
 msgid "&Undo"
 msgstr ""
 
-#: classicsync/gui/frontends/hpcexplorer11/explorer.py:182
+#: classicsync/gui/frontends/hpcexplorer11/explorer.py:184
 msgid "&Undo\tCtrl+Z"
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:299
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:301
 msgid "&Up One Level"
 msgstr ""
 
-#: classicsync/gui/frontends/activesync31/main_window.py:162 classicsync/gui/frontends/ceservices22/mobile_devices.py:294 classicsync/gui/frontends/ceservices22/mobile_devices.py:626 classicsync/gui/frontends/ceservices22/sync_status.py:103 classicsync/gui/frontends/hpcexplorer11/browser.py:161 classicsync/gui/frontends/hpcexplorer11/explorer.py:206
+#: classicsync/gui/frontends/activesync31/main_window.py:162 classicsync/gui/frontends/ceservices22/mobile_devices.py:296 classicsync/gui/frontends/ceservices22/mobile_devices.py:627 classicsync/gui/frontends/ceservices22/sync_status.py:103 classicsync/gui/frontends/hpcexplorer11/browser.py:162 classicsync/gui/frontends/hpcexplorer11/explorer.py:208
 msgid "&View"
 msgstr ""
 
@@ -885,19 +885,19 @@ msgstr ""
 msgid "* Use the serial cable to connect to a serial port of this desktop computer and click Next."
 msgstr ""
 
-#: classicsync/gui/frontends/hpcexplorer11/browser.py:21
+#: classicsync/gui/frontends/hpcexplorer11/browser.py:22
 msgid ".CPL     (Control Panel extension)"
 msgstr ""
 
-#: classicsync/gui/frontends/hpcexplorer11/browser.py:21
+#: classicsync/gui/frontends/hpcexplorer11/browser.py:22
 msgid ".DLL     (Application extension)"
 msgstr ""
 
-#: classicsync/gui/frontends/hpcexplorer11/browser.py:21
+#: classicsync/gui/frontends/hpcexplorer11/browser.py:22
 msgid ".DRV     (Device driver)"
 msgstr ""
 
-#: classicsync/gui/common/device_browser.py:108
+#: classicsync/gui/common/device_browser.py:101
 msgid "1 byte"
 msgstr ""
 
@@ -929,7 +929,7 @@ msgstr ""
 msgid "<--  Replace"
 msgstr ""
 
-#: classicsync/gui/common/app_manager.py:41
+#: classicsync/gui/common/app_manager.py:43
 msgid "<unavailable>"
 msgstr ""
 
@@ -941,11 +941,11 @@ msgstr ""
 msgid "A backup is in progress. Please try again later."
 msgstr ""
 
-#: classicsync/gui/common/device_browser.py:532
+#: classicsync/gui/common/device_browser.py:529
 msgid "A file name cannot contain any of the following characters: \\ / : * ? \" < > |"
 msgstr ""
 
-#: classicsync/gui/common/device_browser.py:943
+#: classicsync/gui/common/device_browser.py:940
 msgid "A folder with the name you specified already exists. Specify a different file name."
 msgstr ""
 
@@ -973,7 +973,7 @@ msgstr ""
 msgid "A&utomatically synchronize upon connecting."
 msgstr ""
 
-#: classicsync/cli.py:205
+#: classicsync/cli.py:200
 msgid "AC"
 msgstr ""
 
@@ -997,7 +997,7 @@ msgstr ""
 msgid "About PC Connect"
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:318
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:320
 msgid "About Windows CE &Services"
 msgstr ""
 
@@ -1009,11 +1009,11 @@ msgstr ""
 msgid "ActiveSync"
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:305 classicsync/gui/frontends/ceservices22/mobile_devices.py:603 classicsync/gui/frontends/ceservices22/sync_status.py:106 classicsync/gui/frontends/ceservices22/sync_status.py:265 classicsync/gui/frontends/ceservices22/sync_status.py:268
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:307 classicsync/gui/frontends/ceservices22/mobile_devices.py:604 classicsync/gui/frontends/ceservices22/sync_status.py:106 classicsync/gui/frontends/ceservices22/sync_status.py:265 classicsync/gui/frontends/ceservices22/sync_status.py:268
 msgid "ActiveSync &Options..."
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:304 classicsync/gui/frontends/ceservices22/mobile_devices.py:602 classicsync/gui/frontends/ceservices22/tray.py:66
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:306 classicsync/gui/frontends/ceservices22/mobile_devices.py:603 classicsync/gui/frontends/ceservices22/tray.py:66
 msgid "ActiveSync &Status..."
 msgstr ""
 
@@ -1057,7 +1057,7 @@ msgstr ""
 msgid "Add Files"
 msgstr ""
 
-#: classicsync/sync/providers/favorites/provider.py:327
+#: classicsync/sync/providers/favorites/provider.py:328
 msgid "Add to Favorites"
 msgstr ""
 
@@ -1065,7 +1065,7 @@ msgstr ""
 msgid "Add/Re&move Programs..."
 msgstr ""
 
-#: classicsync/gui/common/app_manager.py:13
+#: classicsync/gui/common/app_manager.py:15
 msgid "Add/Remove Programs"
 msgstr ""
 
@@ -1073,7 +1073,7 @@ msgstr ""
 msgid "Added to this computer:"
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:236
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:238
 msgid "Address"
 msgstr ""
 
@@ -1085,7 +1085,7 @@ msgstr ""
 msgid "Address book"
 msgstr ""
 
-#: classicsync/sync/providers/favorites/provider.py:324
+#: classicsync/sync/providers/favorites/provider.py:325
 msgid "Addresses of the pages to keep on the device, separated by ;."
 msgstr ""
 
@@ -1125,7 +1125,7 @@ msgstr ""
 msgid "Allow HotSync over &USB"
 msgstr ""
 
-#: classicsync/sync/providers/favorites/provider.py:328
+#: classicsync/sync/providers/favorites/provider.py:329
 msgid "Also put a shortcut to each page in Pocket Internet Explorer's Favorites."
 msgstr ""
 
@@ -1153,7 +1153,7 @@ msgstr ""
 msgid "Application"
 msgstr ""
 
-#: classicsync/gui/common/app_manager.py:39
+#: classicsync/gui/common/app_manager.py:41
 msgid "Application Downloading Complete"
 msgstr ""
 
@@ -1161,19 +1161,19 @@ msgstr ""
 msgid "Application Extension"
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:706
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:707
 msgid "Application Manager"
 msgstr ""
 
-#: classicsync/gui/common/app_manager.py:29
+#: classicsync/gui/common/app_manager.py:31
 msgid "Application Manager can run only when a mobile device is connected."
 msgstr ""
 
-#: classicsync/gui/common/app_manager.py:38
+#: classicsync/gui/common/app_manager.py:40
 msgid "Application Manager cannot install applications on a Handheld PC 1.0 device."
 msgstr ""
 
-#: classicsync/gui/common/app_manager.py:23
+#: classicsync/gui/common/app_manager.py:25
 msgid "Applications installed in this session will be automatically removed if you choose to cancel Setup now.\n\nDo you want to continue with Setup?"
 msgstr ""
 
@@ -1189,7 +1189,7 @@ msgstr ""
 msgid "Appointments that ended more than this many days ago are not synchronized."
 msgstr ""
 
-#: classicsync/gui/common/device_browser.py:169
+#: classicsync/gui/common/device_browser.py:162
 msgid "Ar&chive"
 msgstr ""
 
@@ -1197,15 +1197,15 @@ msgstr ""
 msgid "Archive"
 msgstr ""
 
-#: classicsync/gui/common/device_browser.py:550
+#: classicsync/gui/common/device_browser.py:547
 msgid "Are you sure you want to delete '{name}'?"
 msgstr ""
 
-#: classicsync/gui/common/device_browser.py:552
+#: classicsync/gui/common/device_browser.py:549
 msgid "Are you sure you want to delete these items?"
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:291 classicsync/gui/frontends/ceservices22/mobile_devices.py:630 classicsync/gui/frontends/ceservices22/sync_status.py:101 classicsync/gui/frontends/hpcexplorer11/explorer.py:192
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:293 classicsync/gui/frontends/ceservices22/mobile_devices.py:631 classicsync/gui/frontends/ceservices22/sync_status.py:101 classicsync/gui/frontends/hpcexplorer11/explorer.py:194
 msgid "Arrange &Icons"
 msgstr ""
 
@@ -1221,7 +1221,7 @@ msgstr ""
 msgid "Arranges the icons automatically."
 msgstr ""
 
-#: classicsync/gui/common/device_browser.py:167 classicsync/gui/frontends/hpcexplorer11/properties.py:92
+#: classicsync/gui/common/device_browser.py:160 classicsync/gui/frontends/hpcexplorer11/properties.py:92
 msgid "Attributes:"
 msgstr ""
 
@@ -1297,7 +1297,7 @@ msgstr ""
 msgid "B&ack Up Now"
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:216 classicsync/gui/frontends/ceservices22/mobile_devices.py:216
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:218 classicsync/gui/frontends/ceservices22/mobile_devices.py:218
 msgid "Back"
 msgstr ""
 
@@ -1329,7 +1329,7 @@ msgstr ""
 msgid "Backs up all H/PC files, data, and settings."
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:88
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:90
 msgid "Backs up all mobile device files, data, and settings."
 msgstr ""
 
@@ -1413,7 +1413,7 @@ msgstr ""
 msgid "Backup was unable to locate your backup file. Click OK to\r\nspecify a backup file. Click Cancel to cancel the backup."
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:306 classicsync/gui/frontends/hpcexplorer11/explorer.py:194
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:308 classicsync/gui/frontends/hpcexplorer11/explorer.py:196
 msgid "Backup/&Restore..."
 msgstr ""
 
@@ -1529,11 +1529,11 @@ msgstr ""
 msgid "Calendars"
 msgstr ""
 
-#: classicsync/gui/common/app_manager.py:85 classicsync/gui/common/app_manager.py:148 classicsync/gui/common/backup_dialogs.py:214 classicsync/gui/common/backup_dialogs.py:247 classicsync/gui/common/backup_dialogs.py:261 classicsync/gui/common/backup_dialogs.py:163 classicsync/gui/common/backup_dialogs.py:307 classicsync/gui/common/backup_dialogs.py:117 classicsync/gui/common/classic_wizard.py:35 classicsync/gui/common/conflicts.py:94 classicsync/gui/common/conflicts.py:187 classicsync/gui/common/file_conversion.py:85 classicsync/gui/common/font_conversion.py:39 classicsync/gui/common/plugin_settings.py:144 classicsync/gui/common/plugin_settings.py:195 classicsync/gui/common/plugin_settings.py:251 classicsync/gui/common/preferences.py:80 classicsync/gui/common/replace_dialog.py:103 classicsync/gui/common/replace_dialog.py:77 classicsync/gui/common/replace_dialog.py:81 classicsync/gui/frontends/activesync31/connection_settings.py:87 classicsync/gui/frontends/activesync31/get_connected.py:52 classicsync/gui/frontends/activesync31/partnership_wizard.py:83 classicsync/gui/frontends/ceservices22/activesync.py:208 classicsync/gui/frontends/ceservices22/activesync.py:389 classicsync/gui/frontends/ceservices22/get_connected.py:51 classicsync/gui/frontends/ceservices22/properties.py:52 classicsync/gui/frontends/ceservices22/sheet.py:14 classicsync/gui/frontends/hpcexplorer11/browser.py:54 classicsync/gui/frontends/hpcexplorer11/sheet.py:25 classicsync/gui/frontends/hpcexplorer11/synchronization.py:257 classicsync/gui/frontends/hpcexplorer11/synchronization.py:316 classicsync/gui/frontends/pcconnect10/dialogs.py:29 classicsync/gui/frontends/pcconnect10/dialogs.py:74 classicsync/gui/frontends/pcconnect10/dialogs.py:115 classicsync/gui/frontends/pcconnect10/dialogs.py:95 classicsync/gui/palm/hotsync.py:82 classicsync/gui/palm/hotsync.py:123 classicsync/gui/palm/hotsync.py:151
+#: classicsync/gui/common/app_manager.py:95 classicsync/gui/common/app_manager.py:186 classicsync/gui/common/backup_dialogs.py:214 classicsync/gui/common/backup_dialogs.py:247 classicsync/gui/common/backup_dialogs.py:261 classicsync/gui/common/backup_dialogs.py:163 classicsync/gui/common/backup_dialogs.py:307 classicsync/gui/common/backup_dialogs.py:117 classicsync/gui/common/classic_wizard.py:35 classicsync/gui/common/conflicts.py:94 classicsync/gui/common/conflicts.py:187 classicsync/gui/common/file_conversion.py:85 classicsync/gui/common/font_conversion.py:39 classicsync/gui/common/plugin_settings.py:144 classicsync/gui/common/plugin_settings.py:195 classicsync/gui/common/plugin_settings.py:251 classicsync/gui/common/preferences.py:80 classicsync/gui/common/replace_dialog.py:103 classicsync/gui/common/replace_dialog.py:77 classicsync/gui/common/replace_dialog.py:81 classicsync/gui/frontends/activesync31/connection_settings.py:87 classicsync/gui/frontends/activesync31/get_connected.py:52 classicsync/gui/frontends/activesync31/partnership_wizard.py:83 classicsync/gui/frontends/ceservices22/activesync.py:208 classicsync/gui/frontends/ceservices22/activesync.py:389 classicsync/gui/frontends/ceservices22/get_connected.py:51 classicsync/gui/frontends/ceservices22/properties.py:52 classicsync/gui/frontends/ceservices22/sheet.py:14 classicsync/gui/frontends/hpcexplorer11/browser.py:55 classicsync/gui/frontends/hpcexplorer11/sheet.py:25 classicsync/gui/frontends/hpcexplorer11/synchronization.py:257 classicsync/gui/frontends/hpcexplorer11/synchronization.py:316 classicsync/gui/frontends/pcconnect10/dialogs.py:29 classicsync/gui/frontends/pcconnect10/dialogs.py:74 classicsync/gui/frontends/pcconnect10/dialogs.py:115 classicsync/gui/frontends/pcconnect10/dialogs.py:95 classicsync/gui/palm/hotsync.py:82 classicsync/gui/palm/hotsync.py:123 classicsync/gui/palm/hotsync.py:151
 msgid "Cancel"
 msgstr ""
 
-#: classicsync/gui/common/app_manager.py:22
+#: classicsync/gui/common/app_manager.py:24
 msgid "Cancel Application Installation"
 msgstr ""
 
@@ -1569,15 +1569,15 @@ msgstr ""
 msgid "Cannot access storage file or backup storage file. These files have been locked by another process. Please unlock the file(s) or choose another backup path and filename."
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:434
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:436
 msgid "Cannot delete the partnership profile of a connected device.\r\nPlease disconnect the device and try again."
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:497
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:499
 msgid "Cannot explore or open an unconnected device."
 msgstr ""
 
-#: classicsync/gui/common/device_browser.py:1020
+#: classicsync/gui/common/device_browser.py:1017
 msgid "Cannot print file '%s'. Check to make sure enough Windows system resources are available and that the application is installed correctly."
 msgstr ""
 
@@ -1701,7 +1701,7 @@ msgstr ""
 msgid "Close"
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:266 classicsync/gui/frontends/ceservices22/sync_status.py:45 classicsync/gui/frontends/hpcexplorer11/commands.py:100
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:268 classicsync/gui/frontends/ceservices22/sync_status.py:45 classicsync/gui/frontends/hpcexplorer11/commands.py:100
 msgid "Closes the window."
 msgstr ""
 
@@ -1721,7 +1721,7 @@ msgstr ""
 msgid "Combine or Replace"
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:252 classicsync/gui/frontends/ceservices22/sync_status.py:88 classicsync/gui/frontends/hpcexplorer11/explorer.py:180
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:254 classicsync/gui/frontends/ceservices22/sync_status.py:88 classicsync/gui/frontends/hpcexplorer11/explorer.py:182
 msgid "Comm&unications..."
 msgstr ""
 
@@ -1749,7 +1749,7 @@ msgstr ""
 msgid "Communications closed"
 msgstr ""
 
-#: classicsync/gui/frontends/hpcexplorer11/communications.py:23 classicsync/gui/frontends/hpcexplorer11/explorer.py:290
+#: classicsync/gui/frontends/hpcexplorer11/communications.py:23 classicsync/gui/frontends/hpcexplorer11/explorer.py:292
 msgid "Communications disabled"
 msgstr ""
 
@@ -1781,11 +1781,11 @@ msgstr ""
 msgid "Confirm Backup Cancel"
 msgstr ""
 
-#: classicsync/gui/common/device_browser.py:553
+#: classicsync/gui/common/device_browser.py:550
 msgid "Confirm Delete"
 msgstr ""
 
-#: classicsync/gui/common/device_browser.py:553
+#: classicsync/gui/common/device_browser.py:550
 msgid "Confirm File Delete"
 msgstr ""
 
@@ -1801,7 +1801,7 @@ msgstr ""
 msgid "Confirm Partnership Deletion"
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:439
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:441
 msgid "Confirm Partnership Profile(s) Delete"
 msgstr ""
 
@@ -1821,7 +1821,7 @@ msgstr ""
 msgid "Connect your mobile device to change its synchronization options."
 msgstr ""
 
-#: classicsync/gui/frontends/activesync31/main_window.py:32 classicsync/gui/frontends/activesync31/main_window.py:334 classicsync/gui/frontends/activesync31/tray.py:20 classicsync/gui/frontends/ceservices22/mobile_devices.py:113 classicsync/gui/frontends/ceservices22/mobile_devices.py:411
+#: classicsync/gui/frontends/activesync31/main_window.py:32 classicsync/gui/frontends/activesync31/main_window.py:334 classicsync/gui/frontends/activesync31/tray.py:20 classicsync/gui/frontends/ceservices22/mobile_devices.py:115 classicsync/gui/frontends/ceservices22/mobile_devices.py:413
 msgid "Connected"
 msgstr ""
 
@@ -1845,7 +1845,7 @@ msgstr ""
 msgid "Connecting..."
 msgstr ""
 
-#: classicsync/gui/app.py:301 classicsync/gui/app.py:306 classicsync/gui/frontends/activesync31/connection_settings.py:50 classicsync/gui/frontends/ceservices22/mobile_devices.py:82 classicsync/gui/frontends/pcconnect10/__init__.py:131
+#: classicsync/gui/app.py:301 classicsync/gui/app.py:306 classicsync/gui/frontends/activesync31/connection_settings.py:50 classicsync/gui/frontends/ceservices22/mobile_devices.py:84 classicsync/gui/frontends/pcconnect10/__init__.py:131
 msgid "Connection"
 msgstr ""
 
@@ -1853,7 +1853,7 @@ msgstr ""
 msgid "Connection Settings"
 msgstr ""
 
-#: classicsync/gui/frontends/activesync31/connection_settings.py:14 classicsync/gui/frontends/activesync31/main_window.py:35 classicsync/gui/frontends/activesync31/tray.py:22 classicsync/gui/frontends/ceservices22/mobile_devices.py:111 classicsync/gui/frontends/ceservices22/properties.py:25 classicsync/gui/frontends/ceservices22/properties.py:20 classicsync/gui/frontends/ceservices22/tray.py:19
+#: classicsync/gui/frontends/activesync31/connection_settings.py:14 classicsync/gui/frontends/activesync31/main_window.py:35 classicsync/gui/frontends/activesync31/tray.py:22 classicsync/gui/frontends/ceservices22/mobile_devices.py:113 classicsync/gui/frontends/ceservices22/properties.py:25 classicsync/gui/frontends/ceservices22/properties.py:20 classicsync/gui/frontends/ceservices22/tray.py:19
 msgid "Connection disabled"
 msgstr ""
 
@@ -1957,7 +1957,7 @@ msgstr ""
 msgid "Converts and prints the selected item."
 msgstr ""
 
-#: classicsync/gui/common/device_browser.py:616
+#: classicsync/gui/common/device_browser.py:613
 msgid "Copied {count} file to {target}"
 msgid_plural "Copied {count} files to {target}"
 msgstr[0] ""
@@ -1967,7 +1967,7 @@ msgstr[1] ""
 msgid "Copies selected items to the Clipboard. Use Paste to put them in a new location."
 msgstr ""
 
-#: classicsync/gui/frontends/activesync31/explore.py:25 classicsync/gui/frontends/activesync31/explore.py:25 classicsync/gui/frontends/ceservices22/mobile_devices.py:221 classicsync/gui/frontends/ceservices22/mobile_devices.py:221
+#: classicsync/gui/frontends/activesync31/explore.py:25 classicsync/gui/frontends/activesync31/explore.py:25 classicsync/gui/frontends/ceservices22/mobile_devices.py:223 classicsync/gui/frontends/ceservices22/mobile_devices.py:223
 msgid "Copy"
 msgstr ""
 
@@ -1975,11 +1975,11 @@ msgstr ""
 msgid "Copy  (Ctrl+C)"
 msgstr ""
 
-#: classicsync/gui/common/device_browser.py:425 classicsync/gui/frontends/ceservices22/mobile_devices.py:264 classicsync/gui/frontends/ceservices22/mobile_devices.py:638
+#: classicsync/gui/common/device_browser.py:422 classicsync/gui/frontends/ceservices22/mobile_devices.py:266 classicsync/gui/frontends/ceservices22/mobile_devices.py:639
 msgid "Copy &Files Here..."
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:650 classicsync/gui/frontends/ceservices22/mobile_devices.py:263
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:651 classicsync/gui/frontends/ceservices22/mobile_devices.py:265
 msgid "Copy &to This Computer..."
 msgstr ""
 
@@ -1987,15 +1987,15 @@ msgstr ""
 msgid "Copy Out"
 msgstr ""
 
-#: classicsync/gui/frontends/activesync31/explore.py:28 classicsync/gui/frontends/ceservices22/mobile_devices.py:264
+#: classicsync/gui/frontends/activesync31/explore.py:28 classicsync/gui/frontends/ceservices22/mobile_devices.py:266
 msgid "Copy files from this computer"
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:95
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:97
 msgid "Copy selected item(s)"
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:263
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:265
 msgid "Copy selected item(s) to this computer"
 msgstr ""
 
@@ -2003,27 +2003,27 @@ msgstr ""
 msgid "Copy selected items to this computer"
 msgstr ""
 
-#: classicsync/gui/common/device_browser.py:500
+#: classicsync/gui/common/device_browser.py:497
 msgid "Copy to Mobile Device"
 msgstr ""
 
-#: classicsync/gui/common/device_browser.py:408
+#: classicsync/gui/common/device_browser.py:405
 msgid "Copy to This Computer..."
 msgstr ""
 
-#: classicsync/gui/common/device_browser.py:650
+#: classicsync/gui/common/device_browser.py:647
 msgid "Copy to which folder on this computer?"
 msgstr ""
 
-#: classicsync/gui/common/device_browser.py:598
+#: classicsync/gui/common/device_browser.py:595
 msgid "Copying '{name}'"
 msgstr ""
 
-#: classicsync/gui/common/device_browser.py:728 classicsync/gui/common/device_browser.py:828 classicsync/gui/common/device_browser.py:929 classicsync/gui/common/device_browser.py:1035 classicsync/gui/frontends/hpcexplorer11/browser.py:205
+#: classicsync/gui/common/device_browser.py:725 classicsync/gui/common/device_browser.py:825 classicsync/gui/common/device_browser.py:926 classicsync/gui/common/device_browser.py:1032 classicsync/gui/frontends/hpcexplorer11/browser.py:206
 msgid "Copying..."
 msgstr ""
 
-#: classicsync/gui/common/backup_dialogs.py:90 classicsync/gui/frontends/hpcexplorer11/browser.py:219
+#: classicsync/gui/common/backup_dialogs.py:90 classicsync/gui/frontends/hpcexplorer11/browser.py:220
 msgid "Copying:  %s"
 msgstr ""
 
@@ -2039,19 +2039,19 @@ msgstr ""
 msgid "Could not load: {failures}"
 msgstr ""
 
-#: classicsync/gui/common/device_browser.py:415 classicsync/gui/frontends/ceservices22/mobile_devices.py:258 classicsync/gui/frontends/ceservices22/mobile_devices.py:606 classicsync/gui/frontends/ceservices22/mobile_devices.py:651 classicsync/gui/frontends/hpcexplorer11/browser.py:180 classicsync/gui/frontends/hpcexplorer11/explorer.py:179
+#: classicsync/gui/common/device_browser.py:412 classicsync/gui/frontends/ceservices22/mobile_devices.py:260 classicsync/gui/frontends/ceservices22/mobile_devices.py:607 classicsync/gui/frontends/ceservices22/mobile_devices.py:652 classicsync/gui/frontends/hpcexplorer11/browser.py:181 classicsync/gui/frontends/hpcexplorer11/explorer.py:181
 msgid "Create &Shortcut"
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:85
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:87
 msgid "Create a new folder"
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:93
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:95
 msgid "Create a shortcut to selected item(s)"
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:96
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:98
 msgid "Create a shortcut to the copied item(s)"
 msgstr ""
 
@@ -2067,11 +2067,11 @@ msgstr ""
 msgid "Creates shortcuts to the selected items."
 msgstr ""
 
-#: classicsync/gui/common/device_browser.py:411 classicsync/gui/frontends/ceservices22/mobile_devices.py:649 classicsync/gui/frontends/ceservices22/mobile_devices.py:270 classicsync/gui/frontends/hpcexplorer11/browser.py:179
+#: classicsync/gui/common/device_browser.py:408 classicsync/gui/frontends/ceservices22/mobile_devices.py:650 classicsync/gui/frontends/ceservices22/mobile_devices.py:272 classicsync/gui/frontends/hpcexplorer11/browser.py:180
 msgid "Cu&t"
 msgstr ""
 
-#: classicsync/gui/frontends/hpcexplorer11/explorer.py:182
+#: classicsync/gui/frontends/hpcexplorer11/explorer.py:184
 msgid "Cu&t\tCtrl+X"
 msgstr ""
 
@@ -2079,7 +2079,7 @@ msgstr ""
 msgid "Current Status"
 msgstr ""
 
-#: classicsync/gui/frontends/activesync31/explore.py:24 classicsync/gui/frontends/activesync31/explore.py:24 classicsync/gui/frontends/ceservices22/mobile_devices.py:220 classicsync/gui/frontends/ceservices22/mobile_devices.py:220
+#: classicsync/gui/frontends/activesync31/explore.py:24 classicsync/gui/frontends/activesync31/explore.py:24 classicsync/gui/frontends/ceservices22/mobile_devices.py:222 classicsync/gui/frontends/ceservices22/mobile_devices.py:222
 msgid "Cut"
 msgstr ""
 
@@ -2087,7 +2087,7 @@ msgstr ""
 msgid "Cut  (Ctrl+X)"
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:95
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:97
 msgid "Cut selected item(s)"
 msgstr ""
 
@@ -2119,7 +2119,7 @@ msgstr ""
 msgid "Date: {value}"
 msgstr ""
 
-#: classicsync/gui/frontends/activesync31/explore.py:31 classicsync/gui/frontends/activesync31/explore.py:31 classicsync/gui/frontends/ceservices22/mobile_devices.py:226 classicsync/gui/frontends/ceservices22/mobile_devices.py:226
+#: classicsync/gui/frontends/activesync31/explore.py:31 classicsync/gui/frontends/activesync31/explore.py:31 classicsync/gui/frontends/ceservices22/mobile_devices.py:228 classicsync/gui/frontends/ceservices22/mobile_devices.py:228
 msgid "Delete"
 msgstr ""
 
@@ -2135,7 +2135,7 @@ msgstr ""
 msgid "Delete an existing partnership before setting up a new one."
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:94
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:96
 msgid "Delete selected item(s)"
 msgstr ""
 
@@ -2147,7 +2147,7 @@ msgstr ""
 msgid "Deleting the selected partnership deletes all device-specific information from this computer. However, any existing backup file for this partnership will not be deleted.\n\nAre you sure you want to delete this partnership?"
 msgstr ""
 
-#: classicsync/gui/app.py:281 classicsync/gui/frontends/ceservices22/mobile_devices.py:82
+#: classicsync/gui/app.py:281 classicsync/gui/frontends/ceservices22/mobile_devices.py:84
 msgid "Description"
 msgstr ""
 
@@ -2195,11 +2195,11 @@ msgstr ""
 msgid "Device Connections via Serial Port"
 msgstr ""
 
-#: classicsync/gui/common/app_manager.py:30
+#: classicsync/gui/common/app_manager.py:32
 msgid "Device Disconnected"
 msgstr ""
 
-#: classicsync/gui/common/app_manager.py:34
+#: classicsync/gui/common/app_manager.py:36
 msgid "Device Information Unknown"
 msgstr ""
 
@@ -2219,7 +2219,7 @@ msgstr ""
 msgid "Device Name:"
 msgstr ""
 
-#: classicsync/gui/common/app_manager.py:28
+#: classicsync/gui/common/app_manager.py:30
 msgid "Device Not Connected"
 msgstr ""
 
@@ -2239,11 +2239,11 @@ msgstr ""
 msgid "Device connected"
 msgstr ""
 
-#: classicsync/sync/providers/favorites/provider.py:325
+#: classicsync/sync/providers/favorites/provider.py:326
 msgid "Device folder"
 msgstr ""
 
-#: classicsync/sync/providers/favorites/provider.py:330
+#: classicsync/sync/providers/favorites/provider.py:331
 msgid "Device folder for the shortcuts; give it a different name from the pages folder."
 msgstr ""
 
@@ -2271,7 +2271,7 @@ msgstr ""
 msgid "Device name"
 msgstr ""
 
-#: classicsync/cli.py:63
+#: classicsync/cli.py:58
 msgid "Device password: "
 msgstr ""
 
@@ -2283,11 +2283,11 @@ msgstr ""
 msgid "Disabled"
 msgstr ""
 
-#: classicsync/gui/common/device_browser.py:1040 classicsync/gui/frontends/ceservices22/mobile_devices.py:423
+#: classicsync/gui/common/device_browser.py:1037 classicsync/gui/frontends/ceservices22/mobile_devices.py:425
 msgid "Disconnected"
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:95
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:97
 msgid "Display Properties for selected item(s)"
 msgstr ""
 
@@ -2295,23 +2295,23 @@ msgstr ""
 msgid "Display the full &path in the title bar"
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:284 classicsync/gui/frontends/hpcexplorer11/commands.py:105
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:286 classicsync/gui/frontends/hpcexplorer11/commands.py:105
 msgid "Displays information about each item in the window."
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:281 classicsync/gui/frontends/hpcexplorer11/commands.py:102
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:283 classicsync/gui/frontends/hpcexplorer11/commands.py:102
 msgid "Displays items by using large icons."
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:282 classicsync/gui/frontends/hpcexplorer11/commands.py:103
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:284 classicsync/gui/frontends/hpcexplorer11/commands.py:103
 msgid "Displays items by using small icons."
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:283 classicsync/gui/frontends/hpcexplorer11/commands.py:104
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:285 classicsync/gui/frontends/hpcexplorer11/commands.py:104
 msgid "Displays items in a list."
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:92
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:94
 msgid "Displays program information, version information and copyright for Windows CE Services."
 msgstr ""
 
@@ -2375,11 +2375,11 @@ msgstr ""
 msgid "Edit Conversion Settings: "
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:253
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:255
 msgid "En&able Serial Connection"
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:254 classicsync/gui/frontends/ceservices22/tray.py:72
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:256 classicsync/gui/frontends/ceservices22/tray.py:72
 msgid "Ena&ble Network Connection"
 msgstr ""
 
@@ -2387,11 +2387,11 @@ msgstr ""
 msgid "Ena&bled"
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:86
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:88
 msgid "Enables/disables Networking connection."
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:86
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:88
 msgid "Enables/disables Serial Port connection."
 msgstr ""
 
@@ -2423,7 +2423,7 @@ msgstr ""
 msgid "Error"
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:435
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:437
 msgid "Error Deleting Partnership Profile"
 msgstr ""
 
@@ -2431,7 +2431,7 @@ msgstr ""
 msgid "Establish this H/PC as the new partner. Choose this option if you have taken over this desktop computer and wish to establish a new partnership."
 msgstr ""
 
-#: classicsync/gui/frontends/hpcexplorer11/__init__.py:54 classicsync/gui/frontends/hpcexplorer11/communications.py:14 classicsync/gui/frontends/hpcexplorer11/explorer.py:30 classicsync/gui/frontends/hpcexplorer11/tray.py:16
+#: classicsync/gui/frontends/hpcexplorer11/__init__.py:54 classicsync/gui/frontends/hpcexplorer11/communications.py:14 classicsync/gui/frontends/hpcexplorer11/explorer.py:32 classicsync/gui/frontends/hpcexplorer11/tray.py:16
 msgid "Establishing connection to H/PC..."
 msgstr ""
 
@@ -2463,7 +2463,7 @@ msgstr ""
 msgid "Explore device.\nExplore Device"
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:497
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:499
 msgid "Explore/Open Error:"
 msgstr ""
 
@@ -2471,7 +2471,7 @@ msgstr ""
 msgid "Explorer Window"
 msgstr ""
 
-#: classicsync/gui/frontends/hpcexplorer11/explorer.py:323
+#: classicsync/gui/frontends/hpcexplorer11/explorer.py:325
 msgid "Exploring - "
 msgstr ""
 
@@ -2487,7 +2487,7 @@ msgstr ""
 msgid "F&ull: back up all data"
 msgstr ""
 
-#: classicsync/gui/common/app_manager.py:25
+#: classicsync/gui/common/app_manager.py:27
 msgid "Failed to Install Application"
 msgstr ""
 
@@ -2499,31 +2499,31 @@ msgstr ""
 msgid "Failed to establish partnership."
 msgstr ""
 
-#: classicsync/sync/providers/favorites/provider.py:17
+#: classicsync/sync/providers/favorites/provider.py:18
 msgid "Favorites"
 msgstr ""
 
-#: classicsync/sync/providers/favorites/provider.py:329
+#: classicsync/sync/providers/favorites/provider.py:330
 msgid "Favorites folder"
 msgstr ""
 
-#: classicsync/sync/providers/favorites/provider.py:124
+#: classicsync/sync/providers/favorites/provider.py:125
 msgid "Favorites: could not fetch {url}: {error}"
 msgstr ""
 
-#: classicsync/sync/providers/favorites/provider.py:64
+#: classicsync/sync/providers/favorites/provider.py:65
 msgid "Favorites: the shortcut folder needs a different name from the pages folder; shortcuts are left out"
 msgstr ""
 
-#: classicsync/sync/providers/favorites/provider.py:127
+#: classicsync/sync/providers/favorites/provider.py:128
 msgid "Favorites: {url} is not a web page ({type})"
 msgstr ""
 
-#: classicsync/gui/common/device_browser.py:103
+#: classicsync/gui/common/device_browser.py:96
 msgid "File"
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:307 classicsync/gui/frontends/hpcexplorer11/explorer.py:195
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:309 classicsync/gui/frontends/hpcexplorer11/explorer.py:197
 msgid "File &Conversion..."
 msgstr ""
 
@@ -2535,7 +2535,7 @@ msgstr ""
 msgid "File Conversion Properties"
 msgstr ""
 
-#: classicsync/gui/common/device_browser.py:99
+#: classicsync/gui/common/device_browser.py:92
 msgid "File Folder"
 msgstr ""
 
@@ -2580,7 +2580,7 @@ msgid "For example https://caldav.icloud.com, https://caldav.fastmail.com, https
 msgstr ""
 
 #: classicsync/gui/common/preferences.py:51
-msgid "For network devices reached through a tunnel. Leave empty to use the device's own address."
+msgid "For network devices reached through a tunnel: HOST:PORT, or NAME=HOST:PORT for each device. Leave empty to use the device's own address."
 msgstr ""
 
 #: classicsync/sync/folder.py:339
@@ -2599,19 +2599,19 @@ msgstr ""
 msgid "Formats: {formats}. The input format comes from its extension or contents, the output format from the output extension."
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:217 classicsync/gui/frontends/ceservices22/mobile_devices.py:217
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:219 classicsync/gui/frontends/ceservices22/mobile_devices.py:219
 msgid "Forward"
 msgstr ""
 
-#: classicsync/gui/common/device_browser.py:315
+#: classicsync/gui/common/device_browser.py:312
 msgid "Free space: {size}"
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:66 classicsync/gui/frontends/ceservices22/sync_status.py:34 classicsync/gui/frontends/hpcexplorer11/explorer.py:197
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:68 classicsync/gui/frontends/ceservices22/sync_status.py:34 classicsync/gui/frontends/hpcexplorer11/explorer.py:199
 msgid "Frequently Asked &Questions"
 msgstr ""
 
-#: classicsync/gui/frontends/hpcexplorer11/browser.py:231
+#: classicsync/gui/frontends/hpcexplorer11/browser.py:232
 msgid "From '%s' to '%s'"
 msgstr ""
 
@@ -2635,7 +2635,7 @@ msgstr ""
 msgid "Future appointments (days)"
 msgstr ""
 
-#: classicsync/gui/common/device_browser.py:152 classicsync/gui/common/file_conversion.py:164 classicsync/gui/common/preferences.py:75 classicsync/gui/frontends/ceservices22/activesync.py:335 classicsync/gui/frontends/hpcexplorer11/properties.py:58 classicsync/gui/frontends/hpcexplorer11/properties.py:62 classicsync/gui/frontends/hpcexplorer11/synchronization.py:270
+#: classicsync/gui/common/device_browser.py:145 classicsync/gui/common/file_conversion.py:164 classicsync/gui/common/preferences.py:75 classicsync/gui/frontends/ceservices22/activesync.py:335 classicsync/gui/frontends/hpcexplorer11/properties.py:58 classicsync/gui/frontends/hpcexplorer11/properties.py:62 classicsync/gui/frontends/hpcexplorer11/synchronization.py:270
 msgid "General"
 msgstr ""
 
@@ -2659,7 +2659,7 @@ msgstr ""
 msgid "Greek"
 msgstr ""
 
-#: classicsync/gui/app.py:307 classicsync/gui/frontends/activesync31/main_window.py:313 classicsync/gui/frontends/base.py:95 classicsync/gui/frontends/ceservices22/__init__.py:255 classicsync/gui/frontends/ceservices22/__init__.py:267 classicsync/gui/frontends/ceservices22/activesync.py:136 classicsync/gui/frontends/ceservices22/mobile_devices.py:406 classicsync/gui/frontends/ceservices22/tray.py:37
+#: classicsync/gui/app.py:307 classicsync/gui/frontends/activesync31/main_window.py:313 classicsync/gui/frontends/base.py:95 classicsync/gui/frontends/ceservices22/__init__.py:255 classicsync/gui/frontends/ceservices22/__init__.py:267 classicsync/gui/frontends/ceservices22/activesync.py:136 classicsync/gui/frontends/ceservices22/mobile_devices.py:408 classicsync/gui/frontends/ceservices22/tray.py:37
 msgid "Guest"
 msgstr ""
 
@@ -2667,7 +2667,7 @@ msgstr ""
 msgid "Guest H/PC Detected"
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:65
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:67
 msgid "Guided Tou&r"
 msgstr ""
 
@@ -2675,7 +2675,7 @@ msgstr ""
 msgid "H/PC"
 msgstr ""
 
-#: classicsync/gui/frontends/hpcexplorer11/explorer.py:202
+#: classicsync/gui/frontends/hpcexplorer11/explorer.py:204
 msgid "H/PC Explorer Help &Topics"
 msgstr ""
 
@@ -2683,7 +2683,7 @@ msgstr ""
 msgid "HTML Document"
 msgstr ""
 
-#: classicsync/gui/common/app_manager.py:37
+#: classicsync/gui/common/app_manager.py:39
 msgid "Handheld PC 1.0 Device Connected"
 msgstr ""
 
@@ -2691,7 +2691,7 @@ msgstr ""
 msgid "Help File"
 msgstr ""
 
-#: classicsync/gui/common/device_browser.py:168
+#: classicsync/gui/common/device_browser.py:161
 msgid "Hi&dden"
 msgstr ""
 
@@ -2751,7 +2751,7 @@ msgstr ""
 msgid "How many levels of subfolders to synchronize below each device folder."
 msgstr ""
 
-#: classicsync/sync/providers/favorites/provider.py:337
+#: classicsync/sync/providers/favorites/provider.py:338
 msgid "How old a page may get before it is fetched again. 0: at every synchronization."
 msgstr ""
 
@@ -2827,7 +2827,7 @@ msgstr ""
 msgid "Include Pocket Word files"
 msgstr ""
 
-#: classicsync/sync/providers/favorites/provider.py:331
+#: classicsync/sync/providers/favorites/provider.py:332
 msgid "Include pictures"
 msgstr ""
 
@@ -2863,7 +2863,7 @@ msgstr ""
 msgid "Initializing synchronization..."
 msgstr ""
 
-#: classicsync/gui/common/app_manager.py:36 classicsync/gui/frontends/ceservices22/mobile_devices.py:112
+#: classicsync/gui/common/app_manager.py:38 classicsync/gui/frontends/ceservices22/mobile_devices.py:114
 msgid "Initializing..."
 msgstr ""
 
@@ -2891,11 +2891,11 @@ msgstr ""
 msgid "Installed on the device:"
 msgstr ""
 
-#: classicsync/gui/common/app_manager.py:21
+#: classicsync/gui/common/app_manager.py:23
 msgid "Installing %s..."
 msgstr ""
 
-#: classicsync/gui/common/app_manager.py:20
+#: classicsync/gui/common/app_manager.py:22
 msgid "Installing Applications"
 msgstr ""
 
@@ -2923,7 +2923,7 @@ msgstr ""
 msgid "Keep previous partnership(s) and synchronize between both desktop computers. ActiveSync will no longer remove items from your device as specified by your ActiveSync Options."
 msgstr ""
 
-#: classicsync/sync/providers/favorites/provider.py:332
+#: classicsync/sync/providers/favorites/provider.py:333
 msgid "Keep small GIF, JPEG, PNG and BMP pictures (PNG is converted to BMP); larger ones are left out."
 msgstr ""
 
@@ -2931,7 +2931,7 @@ msgstr ""
 msgid "Language Mismatch"
 msgstr ""
 
-#: classicsync/gui/frontends/activesync31/main_window.py:156 classicsync/gui/frontends/ceservices22/mobile_devices.py:281 classicsync/gui/frontends/ceservices22/mobile_devices.py:621 classicsync/gui/frontends/hpcexplorer11/explorer.py:190
+#: classicsync/gui/frontends/activesync31/main_window.py:156 classicsync/gui/frontends/ceservices22/mobile_devices.py:283 classicsync/gui/frontends/ceservices22/mobile_devices.py:622 classicsync/gui/frontends/hpcexplorer11/explorer.py:192
 msgid "Lar&ge Icons"
 msgstr ""
 
@@ -2939,11 +2939,11 @@ msgstr ""
 msgid "Large Icons"
 msgstr ""
 
-#: classicsync/sync/providers/favorites/provider.py:334
+#: classicsync/sync/providers/favorites/provider.py:335
 msgid "Largest page (KB)"
 msgstr ""
 
-#: classicsync/sync/providers/favorites/provider.py:333
+#: classicsync/sync/providers/favorites/provider.py:334
 msgid "Largest picture (KB)"
 msgstr ""
 
@@ -2951,7 +2951,7 @@ msgstr ""
 msgid "Last Synchronized %1!s! %2!s!"
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:292 classicsync/gui/frontends/ceservices22/mobile_devices.py:631
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:294 classicsync/gui/frontends/ceservices22/mobile_devices.py:632
 msgid "Line &Up Icons"
 msgstr ""
 
@@ -2963,7 +2963,7 @@ msgstr ""
 msgid "Local &USB"
 msgstr ""
 
-#: classicsync/gui/common/device_browser.py:158 classicsync/gui/frontends/hpcexplorer11/properties.py:74 classicsync/gui/frontends/hpcexplorer11/properties.py:83
+#: classicsync/gui/common/device_browser.py:151 classicsync/gui/frontends/hpcexplorer11/properties.py:74 classicsync/gui/frontends/hpcexplorer11/properties.py:83
 msgid "Location:"
 msgstr ""
 
@@ -2971,7 +2971,7 @@ msgstr ""
 msgid "Location: {value}"
 msgstr ""
 
-#: classicsync/sync/providers/favorites/provider.py:335
+#: classicsync/sync/providers/favorites/provider.py:336
 msgid "Longer pages are shortened."
 msgstr ""
 
@@ -2999,7 +2999,7 @@ msgstr ""
 msgid "Messages"
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:68 classicsync/gui/frontends/ceservices22/sync_status.py:37 classicsync/gui/frontends/hpcexplorer11/explorer.py:201
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:70 classicsync/gui/frontends/ceservices22/sync_status.py:37 classicsync/gui/frontends/hpcexplorer11/explorer.py:203
 msgid "Microsoft &Home Page"
 msgstr ""
 
@@ -3011,11 +3011,11 @@ msgstr ""
 msgid "Microsoft Outlook"
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:66 classicsync/gui/frontends/ceservices22/sync_status.py:35 classicsync/gui/frontends/hpcexplorer11/explorer.py:198
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:68 classicsync/gui/frontends/ceservices22/sync_status.py:35 classicsync/gui/frontends/hpcexplorer11/explorer.py:200
 msgid "Microsoft Windows &CE Home Page"
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:316 classicsync/gui/frontends/ceservices22/sync_status.py:114 classicsync/gui/frontends/hpcexplorer11/explorer.py:203
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:318 classicsync/gui/frontends/ceservices22/sync_status.py:114 classicsync/gui/frontends/hpcexplorer11/explorer.py:205
 msgid "Microsoft on the &Web"
 msgstr ""
 
@@ -3035,7 +3035,7 @@ msgstr ""
 msgid "Mobile Device Properties"
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:16
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:18
 msgid "Mobile Devices"
 msgstr ""
 
@@ -3055,19 +3055,19 @@ msgstr ""
 msgid "Model:"
 msgstr ""
 
-#: classicsync/gui/common/device_browser.py:54 classicsync/gui/frontends/hpcexplorer11/explorer.py:101
+#: classicsync/gui/common/device_browser.py:54 classicsync/gui/frontends/hpcexplorer11/explorer.py:103
 msgid "Modified"
 msgstr ""
 
-#: classicsync/gui/common/device_browser.py:161 classicsync/gui/frontends/hpcexplorer11/properties.py:89
+#: classicsync/gui/common/device_browser.py:154 classicsync/gui/frontends/hpcexplorer11/properties.py:89
 msgid "Modified:"
 msgstr ""
 
-#: classicsync/gui/common/device_browser.py:963 classicsync/gui/frontends/hpcexplorer11/browser.py:205
+#: classicsync/gui/common/device_browser.py:960 classicsync/gui/frontends/hpcexplorer11/browser.py:206
 msgid "Moving..."
 msgstr ""
 
-#: classicsync/gui/frontends/hpcexplorer11/browser.py:219
+#: classicsync/gui/frontends/hpcexplorer11/browser.py:220
 msgid "Moving:  {name}"
 msgstr ""
 
@@ -3079,11 +3079,11 @@ msgstr ""
 msgid "My Handheld PC"
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:17
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:19
 msgid "My Palm-size PC"
 msgstr ""
 
-#: classicsync/gui/common/device_browser.py:70
+#: classicsync/gui/common/device_browser.py:70 classicsync/gui/common/device_browser.py:70
 msgid "My Pocket PC"
 msgstr ""
 
@@ -3095,7 +3095,7 @@ msgstr ""
 msgid "N&o, I want to synchronize with two computers."
 msgstr ""
 
-#: classicsync/cli.py:417
+#: classicsync/cli.py:412
 msgid "NAND window {sectors} sectors of {size} bytes"
 msgstr ""
 
@@ -3103,7 +3103,7 @@ msgstr ""
 msgid "NOTE:\nThe backup is a raw image of the whole flash memory, about 16 MB. It takes about a minute. PC Connect's own backup file format is not written yet, so PC Connect cannot restore this file."
 msgstr ""
 
-#: classicsync/gui/common/app_manager.py:129 classicsync/gui/common/backup_dialogs.py:275 classicsync/gui/common/device_browser.py:53 classicsync/gui/common/duplicates.py:17 classicsync/gui/frontends/ceservices22/activesync.py:239 classicsync/gui/frontends/ceservices22/mobile_devices.py:82 classicsync/gui/frontends/ceservices22/sync_status.py:153 classicsync/gui/frontends/hpcexplorer11/explorer.py:100 classicsync/gui/frontends/hpcexplorer11/synchronization.py:195
+#: classicsync/gui/common/app_manager.py:167 classicsync/gui/common/backup_dialogs.py:275 classicsync/gui/common/device_browser.py:53 classicsync/gui/common/duplicates.py:17 classicsync/gui/frontends/ceservices22/activesync.py:239 classicsync/gui/frontends/ceservices22/mobile_devices.py:84 classicsync/gui/frontends/ceservices22/sync_status.py:153 classicsync/gui/frontends/hpcexplorer11/explorer.py:102 classicsync/gui/frontends/hpcexplorer11/synchronization.py:195
 msgid "Name"
 msgstr ""
 
@@ -3131,11 +3131,11 @@ msgstr ""
 msgid "Naming and language changes take effect the next time {product} starts."
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:641
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:642
 msgid "Ne&w"
 msgstr ""
 
-#: classicsync/gui/common/device_browser.py:424 classicsync/gui/frontends/ceservices22/mobile_devices.py:640 classicsync/gui/frontends/hpcexplorer11/browser.py:170
+#: classicsync/gui/common/device_browser.py:421 classicsync/gui/frontends/ceservices22/mobile_devices.py:641 classicsync/gui/frontends/hpcexplorer11/browser.py:171
 msgid "Ne&w Folder"
 msgstr ""
 
@@ -3167,7 +3167,7 @@ msgstr ""
 msgid "Network serial port (emulator)"
 msgstr ""
 
-#: classicsync/gui/common/device_browser.py:510 classicsync/gui/frontends/activesync31/explore.py:30 classicsync/gui/frontends/activesync31/explore.py:30 classicsync/gui/frontends/hpcexplorer11/commands.py:80
+#: classicsync/gui/common/device_browser.py:507 classicsync/gui/frontends/activesync31/explore.py:30 classicsync/gui/frontends/activesync31/explore.py:30 classicsync/gui/frontends/hpcexplorer11/commands.py:80
 msgid "New Folder"
 msgstr ""
 
@@ -3195,7 +3195,7 @@ msgstr ""
 msgid "No answer to the request to use {name}."
 msgstr ""
 
-#: classicsync/gui/common/device_browser.py:700
+#: classicsync/gui/common/device_browser.py:697
 msgid "No files copied"
 msgstr ""
 
@@ -3215,7 +3215,7 @@ msgstr ""
 msgid "Not Available"
 msgstr ""
 
-#: classicsync/gui/common/app_manager.py:26
+#: classicsync/gui/common/app_manager.py:28
 msgid "Not Enough Space On Device"
 msgstr ""
 
@@ -3243,7 +3243,7 @@ msgstr ""
 msgid "Not synchronized"
 msgstr ""
 
-#: classicsync/gui/common/app_manager.py:44
+#: classicsync/gui/common/app_manager.py:46
 msgid "Note:  If a program that you installed is not listed, the program was not designed to be used on your mobile device."
 msgstr ""
 
@@ -3327,7 +3327,7 @@ msgstr ""
 msgid "OEM"
 msgstr ""
 
-#: classicsync/gui/common/app_manager.py:146 classicsync/gui/common/backup_dialogs.py:305 classicsync/gui/common/backup_dialogs.py:213 classicsync/gui/common/backup_dialogs.py:117 classicsync/gui/common/backup_dialogs.py:117 classicsync/gui/common/conflicts.py:186 classicsync/gui/common/file_conversion.py:84 classicsync/gui/common/font_conversion.py:38 classicsync/gui/common/password.py:22 classicsync/gui/common/plugin_settings.py:143 classicsync/gui/common/plugin_settings.py:194 classicsync/gui/common/plugin_settings.py:250 classicsync/gui/common/preferences.py:79 classicsync/gui/frontends/activesync31/__init__.py:31 classicsync/gui/frontends/activesync31/connection_settings.py:86 classicsync/gui/frontends/ceservices22/__init__.py:45 classicsync/gui/frontends/ceservices22/activesync.py:207 classicsync/gui/frontends/ceservices22/properties.py:51 classicsync/gui/frontends/ceservices22/sheet.py:11 classicsync/gui/frontends/hpcexplorer11/__init__.py:45 classicsync/gui/frontends/hpcexplorer11/sheet.py:22 classicsync/gui/frontends/hpcexplorer11/synchronization.py:256 classicsync/gui/frontends/pcconnect10/__init__.py:71 classicsync/gui/frontends/pcconnect10/dialogs.py:28 classicsync/gui/frontends/pcconnect10/dialogs.py:73 classicsync/gui/frontends/pcconnect10/dialogs.py:140 classicsync/gui/palm/hotsync.py:315 classicsync/gui/palm/hotsync.py:122 classicsync/gui/palm/hotsync.py:149 classicsync/gui/palm/hotsync.py:181 classicsync/gui/palm/hotsync.py:204
+#: classicsync/gui/common/app_manager.py:184 classicsync/gui/common/backup_dialogs.py:305 classicsync/gui/common/backup_dialogs.py:213 classicsync/gui/common/backup_dialogs.py:117 classicsync/gui/common/backup_dialogs.py:117 classicsync/gui/common/conflicts.py:186 classicsync/gui/common/file_conversion.py:84 classicsync/gui/common/font_conversion.py:38 classicsync/gui/common/password.py:22 classicsync/gui/common/plugin_settings.py:143 classicsync/gui/common/plugin_settings.py:194 classicsync/gui/common/plugin_settings.py:250 classicsync/gui/common/preferences.py:79 classicsync/gui/frontends/activesync31/__init__.py:31 classicsync/gui/frontends/activesync31/connection_settings.py:86 classicsync/gui/frontends/ceservices22/__init__.py:45 classicsync/gui/frontends/ceservices22/activesync.py:207 classicsync/gui/frontends/ceservices22/properties.py:51 classicsync/gui/frontends/ceservices22/sheet.py:11 classicsync/gui/frontends/hpcexplorer11/__init__.py:45 classicsync/gui/frontends/hpcexplorer11/sheet.py:22 classicsync/gui/frontends/hpcexplorer11/synchronization.py:256 classicsync/gui/frontends/pcconnect10/__init__.py:71 classicsync/gui/frontends/pcconnect10/dialogs.py:28 classicsync/gui/frontends/pcconnect10/dialogs.py:73 classicsync/gui/frontends/pcconnect10/dialogs.py:140 classicsync/gui/palm/hotsync.py:315 classicsync/gui/palm/hotsync.py:122 classicsync/gui/palm/hotsync.py:149 classicsync/gui/palm/hotsync.py:181 classicsync/gui/palm/hotsync.py:204
 msgid "OK"
 msgstr ""
 
@@ -3335,23 +3335,23 @@ msgstr ""
 msgid "OK {conduit}"
 msgstr ""
 
-#: classicsync/cli.py:196
+#: classicsync/cli.py:191
 msgid "Object store: unavailable ({error})"
 msgstr ""
 
-#: classicsync/cli.py:194
+#: classicsync/cli.py:189
 msgid "Object store: {free} free of {total}"
 msgstr ""
 
-#: classicsync/sync/providers/favorites/provider.py:188 classicsync/sync/providers/favorites/provider.py:189 classicsync/sync/providers/favorites/provider.py:207
+#: classicsync/sync/providers/favorites/provider.py:189 classicsync/sync/providers/favorites/provider.py:190 classicsync/sync/providers/favorites/provider.py:208
 msgid "Offline Pages"
 msgstr ""
 
-#: classicsync/sync/providers/favorites/provider.py:320
+#: classicsync/sync/providers/favorites/provider.py:321
 msgid "Offline pages"
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:66 classicsync/gui/frontends/ceservices22/sync_status.py:35 classicsync/gui/frontends/hpcexplorer11/explorer.py:198
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:68 classicsync/gui/frontends/ceservices22/sync_status.py:35 classicsync/gui/frontends/hpcexplorer11/explorer.py:200
 msgid "Online &Support"
 msgstr ""
 
@@ -3371,7 +3371,7 @@ msgstr ""
 msgid "Only synchronize information in response to clicking the Sync button on the toolbar, or clicking Synchronize on the File menu."
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:93
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:95
 msgid "Open selected folder"
 msgstr ""
 
@@ -3383,15 +3383,15 @@ msgstr ""
 msgid "OpenDocument (.odt)"
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:88 classicsync/gui/frontends/ceservices22/sync_status.py:50
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:90 classicsync/gui/frontends/ceservices22/sync_status.py:50
 msgid "Opens ActiveSync Options."
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:87
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:89
 msgid "Opens ActiveSync Status."
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:90
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:92
 msgid "Opens Application Manager."
 msgstr ""
 
@@ -3407,7 +3407,7 @@ msgstr ""
 msgid "Opens Help for H/PC Explorer."
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:90
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:92
 msgid "Opens Help for Microsoft Windows CE Services."
 msgstr ""
 
@@ -3415,7 +3415,7 @@ msgstr ""
 msgid "Opens Help for Windows CE Services."
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:91
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:93
 msgid "Opens Help on Communications Troubleshooter."
 msgstr ""
 
@@ -3423,7 +3423,7 @@ msgstr ""
 msgid "Opens Synchronization Manager."
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:89 classicsync/gui/frontends/hpcexplorer11/commands.py:121
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:91 classicsync/gui/frontends/hpcexplorer11/commands.py:121
 msgid "Opens backup and restore properties."
 msgstr ""
 
@@ -3431,7 +3431,7 @@ msgstr ""
 msgid "Opens communications properties."
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:316
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:318
 msgid "Opens links to related sites on the Internet."
 msgstr ""
 
@@ -3531,7 +3531,7 @@ msgstr ""
 msgid "Outlook item {item} could not be opened: {error}"
 msgstr ""
 
-#: classicsync/gui/common/device_browser.py:419 classicsync/gui/frontends/ceservices22/mobile_devices.py:261 classicsync/gui/frontends/ceservices22/mobile_devices.py:607 classicsync/gui/frontends/ceservices22/mobile_devices.py:652 classicsync/gui/frontends/ceservices22/sync_status.py:275 classicsync/gui/frontends/hpcexplorer11/browser.py:170 classicsync/gui/frontends/hpcexplorer11/browser.py:181 classicsync/gui/frontends/hpcexplorer11/explorer.py:180 classicsync/gui/frontends/hpcexplorer11/tray.py:38
+#: classicsync/gui/common/device_browser.py:416 classicsync/gui/frontends/ceservices22/mobile_devices.py:263 classicsync/gui/frontends/ceservices22/mobile_devices.py:608 classicsync/gui/frontends/ceservices22/mobile_devices.py:653 classicsync/gui/frontends/ceservices22/sync_status.py:275 classicsync/gui/frontends/hpcexplorer11/browser.py:171 classicsync/gui/frontends/hpcexplorer11/browser.py:182 classicsync/gui/frontends/hpcexplorer11/explorer.py:182 classicsync/gui/frontends/hpcexplorer11/tray.py:38
 msgid "P&roperties"
 msgstr ""
 
@@ -3567,7 +3567,7 @@ msgstr ""
 msgid "Palm OS {version}, desktop link protocol {major}.{minor}"
 msgstr ""
 
-#: classicsync/gui/common/device_browser.py:70 classicsync/gui/common/device_browser.py:70
+#: classicsync/gui/common/device_browser.py:70
 msgid "Palm PC"
 msgstr ""
 
@@ -3635,7 +3635,7 @@ msgstr ""
 msgid "Past appointments (days)"
 msgstr ""
 
-#: classicsync/gui/frontends/activesync31/explore.py:26 classicsync/gui/frontends/activesync31/explore.py:26 classicsync/gui/frontends/ceservices22/mobile_devices.py:222 classicsync/gui/frontends/ceservices22/mobile_devices.py:222
+#: classicsync/gui/frontends/activesync31/explore.py:26 classicsync/gui/frontends/activesync31/explore.py:26 classicsync/gui/frontends/ceservices22/mobile_devices.py:224 classicsync/gui/frontends/ceservices22/mobile_devices.py:224
 msgid "Paste"
 msgstr ""
 
@@ -3643,11 +3643,11 @@ msgstr ""
 msgid "Paste  (Ctrl+V)"
 msgstr ""
 
-#: classicsync/gui/common/device_browser.py:422 classicsync/gui/frontends/ceservices22/mobile_devices.py:272 classicsync/gui/frontends/ceservices22/mobile_devices.py:637 classicsync/gui/frontends/hpcexplorer11/browser.py:169 classicsync/gui/frontends/hpcexplorer11/explorer.py:184
+#: classicsync/gui/common/device_browser.py:419 classicsync/gui/frontends/ceservices22/mobile_devices.py:274 classicsync/gui/frontends/ceservices22/mobile_devices.py:638 classicsync/gui/frontends/hpcexplorer11/browser.py:170 classicsync/gui/frontends/hpcexplorer11/explorer.py:186
 msgid "Paste &Shortcut"
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:96
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:98
 msgid "Paste the Clipboard contents here"
 msgstr ""
 
@@ -3671,7 +3671,7 @@ msgstr ""
 msgid "Platform"
 msgstr ""
 
-#: classicsync/gui/common/app_manager.py:40
+#: classicsync/gui/common/app_manager.py:42
 msgid "Please check your mobile device screen to see if additional steps are necessary to complete this installation."
 msgstr ""
 
@@ -3731,7 +3731,7 @@ msgstr ""
 msgid "Port resources are not available"
 msgstr ""
 
-#: classicsync/cli.py:207
+#: classicsync/cli.py:202
 msgid "Power: {source}, main battery {percent}"
 msgstr ""
 
@@ -3743,11 +3743,11 @@ msgstr ""
 msgid "Preparing to synchronize %s ..."
 msgstr ""
 
-#: classicsync/gui/common/device_browser.py:578
+#: classicsync/gui/common/device_browser.py:575
 msgid "Preparing..."
 msgstr ""
 
-#: classicsync/gui/common/device_browser.py:1022
+#: classicsync/gui/common/device_browser.py:1019
 msgid "Print Failure"
 msgstr ""
 
@@ -3775,19 +3775,23 @@ msgstr ""
 msgid "Processor Type:"
 msgstr ""
 
-#: classicsync/cli.py:191
+#: classicsync/cli.py:186
 msgid "Processor: {processor}, page size {page_size}"
 msgstr ""
 
-#: classicsync/gui/common/app_manager.py:45
+#: classicsync/gui/common/app_manager.py:47
 msgid "Program description"
 msgstr ""
 
-#: classicsync/cli.py:199
+#: classicsync/cli.py:194
 msgid "Program memory: {free} free of {total}"
 msgstr ""
 
-#: classicsync/gui/common/app_manager.py:51
+#: classicsync/gui/common/app_manager.py:56
+msgid "Programs listed here were added to this computer from a Casio .cbea package. Check one and click OK to send it to the CASSIOPEIA, which installs it with CoInstall. Remove programs on the CASSIOPEIA itself. Drop a .cbea file on the list to add a program."
+msgstr ""
+
+#: classicsync/gui/common/app_manager.py:53
 msgid "Programs listed here were added to this computer from a CeAppMgr .ini or a Windows CE .cab file. Checked programs are installed on the device: check one to install it, clear one to remove it, then click OK. Drop a .ini or .cab file on the list to add a program."
 msgstr ""
 
@@ -3795,7 +3799,7 @@ msgstr ""
 msgid "Progress"
 msgstr ""
 
-#: classicsync/gui/frontends/activesync31/explore.py:32 classicsync/gui/frontends/activesync31/explore.py:32 classicsync/gui/frontends/ceservices22/mobile_devices.py:227 classicsync/gui/frontends/ceservices22/mobile_devices.py:227 classicsync/gui/frontends/ceservices22/sync_status.py:132 classicsync/gui/frontends/ceservices22/sync_status.py:133 classicsync/gui/frontends/hpcexplorer11/commands.py:75 classicsync/gui/frontends/pcconnect10/dialogs.py:131
+#: classicsync/gui/frontends/activesync31/explore.py:32 classicsync/gui/frontends/activesync31/explore.py:32 classicsync/gui/frontends/ceservices22/mobile_devices.py:229 classicsync/gui/frontends/ceservices22/mobile_devices.py:229 classicsync/gui/frontends/ceservices22/sync_status.py:132 classicsync/gui/frontends/ceservices22/sync_status.py:133 classicsync/gui/frontends/hpcexplorer11/commands.py:75 classicsync/gui/frontends/pcconnect10/dialogs.py:131
 msgid "Properties"
 msgstr ""
 
@@ -3803,7 +3807,7 @@ msgstr ""
 msgid "Provider"
 msgstr ""
 
-#: classicsync/gui/common/device_browser.py:427 classicsync/gui/frontends/ceservices22/mobile_devices.py:631
+#: classicsync/gui/common/device_browser.py:424 classicsync/gui/frontends/ceservices22/mobile_devices.py:632
 msgid "R&efresh"
 msgstr ""
 
@@ -3815,7 +3819,7 @@ msgstr ""
 msgid "Read-only"
 msgstr ""
 
-#: classicsync/gui/common/device_browser.py:283 classicsync/gui/common/device_browser.py:673 classicsync/gui/common/device_browser.py:776 classicsync/gui/common/device_browser.py:896
+#: classicsync/gui/common/device_browser.py:275 classicsync/gui/common/device_browser.py:670 classicsync/gui/common/device_browser.py:773 classicsync/gui/common/device_browser.py:893
 msgid "Reading folder..."
 msgstr ""
 
@@ -3827,7 +3831,7 @@ msgstr ""
 msgid "Refresh"
 msgstr ""
 
-#: classicsync/sync/providers/favorites/provider.py:336
+#: classicsync/sync/providers/favorites/provider.py:337
 msgid "Refresh every (hours)"
 msgstr ""
 
@@ -3867,7 +3871,7 @@ msgstr ""
 msgid "Remove &Selected"
 msgstr ""
 
-#: classicsync/gui/common/app_manager.py:15
+#: classicsync/gui/common/app_manager.py:17
 msgid "Remove Application"
 msgstr ""
 
@@ -3883,7 +3887,7 @@ msgstr ""
 msgid "Remove any existing partnerships on my device and set up a new partnership with just this computer."
 msgstr ""
 
-#: classicsync/gui/common/app_manager.py:49
+#: classicsync/gui/common/app_manager.py:51
 msgid "Remove from both locations"
 msgstr ""
 
@@ -3899,11 +3903,11 @@ msgstr ""
 msgid "Removes the selected items and copies them to the Clipboard."
 msgstr ""
 
-#: classicsync/gui/common/app_manager.py:19
+#: classicsync/gui/common/app_manager.py:21
 msgid "Removing %s..."
 msgstr ""
 
-#: classicsync/gui/common/app_manager.py:18
+#: classicsync/gui/common/app_manager.py:20
 msgid "Removing Applications"
 msgstr ""
 
@@ -3911,11 +3915,11 @@ msgstr ""
 msgid "Removing:  %s"
 msgstr ""
 
-#: classicsync/gui/common/device_browser.py:417 classicsync/gui/frontends/ceservices22/mobile_devices.py:652 classicsync/gui/frontends/ceservices22/mobile_devices.py:260 classicsync/gui/frontends/hpcexplorer11/browser.py:180 classicsync/gui/frontends/hpcexplorer11/explorer.py:179
+#: classicsync/gui/common/device_browser.py:414 classicsync/gui/frontends/ceservices22/mobile_devices.py:653 classicsync/gui/frontends/ceservices22/mobile_devices.py:262 classicsync/gui/frontends/hpcexplorer11/browser.py:181 classicsync/gui/frontends/hpcexplorer11/explorer.py:181
 msgid "Rena&me"
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:94
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:96
 msgid "Rename selected item"
 msgstr ""
 
@@ -4055,7 +4059,7 @@ msgstr ""
 msgid "Restore: Unrecoverable Error"
 msgstr ""
 
-#: classicsync/gui/common/app_manager.py:32
+#: classicsync/gui/common/app_manager.py:34
 msgid "Retrieving application data from the mobile device..."
 msgstr ""
 
@@ -4071,11 +4075,11 @@ msgstr ""
 msgid "Rules"
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:604
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:605
 msgid "S&how ActiveSync Errors"
 msgstr ""
 
-#: classicsync/gui/frontends/activesync31/main_window.py:157 classicsync/gui/frontends/ceservices22/mobile_devices.py:282 classicsync/gui/frontends/ceservices22/mobile_devices.py:622 classicsync/gui/frontends/hpcexplorer11/explorer.py:190
+#: classicsync/gui/frontends/activesync31/main_window.py:157 classicsync/gui/frontends/ceservices22/mobile_devices.py:284 classicsync/gui/frontends/ceservices22/mobile_devices.py:623 classicsync/gui/frontends/hpcexplorer11/explorer.py:192
 msgid "S&mall Icons"
 msgstr ""
 
@@ -4083,15 +4087,15 @@ msgstr ""
 msgid "S&top"
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:67 classicsync/gui/frontends/ceservices22/sync_status.py:36 classicsync/gui/frontends/hpcexplorer11/explorer.py:200
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:69 classicsync/gui/frontends/ceservices22/sync_status.py:36 classicsync/gui/frontends/hpcexplorer11/explorer.py:202
 msgid "Search the &Web..."
 msgstr ""
 
-#: classicsync/gui/frontends/hpcexplorer11/explorer.py:184
+#: classicsync/gui/frontends/hpcexplorer11/explorer.py:186
 msgid "Select &All"
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:273 classicsync/gui/frontends/ceservices22/sync_status.py:91
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:275 classicsync/gui/frontends/ceservices22/sync_status.py:91
 msgid "Select &All\tCtrl+A"
 msgstr ""
 
@@ -4119,12 +4123,16 @@ msgstr ""
 msgid "Select a partnership from the list. Click Browse if your backup file is not stored as part of your partnership."
 msgstr ""
 
-#: classicsync/gui/common/app_manager.py:42
+#: classicsync/gui/common/app_manager.py:44
 msgid "Select a program's check box if you want to install it on your mobile device, or clear the check box if you want to remove the program from your device."
 msgstr ""
 
 #: classicsync/gui/palm/hotsync.py:144
 msgid "Select a user:"
+msgstr ""
+
+#: classicsync/gui/common/app_manager.py:61
+msgid "Select one program at a time: the CASSIOPEIA installs each package before it can take the next."
 msgstr ""
 
 #: classicsync/gui/frontends/hpcexplorer11/communications.py:39
@@ -4151,7 +4159,7 @@ msgstr ""
 msgid "Selects all items in the window."
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:67 classicsync/gui/frontends/ceservices22/sync_status.py:35 classicsync/gui/frontends/hpcexplorer11/explorer.py:199
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:69 classicsync/gui/frontends/ceservices22/sync_status.py:35 classicsync/gui/frontends/hpcexplorer11/explorer.py:201
 msgid "Send Feedbac&k..."
 msgstr ""
 
@@ -4223,7 +4231,7 @@ msgstr ""
 msgid "Setup of partnership has failed. You will be connected as a guest."
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:605
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:606
 msgid "Sho&w ActiveSync Progress"
 msgstr ""
 
@@ -4239,11 +4247,11 @@ msgstr ""
 msgid "Show ActiveSync &Progress"
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:89
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:91
 msgid "Show File Conversions dialog"
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:85
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:87
 msgid "Show communications dialog"
 msgstr ""
 
@@ -4271,27 +4279,27 @@ msgstr ""
 msgid "Shows or hides the Folder List."
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:279 classicsync/gui/frontends/ceservices22/sync_status.py:47 classicsync/gui/frontends/hpcexplorer11/commands.py:94
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:281 classicsync/gui/frontends/ceservices22/sync_status.py:47 classicsync/gui/frontends/hpcexplorer11/commands.py:94
 msgid "Shows or hides the status bar."
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:278 classicsync/gui/frontends/ceservices22/sync_status.py:46 classicsync/gui/frontends/hpcexplorer11/commands.py:93
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:280 classicsync/gui/frontends/ceservices22/sync_status.py:46 classicsync/gui/frontends/hpcexplorer11/commands.py:93
 msgid "Shows or hides the toolbar."
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:102 classicsync/gui/frontends/ceservices22/sync_status.py:53
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:104 classicsync/gui/frontends/ceservices22/sync_status.py:53
 msgid "Shows/hides the ActiveSync error messages."
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:102 classicsync/gui/frontends/ceservices22/sync_status.py:54
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:104 classicsync/gui/frontends/ceservices22/sync_status.py:54
 msgid "Shows/hides the ActiveSync progress messages."
 msgstr ""
 
-#: classicsync/gui/common/app_manager.py:130 classicsync/gui/common/device_browser.py:53 classicsync/gui/frontends/hpcexplorer11/explorer.py:100
+#: classicsync/gui/common/app_manager.py:168 classicsync/gui/common/device_browser.py:53 classicsync/gui/frontends/hpcexplorer11/explorer.py:102
 msgid "Size"
 msgstr ""
 
-#: classicsync/gui/common/device_browser.py:160 classicsync/gui/frontends/hpcexplorer11/properties.py:84
+#: classicsync/gui/common/device_browser.py:153 classicsync/gui/frontends/hpcexplorer11/properties.py:84
 msgid "Size:"
 msgstr ""
 
@@ -4311,39 +4319,39 @@ msgstr ""
 msgid "Some mobile device items already exist on your mobile device. You can keep this data, or discard and replace it with the items on your desktop computer. Please choose one of the following options to select what you want to do with the items currently on your mobile device."
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:101
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:103
 msgid "Sort items by Connection status."
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:99
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:101
 msgid "Sort items by Device description."
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:98
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:100
 msgid "Sort items by Device name."
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:98
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:100
 msgid "Sort items by Modified Time"
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:97
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:99
 msgid "Sort items by Name"
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:97
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:99
 msgid "Sort items by Size"
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:100
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:102
 msgid "Sort items by Synchronization status."
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:97
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:99
 msgid "Sort items by Type"
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:101
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:103
 msgid "Sort items by total memory on the device."
 msgstr ""
 
@@ -4367,11 +4375,11 @@ msgstr ""
 msgid "Source"
 msgstr ""
 
-#: classicsync/gui/common/app_manager.py:47
+#: classicsync/gui/common/app_manager.py:49
 msgid "Space available on device:"
 msgstr ""
 
-#: classicsync/gui/common/app_manager.py:46
+#: classicsync/gui/common/app_manager.py:48
 msgid "Space required for selected programs:"
 msgstr ""
 
@@ -4383,7 +4391,7 @@ msgstr ""
 msgid "Status"
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:279 classicsync/gui/frontends/ceservices22/sync_status.py:96 classicsync/gui/frontends/hpcexplorer11/explorer.py:189
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:281 classicsync/gui/frontends/ceservices22/sync_status.py:96 classicsync/gui/frontends/hpcexplorer11/explorer.py:191
 msgid "Status &Bar"
 msgstr ""
 
@@ -4459,7 +4467,7 @@ msgstr ""
 msgid "Sync providers installed on this computer."
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/activesync.py:231 classicsync/gui/frontends/ceservices22/mobile_devices.py:82
+#: classicsync/gui/frontends/ceservices22/activesync.py:231 classicsync/gui/frontends/ceservices22/mobile_devices.py:84
 msgid "Synchronization"
 msgstr ""
 
@@ -4559,11 +4567,11 @@ msgstr ""
 msgid "Synchronize"
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:602 classicsync/gui/frontends/ceservices22/mobile_devices.py:303 classicsync/gui/frontends/ceservices22/sync_status.py:105 classicsync/gui/frontends/ceservices22/tray.py:65 classicsync/gui/frontends/hpcexplorer11/partner_wizard.py:119
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:603 classicsync/gui/frontends/ceservices22/mobile_devices.py:305 classicsync/gui/frontends/ceservices22/sync_status.py:105 classicsync/gui/frontends/ceservices22/tray.py:65 classicsync/gui/frontends/hpcexplorer11/partner_wizard.py:119
 msgid "Synchronize &Now"
 msgstr ""
 
-#: classicsync/gui/frontends/hpcexplorer11/explorer.py:193
+#: classicsync/gui/frontends/hpcexplorer11/explorer.py:195
 msgid "Synchronize &Now\tF9"
 msgstr ""
 
@@ -4635,7 +4643,7 @@ msgstr ""
 msgid "Synchronized"
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:87 classicsync/gui/frontends/ceservices22/sync_status.py:51 classicsync/gui/frontends/hpcexplorer11/commands.py:98
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:89 classicsync/gui/frontends/ceservices22/sync_status.py:51 classicsync/gui/frontends/hpcexplorer11/commands.py:98
 msgid "Synchronizes all the registered databases."
 msgstr ""
 
@@ -4663,7 +4671,7 @@ msgstr ""
 msgid "Synchronizing:  %d/%d %s."
 msgstr ""
 
-#: classicsync/gui/common/device_browser.py:169 classicsync/gui/frontends/ceservices22/device_properties.py:69 classicsync/gui/frontends/hpcexplorer11/properties.py:15
+#: classicsync/gui/common/device_browser.py:162 classicsync/gui/frontends/ceservices22/device_properties.py:69 classicsync/gui/frontends/hpcexplorer11/properties.py:15
 msgid "System"
 msgstr ""
 
@@ -4671,7 +4679,7 @@ msgstr ""
 msgid "System default"
 msgstr ""
 
-#: classicsync/cli.py:434
+#: classicsync/cli.py:429
 msgid "Talk to Windows CE 1.x-3.x and Palm OS devices."
 msgstr ""
 
@@ -4807,7 +4815,7 @@ msgstr ""
 msgid "The items below have been modified on both the mobile device and the desktop computer. To resolve the conflict, choose which item to replace."
 msgstr ""
 
-#: classicsync/gui/common/app_manager.py:31
+#: classicsync/gui/common/app_manager.py:33
 msgid "The mobile device is no longer connected.  Please connect the device and run Application Manager again."
 msgstr ""
 
@@ -4831,7 +4839,7 @@ msgstr ""
 msgid "The selected backup file was created by an incompatible version of backup. Please select another storage file."
 msgstr ""
 
-#: classicsync/gui/common/app_manager.py:33
+#: classicsync/gui/common/app_manager.py:35
 msgid "There are no device-compatible programs available."
 msgstr ""
 
@@ -4847,7 +4855,7 @@ msgstr ""
 msgid "There is no default calendar or list."
 msgstr ""
 
-#: classicsync/gui/common/app_manager.py:27
+#: classicsync/gui/common/app_manager.py:29
 msgid "There is not enough space on the mobile device.\n\n   Required:\t%1\n   Available:\t%2\n\nDo you want to continue anyway?"
 msgstr ""
 
@@ -4859,7 +4867,7 @@ msgstr ""
 msgid "This device name is already in use.\r\n\r\nYou must enter a different name for your mobile device."
 msgstr ""
 
-#: classicsync/gui/common/device_browser.py:175
+#: classicsync/gui/common/device_browser.py:168
 msgid "This file is in ROM."
 msgstr ""
 
@@ -4883,7 +4891,7 @@ msgstr ""
 msgid "This mobile device is password protected. In order to connect to the device, you must enter its password."
 msgstr ""
 
-#: classicsync/sync/providers/favorites/provider.py:155
+#: classicsync/sync/providers/favorites/provider.py:156
 msgid "This page was shortened to fit the device."
 msgstr ""
 
@@ -4899,11 +4907,11 @@ msgstr ""
 msgid "This version of Microsoft ActiveSync is not compatible with the connected mobile device. Please upgrade to the latest version of Microsoft ActiveSync and reconnect."
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:500
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:502
 msgid "This version of Windows CE Services is not compatible with the connected mobile device. Please close all Windows CE Service windows and open the Explorer window that corresponds to the version of the mobile device."
 msgstr ""
 
-#: classicsync/gui/common/app_manager.py:16
+#: classicsync/gui/common/app_manager.py:18
 msgid "This will remove the application \"%s\" from your mobile device and this desktop computer.\n\nIf you need this application in the future, you will have to reinstall it."
 msgstr ""
 
@@ -4991,7 +4999,7 @@ msgstr ""
 msgid "To proceed, click Next. To cancel, click Cancel."
 msgstr ""
 
-#: classicsync/gui/common/app_manager.py:50
+#: classicsync/gui/common/app_manager.py:52
 msgid "To remove the selected program from both your device and this computer, click Remove."
 msgstr ""
 
@@ -5019,7 +5027,7 @@ msgstr ""
 msgid "To view the files and folders on your mobile device, double click your device in the Mobile Devices folder."
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:82
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:84
 msgid "Total Memory"
 msgstr ""
 
@@ -5039,7 +5047,7 @@ msgstr ""
 msgid "Turn on and connect your mobile device to the desktop computer using the serial cable.  Then click Start and Windows CE Services will automatically connect to your device."
 msgstr ""
 
-#: classicsync/gui/common/device_browser.py:54 classicsync/gui/frontends/hpcexplorer11/explorer.py:101
+#: classicsync/gui/common/device_browser.py:54 classicsync/gui/frontends/hpcexplorer11/explorer.py:103
 msgid "Type"
 msgstr ""
 
@@ -5047,7 +5055,7 @@ msgstr ""
 msgid "Type the name of a package, a git+https:// address or the location of a project folder, or choose a .py or .whl file."
 msgstr ""
 
-#: classicsync/gui/common/device_browser.py:158 classicsync/gui/frontends/hpcexplorer11/properties.py:73 classicsync/gui/frontends/hpcexplorer11/properties.py:82
+#: classicsync/gui/common/device_browser.py:151 classicsync/gui/frontends/hpcexplorer11/properties.py:73 classicsync/gui/frontends/hpcexplorer11/properties.py:82
 msgid "Type:"
 msgstr ""
 
@@ -5067,15 +5075,15 @@ msgstr ""
 msgid "Unable to connect.  Please confirm that your serial cable is properly connected and then press Retry.  Press Cancel to manually select the port."
 msgstr ""
 
-#: classicsync/gui/common/device_browser.py:980
+#: classicsync/gui/common/device_browser.py:977
 msgid "Unable to create a shortcut to '%1'."
 msgstr ""
 
-#: classicsync/gui/common/app_manager.py:35
+#: classicsync/gui/common/app_manager.py:37
 msgid "Unable to retrieve the mobile device information.  Please reconnect and try again."
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:224 classicsync/gui/frontends/ceservices22/mobile_devices.py:224
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:226 classicsync/gui/frontends/ceservices22/mobile_devices.py:226
 msgid "Undo"
 msgstr ""
 
@@ -5099,11 +5107,11 @@ msgstr ""
 msgid "Unread"
 msgstr ""
 
-#: classicsync/gui/frontends/activesync31/explore.py:21 classicsync/gui/frontends/ceservices22/mobile_devices.py:218
+#: classicsync/gui/frontends/activesync31/explore.py:21 classicsync/gui/frontends/ceservices22/mobile_devices.py:220
 msgid "Up"
 msgstr ""
 
-#: classicsync/gui/frontends/activesync31/explore.py:21 classicsync/gui/frontends/ceservices22/mobile_devices.py:218
+#: classicsync/gui/frontends/activesync31/explore.py:21 classicsync/gui/frontends/ceservices22/mobile_devices.py:220
 msgid "Up One Level"
 msgstr ""
 
@@ -5163,7 +5171,7 @@ msgstr ""
 msgid "Verify that the connection you are using is available."
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:503
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:505
 msgid "Version Conflict Detected"
 msgstr ""
 
@@ -5179,7 +5187,7 @@ msgstr ""
 msgid "View files and folders on this H/PC. Choose this option to view and transfer files with this H/PC (data synchronization disabled)."
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:229 classicsync/gui/frontends/ceservices22/mobile_devices.py:229
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:231 classicsync/gui/frontends/ceservices22/mobile_devices.py:231
 msgid "Views"
 msgstr ""
 
@@ -5191,7 +5199,7 @@ msgstr ""
 msgid "Waiting for a Palm handheld: press the HotSync button on the cradle."
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:115 classicsync/gui/frontends/ceservices22/sync_status.py:59
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:117 classicsync/gui/frontends/ceservices22/sync_status.py:59
 msgid "Waiting for a mobile device to connect..."
 msgstr ""
 
@@ -5207,7 +5215,7 @@ msgstr ""
 msgid "Waiting for device to connect"
 msgstr ""
 
-#: classicsync/gui/frontends/hpcexplorer11/explorer.py:29 classicsync/gui/frontends/hpcexplorer11/tray.py:32
+#: classicsync/gui/frontends/hpcexplorer11/explorer.py:31 classicsync/gui/frontends/hpcexplorer11/tray.py:32
 msgid "Waiting to connect to H/PC..."
 msgstr ""
 
@@ -5223,7 +5231,7 @@ msgstr ""
 msgid "Wave Sound"
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:67 classicsync/gui/frontends/ceservices22/sync_status.py:36 classicsync/gui/frontends/hpcexplorer11/explorer.py:200
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:69 classicsync/gui/frontends/ceservices22/sync_status.py:36 classicsync/gui/frontends/hpcexplorer11/explorer.py:202
 msgid "Web &Tutorial"
 msgstr ""
 
@@ -5231,7 +5239,7 @@ msgstr ""
 msgid "Web page (.html)"
 msgstr ""
 
-#: classicsync/sync/providers/favorites/provider.py:323
+#: classicsync/sync/providers/favorites/provider.py:324
 msgid "Web pages"
 msgstr ""
 
@@ -5263,7 +5271,7 @@ msgstr ""
 msgid "Where the desktop copies are kept. Empty: a folder named after the device in the classicsync data folder."
 msgstr ""
 
-#: classicsync/sync/providers/favorites/provider.py:326
+#: classicsync/sync/providers/favorites/provider.py:327
 msgid "Where the pages and index.htm go on the device. Open index.htm in Pocket Internet Explorer."
 msgstr ""
 
@@ -5275,7 +5283,7 @@ msgstr ""
 msgid "Windows CE"
 msgstr ""
 
-#: classicsync/cli.py:79
+#: classicsync/cli.py:74
 msgid "Windows CE 1.x device at {address}"
 msgstr ""
 
@@ -5283,7 +5291,7 @@ msgstr ""
 msgid "Windows CE Services ActiveSync gives you control over how your mobile device will synchronize when connected to this desktop computer.\n\nClick on your synchronization preference from the list below."
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:312
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:314
 msgid "Windows CE Services Help &Topics"
 msgstr ""
 
@@ -5295,7 +5303,7 @@ msgstr ""
 msgid "Windows CE {version} (build {build})"
 msgstr ""
 
-#: classicsync/cli.py:189
+#: classicsync/cli.py:184
 msgid "Windows CE {version} build {build} ({platform})"
 msgstr ""
 
@@ -5371,7 +5379,7 @@ msgstr ""
 msgid "Your mobile device has two partnerships. You cannot set up a partnership with this computer until you delete one of the existing partnerships. Deleting a partnership results in your device losing all settings associated with that partnership."
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:437
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:439
 msgid "Your partnership profile(s) may contain settings, backup, and other device-specific information.\r\n\r\nAre you sure you want to delete these profile(s)?"
 msgstr ""
 
@@ -5419,7 +5427,7 @@ msgstr ""
 msgid "backed up {name} ({count} entries)"
 msgstr ""
 
-#: classicsync/cli.py:205
+#: classicsync/cli.py:200
 msgid "battery"
 msgstr ""
 
@@ -5435,35 +5443,35 @@ msgstr ""
 msgid "built-in"
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:75
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:77
 msgid "by &Connection"
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:72 classicsync/gui/frontends/ceservices22/sync_status.py:100 classicsync/gui/frontends/hpcexplorer11/browser.py:165 classicsync/gui/frontends/hpcexplorer11/explorer.py:187
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:74 classicsync/gui/frontends/ceservices22/sync_status.py:100 classicsync/gui/frontends/hpcexplorer11/browser.py:166 classicsync/gui/frontends/hpcexplorer11/explorer.py:189
 msgid "by &Date"
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:73
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:75
 msgid "by &Description"
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:71 classicsync/gui/frontends/ceservices22/mobile_devices.py:73 classicsync/gui/frontends/ceservices22/sync_status.py:99 classicsync/gui/frontends/hpcexplorer11/browser.py:164 classicsync/gui/frontends/hpcexplorer11/explorer.py:186
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:73 classicsync/gui/frontends/ceservices22/mobile_devices.py:75 classicsync/gui/frontends/ceservices22/sync_status.py:99 classicsync/gui/frontends/hpcexplorer11/browser.py:165 classicsync/gui/frontends/hpcexplorer11/explorer.py:188
 msgid "by &Name"
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:74
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:76
 msgid "by &Synchronization"
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:75
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:77
 msgid "by &Total Memory"
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:71 classicsync/gui/frontends/ceservices22/sync_status.py:99 classicsync/gui/frontends/hpcexplorer11/browser.py:164 classicsync/gui/frontends/hpcexplorer11/explorer.py:186
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:73 classicsync/gui/frontends/ceservices22/sync_status.py:99 classicsync/gui/frontends/hpcexplorer11/browser.py:165 classicsync/gui/frontends/hpcexplorer11/explorer.py:188
 msgid "by &Type"
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:72 classicsync/gui/frontends/ceservices22/sync_status.py:99 classicsync/gui/frontends/hpcexplorer11/browser.py:165 classicsync/gui/frontends/hpcexplorer11/explorer.py:187
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:74 classicsync/gui/frontends/ceservices22/sync_status.py:99 classicsync/gui/frontends/hpcexplorer11/browser.py:166 classicsync/gui/frontends/hpcexplorer11/explorer.py:189
 msgid "by Si&ze"
 msgstr ""
 
@@ -5483,7 +5491,7 @@ msgstr ""
 msgid "choose the sync provider for a partnership"
 msgstr ""
 
-#: classicsync/cli.py:464 classicsync/cli_sync.py:236
+#: classicsync/cli.py:459 classicsync/cli_sync.py:236
 msgid "classicsync serve address (default {address})"
 msgstr ""
 
@@ -5503,15 +5511,15 @@ msgstr ""
 msgid "conflict policy, one of {policies}, for all types or one type"
 msgstr ""
 
-#: classicsync/cli.py:463 classicsync/cli_sync.py:234
+#: classicsync/cli.py:458 classicsync/cli_sync.py:234
 msgid "connect directly on this serial port or tcp:HOST:PORT instead of using 'serve'"
 msgstr ""
 
-#: classicsync/cli.py:455
+#: classicsync/cli.py:450
 msgid "connect once and report what the device sends"
 msgstr ""
 
-#: classicsync/cli.py:392 classicsync/cli.py:409 classicsync/cli.py:94 classicsync/cli.py:383 classicsync/cli.py:145
+#: classicsync/cli.py:387 classicsync/cli.py:404 classicsync/cli.py:89 classicsync/cli.py:378 classicsync/cli.py:140
 msgid "connected: {device}"
 msgstr ""
 
@@ -5527,11 +5535,11 @@ msgstr ""
 msgid "converted the existing {name} partnership (partner {partner})"
 msgstr ""
 
-#: classicsync/cli.py:471
+#: classicsync/cli.py:466
 msgid "copy a file from the device"
 msgstr ""
 
-#: classicsync/cli.py:474
+#: classicsync/cli.py:469
 msgid "copy a file to the device"
 msgstr ""
 
@@ -5555,7 +5563,7 @@ msgstr ""
 msgid "could not start {program}: {error}"
 msgstr ""
 
-#: classicsync/cli.py:478
+#: classicsync/cli.py:473
 msgid "create a device folder"
 msgstr ""
 
@@ -5571,7 +5579,7 @@ msgstr ""
 msgid "delete a partnership from this computer"
 msgstr ""
 
-#: classicsync/cli.py:477
+#: classicsync/cli.py:472
 msgid "delete device files"
 msgstr ""
 
@@ -5583,7 +5591,7 @@ msgstr ""
 msgid "deleted partnership {partnership}; desktop copies in the sync folder were kept"
 msgstr ""
 
-#: classicsync/connection/desktop.py:78 classicsync/connection/network.py:205
+#: classicsync/connection/desktop.py:78 classicsync/connection/network.py:226
 msgid "device RAPI server not reachable: {error}"
 msgstr ""
 
@@ -5591,15 +5599,15 @@ msgstr ""
 msgid "device closed the RAPI connection"
 msgstr ""
 
-#: classicsync/connection/network.py:163
+#: classicsync/connection/network.py:180
 msgid "device disconnected"
 msgstr ""
 
-#: classicsync/cli.py:430
+#: classicsync/cli.py:425
 msgid "device password, if it has one"
 msgstr ""
 
-#: classicsync/cli.py:153
+#: classicsync/cli.py:148
 msgid "disconnected"
 msgstr ""
 
@@ -5611,7 +5619,7 @@ msgstr ""
 msgid "don't compress, for viewers without SysZLib"
 msgstr ""
 
-#: classicsync/cli.py:492
+#: classicsync/cli.py:487
 msgid "e.g. HKCU\\ControlPanel\\Comm"
 msgstr ""
 
@@ -5667,7 +5675,7 @@ msgstr ""
 msgid "hhpcex11.exe, WCES22-2.EXE or msasync.exe (or another copy of those installers)"
 msgstr ""
 
-#: classicsync/cli.py:438
+#: classicsync/cli.py:433
 msgid "hold the connection to a device and offer RAPI to other commands"
 msgstr ""
 
@@ -5763,15 +5771,15 @@ msgstr ""
 msgid "link did not come up"
 msgstr ""
 
-#: classicsync/cli.py:389
+#: classicsync/cli.py:384
 msgid "link up: desktop {desktop}, device {device}"
 msgstr ""
 
-#: classicsync/cli.py:470
+#: classicsync/cli.py:465
 msgid "list a device folder"
 msgstr ""
 
-#: classicsync/cli.py:497
+#: classicsync/cli.py:492
 msgid "list or dump object store databases"
 msgstr ""
 
@@ -5791,11 +5799,11 @@ msgstr ""
 msgid "list, create and delete partnerships"
 msgstr ""
 
-#: classicsync/cli.py:138
+#: classicsync/cli.py:133
 msgid "listening for a device on {port}; RAPI on {address}"
 msgstr ""
 
-#: classicsync/cli.py:450
+#: classicsync/cli.py:445
 msgid "local RAPI address (default {address})"
 msgstr ""
 
@@ -5827,11 +5835,11 @@ msgstr ""
 msgid "more than one partnership; choose one with --device: {names}"
 msgstr ""
 
-#: classicsync/cli.py:480
+#: classicsync/cli.py:475
 msgid "move or rename a device file"
 msgstr ""
 
-#: classicsync/cli.py:403
+#: classicsync/cli.py:398
 msgid "nand-dump talks to the device directly: give --port and --pc-connect"
 msgstr ""
 
@@ -5839,7 +5847,7 @@ msgstr ""
 msgid "network connections are not available"
 msgstr ""
 
-#: classicsync/cli.py:163
+#: classicsync/cli.py:158
 msgid "network sync failed: {error}"
 msgstr ""
 
@@ -5851,6 +5859,10 @@ msgstr ""
 msgid "no"
 msgstr ""
 
+#: classicsync/connection/network.py:208
+msgid "no Device RAPI address for {device}"
+msgstr ""
+
 #: classicsync/cli_translations.py:48
 msgid "no English and localized builds of the same product were given"
 msgstr ""
@@ -5859,7 +5871,7 @@ msgstr ""
 msgid "no English build of the same product for: {names}"
 msgstr ""
 
-#: classicsync/cli.py:107
+#: classicsync/cli.py:102
 msgid "no classicsync server at {address} ({error}); run 'classicsync serve PORT' or pass --port"
 msgstr ""
 
@@ -5867,7 +5879,7 @@ msgstr ""
 msgid "no collection called {wanted!r} on {server} ({key}); found: {names}"
 msgstr ""
 
-#: classicsync/connection/desktop.py:60 classicsync/connection/network.py:193 classicsync/connection/network.py:172 classicsync/connection/network.py:176 classicsync/gui/service.py:452 classicsync/pcconnect/session.py:152 classicsync/pcconnect/session.py:156
+#: classicsync/connection/desktop.py:60 classicsync/connection/network.py:214 classicsync/connection/network.py:189 classicsync/connection/network.py:193 classicsync/gui/service.py:452 classicsync/pcconnect/session.py:152 classicsync/pcconnect/session.py:156
 msgid "no device connected"
 msgstr ""
 
@@ -5991,7 +6003,7 @@ msgstr ""
 msgid "path not found"
 msgstr ""
 
-#: classicsync/cli.py:384
+#: classicsync/cli.py:379
 msgid "platform release: {release}"
 msgstr ""
 
@@ -6023,7 +6035,7 @@ msgstr ""
 msgid "provider: {provider} ({folder})"
 msgstr ""
 
-#: classicsync/cli.py:490
+#: classicsync/cli.py:485
 msgid "read and write the device registry"
 msgstr ""
 
@@ -6031,7 +6043,7 @@ msgstr ""
 msgid "read failed: {error}"
 msgstr ""
 
-#: classicsync/cli.py:412
+#: classicsync/cli.py:407
 msgid "reading sector {sector} of {total}"
 msgstr ""
 
@@ -6039,7 +6051,7 @@ msgstr ""
 msgid "records"
 msgstr ""
 
-#: classicsync/cli.py:288
+#: classicsync/cli.py:283
 msgid "registry path must start with HKLM, HKCU, HKCR or HKU: {path}"
 msgstr ""
 
@@ -6059,7 +6071,7 @@ msgstr ""
 msgid "remove a program from the device with Unload.exe"
 msgstr ""
 
-#: classicsync/cli.py:479
+#: classicsync/cli.py:474
 msgid "remove an empty device folder"
 msgstr ""
 
@@ -6091,15 +6103,15 @@ msgstr ""
 msgid "resource"
 msgstr ""
 
-#: classicsync/cli.py:487
+#: classicsync/cli.py:482
 msgid "save the whole NAND flash of a Casio BE-300 (with --port and --pc-connect)"
 msgstr ""
 
-#: classicsync/cli.py:418
+#: classicsync/cli.py:413
 msgid "saved {path}"
 msgstr ""
 
-#: classicsync/cli.py:429
+#: classicsync/cli.py:424
 msgid "seconds to wait for a device"
 msgstr ""
 
@@ -6107,19 +6119,19 @@ msgstr ""
 msgid "seconds to wait for the handheld"
 msgstr ""
 
-#: classicsync/cli.py:439
+#: classicsync/cli.py:434
 msgid "serial device (/dev/ttyUSB0, /dev/cu.usbserial-X, COM1), usb, usb:VVVV:PPPP, tcp:HOST:PORT, or network to wait for devices syncing over the network"
 msgstr ""
 
-#: classicsync/cli.py:424
+#: classicsync/cli.py:419
 msgid "serial speed (default 19200, or 115200 with --pc-connect)"
 msgstr ""
 
-#: classicsync/cli.py:486
+#: classicsync/cli.py:481
 msgid "set the device clock from this computer"
 msgstr ""
 
-#: classicsync/cli.py:451
+#: classicsync/cli.py:446
 msgid "set the device clock from this computer on connect"
 msgstr ""
 
@@ -6155,7 +6167,7 @@ msgstr ""
 msgid "sheet number to write to CSV (from 0)"
 msgstr ""
 
-#: classicsync/cli.py:469
+#: classicsync/cli.py:464
 msgid "show device version, memory and power"
 msgstr ""
 
@@ -6191,7 +6203,7 @@ msgstr ""
 msgid "skipped {source}: {reason}"
 msgstr ""
 
-#: classicsync/cli.py:483
+#: classicsync/cli.py:478
 msgid "start a program on the device"
 msgstr ""
 
@@ -6199,11 +6211,11 @@ msgstr ""
 msgid "started \\Windows\\Unload.exe \"{name}\"; check the device screen"
 msgstr ""
 
-#: classicsync/cli.py:275
+#: classicsync/cli.py:270
 msgid "started process {process}"
 msgstr ""
 
-#: classicsync/connection/network.py:250
+#: classicsync/connection/network.py:271
 msgid "stopped"
 msgstr ""
 
@@ -6223,7 +6235,7 @@ msgstr ""
 msgid "synchronize only this type: files, contacts, calendar, tasks or mail (repeatable)"
 msgstr ""
 
-#: classicsync/cli.py:426
+#: classicsync/cli.py:421
 msgid "talk Casio PC Connect (BE-300) instead of ActiveSync; PORT 'usb' means usb:07cf:2002"
 msgstr ""
 
@@ -6275,7 +6287,7 @@ msgstr ""
 msgid "the device went away during the PC Connect handshake"
 msgstr ""
 
-#: classicsync/cli_plugins.py:17
+#: classicsync/cli_plugins.py:17 classicsync/connection/network.py:208
 msgid "this device"
 msgstr ""
 
@@ -6291,7 +6303,7 @@ msgstr ""
 msgid "transport closed"
 msgstr ""
 
-#: classicsync/cli.py:82 classicsync/cli.py:205 classicsync/cli.py:206 classicsync/cli.py:384 classicsync/gui/app.py:302 classicsync/pcconnect/session.py:38 classicsync/pcconnect/session.py:39 classicsync/pcconnect/session.py:39
+#: classicsync/cli.py:77 classicsync/cli.py:200 classicsync/cli.py:201 classicsync/cli.py:379 classicsync/gui/app.py:302 classicsync/pcconnect/session.py:38 classicsync/pcconnect/session.py:39 classicsync/pcconnect/session.py:39
 msgid "unknown"
 msgstr ""
 
@@ -6299,7 +6311,7 @@ msgstr ""
 msgid "unknown setting {key}; known settings: {keys}"
 msgstr ""
 
-#: classicsync/cli.py:521
+#: classicsync/cli.py:516
 msgid "unrecognized arguments: {arguments}"
 msgstr ""
 
@@ -6311,11 +6323,11 @@ msgstr ""
 msgid "vCard version for new contacts"
 msgstr ""
 
-#: classicsync/cli.py:128
+#: classicsync/cli.py:123
 msgid "waiting for a USB device ({error})"
 msgstr ""
 
-#: classicsync/cli.py:379 classicsync/cli.py:407 classicsync/cli.py:92
+#: classicsync/cli.py:374 classicsync/cli.py:402 classicsync/cli.py:87
 msgid "waiting for a device on {port}"
 msgstr ""
 
@@ -6335,16 +6347,16 @@ msgstr ""
 msgid "where to save the .pdb (default: the document name)"
 msgstr ""
 
-#: classicsync/cli.py:442
+#: classicsync/cli.py:437
 msgid "with network: address and port to accept devices on (default {address})"
 msgstr ""
 
-#: classicsync/cli.py:445
+#: classicsync/cli.py:440
 msgid "with network: port the device reports sync status on (default {port}; 0 to turn off)"
 msgstr ""
 
-#: classicsync/cli.py:448
-msgid "with network: reach the device's RAPI here instead of at its own address, for example through an SSH tunnel"
+#: classicsync/cli.py:443
+msgid "with network: reach the device's RAPI here instead of at its own address, for example through an SSH tunnel; for several devices, NAME=HOST:PORT for each, matched by device name or partner ID"
 msgstr ""
 
 #: classicsync/gui/common/replace_dialog.py:73
@@ -6407,19 +6419,19 @@ msgid_plural "{count} files"
 msgstr[0] ""
 msgstr[1] ""
 
-#: classicsync/gui/common/device_browser.py:618
+#: classicsync/gui/common/device_browser.py:615
 msgid "{count} replaced"
 msgid_plural "{count} replaced"
 msgstr[0] ""
 msgstr[1] ""
 
-#: classicsync/gui/common/device_browser.py:619
+#: classicsync/gui/common/device_browser.py:616
 msgid "{count} saved under a new name"
 msgid_plural "{count} saved under new names"
 msgstr[0] ""
 msgstr[1] ""
 
-#: classicsync/gui/common/device_browser.py:621
+#: classicsync/gui/common/device_browser.py:618
 msgid "{count} skipped"
 msgid_plural "{count} skipped"
 msgstr[0] ""
@@ -6571,7 +6583,7 @@ msgstr ""
 msgid "{name} (partner {partner})"
 msgstr ""
 
-#: classicsync/cli.py:81
+#: classicsync/cli.py:76
 msgid "{name} ({platform}, Windows CE {version} build {build}, {processor})"
 msgstr ""
 
@@ -6621,6 +6633,14 @@ msgstr ""
 
 #: classicsync/cli_plugins.py:68
 msgid "{name} {version}  (missing; run 'classicsync plugin update {name}' or remove it)"
+msgstr ""
+
+#: classicsync/gui/common/app_manager.py:60
+msgid "{name}: .cbea packages are for the Casio CASSIOPEIA; this device takes .ini or .cab"
+msgstr ""
+
+#: classicsync/gui/common/app_manager.py:59
+msgid "{name}: the CASSIOPEIA installs .cbea packages only"
 msgstr ""
 
 #: classicsync/install/cbea.py:132
@@ -6705,7 +6725,7 @@ msgid_plural "{size} bytes"
 msgstr[0] ""
 msgstr[1] ""
 
-#: classicsync/cli.py:174
+#: classicsync/cli.py:169
 msgid "{source} -> {destination} ({count} byte)"
 msgid_plural "{source} -> {destination} ({count} bytes)"
 msgstr[0] ""

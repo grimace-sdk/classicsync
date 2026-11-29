@@ -3,7 +3,9 @@ from pathlib import Path
 
 import wx
 
-from ...install import DesktopAppRecords, InstallError, list_installed_apps, read_device_profile, select_package, uninstall_app
+from ...install import (
+    CbeaPackage, DesktopAppRecords, InstallError, install_cbea, list_installed_apps, read_cbea, read_device_profile, select_package, uninstall_app,
+)
 from ...install.installer import copy_cab, ensure_wceload_shortcut, refuse_hpc1, run_wceload
 from ...rapi.client import RapiError
 from ..service import STATE_CONNECTED
@@ -51,6 +53,12 @@ REMOVE_TEXT = N_("To remove the selected program from both your device and this 
 HELP_TEXT = N_("Programs listed here were added to this computer from a CeAppMgr .ini or a Windows CE .cab file. "
                "Checked programs are installed on the device: check one to install it, clear one to remove it, then click OK. "
                "Drop a .ini or .cab file on the list to add a program.")
+CASIO_HELP_TEXT = N_("Programs listed here were added to this computer from a Casio .cbea package. "
+                     "Check one and click OK to send it to the CASSIOPEIA, which installs it with CoInstall. "
+                     "Remove programs on the CASSIOPEIA itself. Drop a .cbea file on the list to add a program.")
+CASIO_PACKAGES_ONLY = N_("{name}: the CASSIOPEIA installs .cbea packages only")
+CE_PACKAGES_ONLY = N_("{name}: .cbea packages are for the Casio CASSIOPEIA; this device takes .ini or .cab")
+CASIO_ONE_AT_A_TIME = N_("Select one program at a time: the CASSIOPEIA installs each package before it can take the next.")
 
 PROGRESS_STEPS = 1000
 
@@ -73,6 +81,8 @@ class ProgramRow:
 
     @property
     def size(self):
+        if isinstance(self.package, CbeaPackage):
+            return len(self.package.data)
         return self.package.installed_size if self.package else 0
 
 
@@ -99,6 +109,33 @@ class ProgressDialog(wx.Dialog):
         self.gauge.SetValue(max(0, min(PROGRESS_STEPS, int(fraction * PROGRESS_STEPS))))
 
 
+def is_pc_connect(application):
+    return bool(getattr(application.service.announcement, "pc_connect", False))
+
+
+def package_problem(path, casio):
+    is_cbea = Path(path).suffix.lower() == ".cbea"
+    if casio and not is_cbea:
+        return _(CASIO_PACKAGES_ONLY).format(name=Path(path).name)
+    if is_cbea and not casio:
+        return _(CE_PACKAGES_ONLY).format(name=Path(path).name)
+    return None
+
+
+def add_package_files(records, paths, casio):
+    problems = []
+    for path in paths:
+        problem = package_problem(path, casio)
+        if problem:
+            problems.append(problem)
+            continue
+        try:
+            records.add_file(Path(path))
+        except (InstallError, OSError) as error:
+            problems.append(str(error))
+    return problems
+
+
 class FileDrop(wx.FileDropTarget):
     def __init__(self, dialog):
         super().__init__()
@@ -115,6 +152,7 @@ class AppManagerDialog(wx.Dialog):
         self.application = application
         self.service = application.service
         self.records = records or DesktopAppRecords()
+        self.casio = is_pc_connect(application)
         self.rows = []
         self.profile = None
         self.free_space = None
@@ -153,13 +191,16 @@ class AppManagerDialog(wx.Dialog):
         self.list.Bind(wx.EVT_LIST_ITEM_UNCHECKED, self.on_checked)
         self.remove_button.Bind(wx.EVT_BUTTON, self.on_remove)
         self.ok_button.Bind(wx.EVT_BUTTON, self.on_ok)
-        help_button.Bind(wx.EVT_BUTTON, lambda event: wx.MessageBox(_(HELP_TEXT), self.GetTitle(), wx.OK | wx.ICON_INFORMATION, self))
+        help_text = CASIO_HELP_TEXT if self.casio else HELP_TEXT
+        help_button.Bind(wx.EVT_BUTTON, lambda event: wx.MessageBox(_(help_text), self.GetTitle(), wx.OK | wx.ICON_INFORMATION, self))
         self.set_busy(True)
         self.CentreOnParent()
 
     def set_busy(self, busy):
         for control in (self.list, self.remove_button, self.ok_button, self.default_folder):
             control.Enable(not busy)
+        if self.casio:
+            self.default_folder.Enable(False)
 
     def run(self, operation, on_success, on_error=None):
         def finished(future):
@@ -182,8 +223,11 @@ class AppManagerDialog(wx.Dialog):
 
     def load(self):
         async def read(client):
-            profile = await read_device_profile(client)
-            installed = await list_installed_apps(client)
+            if self.casio:
+                profile, installed = None, []
+            else:
+                profile = await read_device_profile(client)
+                installed = await list_installed_apps(client)
             try:
                 store = await client.get_store_information()
             except RapiError:
@@ -206,16 +250,29 @@ class AppManagerDialog(wx.Dialog):
             return
         self.profile, installed, store = result
         try:
-            refuse_hpc1(self.profile)
+            if not self.casio:
+                refuse_hpc1(self.profile)
         except InstallError:
             wx.MessageBox(_(HPC1_TEXT), _(HPC1_TITLE), wx.OK | wx.ICON_WARNING, self)
             self.EndModal(wx.ID_CANCEL)
             return
         self.free_space = store.free_size if store else None
         self.available.SetLabel(format_kilobytes(self.free_space) if self.free_space is not None else _(UNAVAILABLE))
-        self.rows = self.build_rows(installed)
+        self.rows = self.build_casio_rows() if self.casio else self.build_rows(installed)
         self.fill()
         self.set_busy(False)
+
+    def build_casio_rows(self):
+        rows = []
+        for record in self.records.all():
+            if not record.cbea_path:
+                continue
+            try:
+                package = read_cbea(record.cbea_path)
+            except (InstallError, OSError):
+                continue
+            rows.append(ProgramRow(record.name, record.description, record, package))
+        return rows
 
     def build_rows(self, installed):
         installed_by_name = {app.name.lower(): app for app in installed}
@@ -271,12 +328,7 @@ class AppManagerDialog(wx.Dialog):
         return self.rows[index] if index >= 0 else None
 
     def add_files(self, paths):
-        problems = []
-        for path in paths:
-            try:
-                self.records.add_file(Path(path))
-            except (InstallError, OSError) as error:
-                problems.append(str(error))
+        problems = add_package_files(self.records, paths, self.casio)
         if problems:
             wx.MessageBox("\n".join(problems), self.GetTitle(), wx.OK | wx.ICON_WARNING, self)
         self.set_busy(True)
@@ -302,6 +354,9 @@ class AppManagerDialog(wx.Dialog):
         if not to_install and not to_remove:
             self.EndModal(wx.ID_OK)
             return
+        if self.casio and len(to_install) > 1:
+            wx.MessageBox(_(CASIO_ONE_AT_A_TIME), self.GetTitle(), wx.OK | wx.ICON_INFORMATION, self)
+            return
         required = self.update_required()
         if self.free_space is not None and required > self.free_space:
             prompt = format_original(_(NO_SPACE_PROMPT), format_kilobytes(required), format_kilobytes(self.free_space))
@@ -314,7 +369,7 @@ class AppManagerDialog(wx.Dialog):
         progress.Show()
         self.set_busy(True)
         default_folder = self.default_folder.GetValue()
-        total_bytes = sum(row.package.size for row in to_install) or 1
+        total_bytes = sum(row.size if self.casio else row.package.size for row in to_install) or 1
 
         def report(title, status, fraction):
             wx.CallAfter(progress.update, title, status, fraction)
@@ -325,6 +380,15 @@ class AppManagerDialog(wx.Dialog):
             for index, row in enumerate(to_remove):
                 report(_(REMOVING_TITLE), format_original(_(REMOVING_STATUS), row.name), index / len(to_remove))
                 await uninstall_app(client, row.installed_name)
+            if self.casio:
+                for row in to_install:
+                    status = format_original(_(INSTALLING_STATUS), row.name)
+                    report(_(INSTALLING_TITLE), status, 0)
+                    outcome = await install_cbea(client, row.package, lambda written, total, status=status:
+                                                 report(_(INSTALLING_TITLE), status, written / total_bytes))
+                    if outcome.errors:
+                        raise InstallError("\n".join([outcome.message, *outcome.errors]))
+                return bool(to_install)
             copied = 0
             for row in to_install:
                 status = format_original(_(INSTALLING_STATUS), row.name)
@@ -370,12 +434,7 @@ def show_app_manager(parent, application, paths=(), title=None):
         wx.MessageBox(_(NOT_CONNECTED_TEXT), _(NOT_CONNECTED_TITLE), wx.OK | wx.ICON_WARNING, parent)
         return
     records = DesktopAppRecords()
-    problems = []
-    for path in paths:
-        try:
-            records.add_file(Path(path))
-        except (InstallError, OSError) as error:
-            problems.append(str(error))
+    problems = add_package_files(records, paths, is_pc_connect(application))
     if problems:
         wx.MessageBox("\n".join(problems), title, wx.OK | wx.ICON_WARNING, parent)
     with AppManagerDialog(parent, application, title, records) as dialog:
