@@ -59,3 +59,10 @@ def test_grid_only_for_icon_views_off_windows():
     assert is_grid_style(wx.LC_SMALL_ICON) is expected
     assert not is_grid_style(wx.LC_REPORT)
     assert not is_grid_style(wx.LC_LIST)
+
+
+def test_pocket_pc_2000_explores_as_my_pocket_pc():
+    from classicsync.gui.common.device_browser import root_name
+
+    announcement = SimpleNamespace(info=SimpleNamespace(platform="Palm PC2"))
+    assert root_name(announcement) == "My Pocket PC"

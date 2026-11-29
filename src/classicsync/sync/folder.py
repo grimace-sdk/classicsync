@@ -2,7 +2,7 @@ import hashlib
 import os
 import re
 from datetime import datetime, timezone
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 
 from ..i18n import N_, _, ngettext
 from ..convert.registry import DOCUMENT, IMAGE, SPREADSHEET
@@ -89,7 +89,7 @@ class FileStore(Store):
 
     def __init__(self, root, folders, depth, device_name, trash, mirror=None):
         self.root = root
-        self.folders = [folder.strip("\\").split("\\")[-1] for folder in folders]
+        self.folders = [PureWindowsPath(folder).name for folder in folders]
         self.depth = depth
         self.device_name = device_name
         self.trash = trash
@@ -357,7 +357,7 @@ class FolderProvider(Provider):
             folders = settings.get("file_folders", ["\\My Documents"])
             mirror = None
             if settings.get("convert_documents", True):
-                names = [folder.strip("\\").split("\\")[-1] for folder in folders]
+                names = [PureWindowsPath(folder).name for folder in folders]
                 formats = {kind: settings.get(key) for kind, key in CONVERTED_FORMAT_KEYS.items() if settings.get(key)}
                 mirror = ConvertedMirror(self.root, names, os_major, self.context.message, formats, self.trash)
             return FileStore(self.root, folders, settings.get("file_depth", 1), self.context.device.name, self.trash, mirror)

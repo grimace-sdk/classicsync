@@ -1,3 +1,5 @@
+from pathlib import PureWindowsPath
+
 from ..rapi import cedb
 from ..rapi.client import HKEY_LOCAL_MACHINE, RapiError
 from .objects import DeviceFile, DeviceInfo, DeviceRecord
@@ -97,7 +99,7 @@ class DeviceDatabase:
 class DeviceFolder:
     def __init__(self, client, roots, depth=1, extensions=()):
         self.client = client
-        self.roots = {root.strip("\\").split("\\")[-1]: "\\" + root.strip("\\") for root in roots}
+        self.roots = {PureWindowsPath(root).name: str(PureWindowsPath("\\", root)) for root in roots}
         self.depth = depth
         self.extensions = tuple(extension.lower() for extension in extensions)
         self.entries = {}
@@ -114,7 +116,7 @@ class DeviceFolder:
 
     def device_path(self, device_id):
         root, *rest = device_id.split("/")
-        return "\\".join([self.roots[root], *rest])
+        return str(PureWindowsPath(self.roots[root], *rest))
 
     async def _scan(self, device_id, depth):
         pattern = self.device_path(device_id) + "\\*.*"
@@ -165,11 +167,11 @@ class DeviceFolder:
 
     async def _make_parents(self, device_id):
         root, *rest = device_id.split("/")
-        path = self.roots[root]
-        await self._make_directory(path)
+        path = PureWindowsPath(self.roots[root])
+        await self._make_directory(str(path))
         for part in rest[:-1]:
-            path = path + "\\" + part
-            await self._make_directory(path)
+            path = path / part
+            await self._make_directory(str(path))
 
     async def write(self, device_id, device_object):
         device_id = device_id or device_object.path

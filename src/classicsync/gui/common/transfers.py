@@ -1,7 +1,7 @@
 import os
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 
 from ...i18n import _, format_message
 from ...rapi.structures import filetime_to_datetime
@@ -14,10 +14,7 @@ REPLACE_CANCEL = "cancel"
 
 
 def device_join(folder, *names):
-    path = folder
-    for name in names:
-        path = path.rstrip("\\") + "\\" + name
-    return path
+    return str(PureWindowsPath(folder, *names))
 
 
 @dataclass

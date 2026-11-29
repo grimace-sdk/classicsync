@@ -1,3 +1,5 @@
+from pathlib import PureWindowsPath
+
 import wx
 
 from ....i18n import N_, _, format_original, menu_label, plain_newlines
@@ -5,7 +7,7 @@ from ...branding import rebrand, title
 from ...common.device_browser import (
     COMMAND_COPY_FROM_COMPUTER, COMMAND_COPY_TO_COMPUTER, COMMAND_DELETE, COMMAND_INVERT_SELECTION, COMMAND_NEW_FOLDER, COMMAND_OPEN, COPY, CUT,
     COMMAND_PROPERTIES, COMMAND_REFRESH, COMMAND_RENAME, COMMAND_SELECT_ALL, COMMAND_UP, SORT_DATE, SORT_NAME, SORT_SIZE, SORT_TYPE,
-    VIEW_DETAILS, VIEW_LARGE, VIEW_LIST, VIEW_SMALL, VIEW_STYLES, DeviceBrowser, root_name,
+    VIEW_DETAILS, VIEW_LARGE, VIEW_LIST, VIEW_SMALL, VIEW_STYLES, DeviceBrowser, parent_folder, root_name,
 )
 from ...common.file_icons import KIND_FOLDER, FileIcons
 from ...common.icon_grid import ItemListView
@@ -569,8 +571,7 @@ class MobileDevicesWindow(wx.Frame):
         if self.location in ("", "\\"):
             self.navigate(None)
         else:
-            parent = self.location.rstrip("\\").rsplit("\\", 1)[0] or "\\"
-            self.navigate(parent)
+            self.navigate(parent_folder(self.location))
 
     def _update_address(self):
         self.address_box.Clear()
@@ -582,11 +583,11 @@ class MobileDevicesWindow(wx.Frame):
             self.address_locations.append("\\")
             self.address_box.Append(root)
             bitmap = self.artwork.device_bitmap(is_palm_size(self.announcement), True, 16)
-            path = ""
-            for part in [part for part in self.location.split("\\") if part]:
-                path += "\\" + part
-                self.address_locations.append(path)
-                self.address_box.Append(root + path)
+            path = PureWindowsPath("\\")
+            for part in PureWindowsPath("\\", self.location).parts[1:]:
+                path = path / part
+                self.address_locations.append(str(path))
+                self.address_box.Append(root + str(path))
                 bitmap = FileIcons(self.artwork).base_bitmap(KIND_FOLDER, 16)
         self.address_box.SetSelection(len(self.address_locations) - 1)
         self.address_icon.SetBitmap(bitmap)

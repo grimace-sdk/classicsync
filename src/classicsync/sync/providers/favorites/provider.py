@@ -3,6 +3,7 @@ import html
 import json
 import re
 from datetime import datetime, timedelta, timezone
+from pathlib import PureWindowsPath
 from urllib.parse import urlsplit
 
 from ....i18n import N_, _
@@ -32,11 +33,11 @@ def content_hash(data):
 
 
 def root_name(folder):
-    return folder.strip("\\").split("\\")[-1]
+    return PureWindowsPath(folder).name
 
 
 def device_path(folder):
-    return "\\" + folder.strip("\\")
+    return str(PureWindowsPath("\\", folder))
 
 
 def file_stem(text, limit=40):

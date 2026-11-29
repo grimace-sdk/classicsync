@@ -1,3 +1,5 @@
+from pathlib import PureWindowsPath
+
 import wx
 
 from ....i18n import N_, _, format_original, menu_label
@@ -307,7 +309,7 @@ class ExplorerWindow(wx.Frame):
         self.update_title()
 
     def _fill_address(self):
-        parts = [part for part in self.folder.split("\\") if part]
+        parts = PureWindowsPath(self.folder).parts[1:]
         labels = [self.root_label] + ["    " * (depth + 1) + part for depth, part in enumerate(parts)]
         self.address.Set(labels)
         self.address.SetSelection(len(labels) - 1)
@@ -317,7 +319,7 @@ class ExplorerWindow(wx.Frame):
             self.SetTitle(TITLE)
             return
         if self.view_settings.full_path_in_title and self.folder != "\\":
-            path = self.root_label + self.folder.rstrip("\\")
+            path = self.root_label + self.folder
         else:
             path = display_name(self.root_label, self.folder)
         self.SetTitle(_("Exploring - ") + path if self.view_settings.show_folders else path)
@@ -336,9 +338,8 @@ class ExplorerWindow(wx.Frame):
     def on_address(self, event):
         if not self.browser:
             return
-        parts = [part for part in self.folder.split("\\") if part]
-        depth = self.address.GetSelection()
-        target = "\\" + "\\".join(parts[:depth]) if depth else "\\"
+        parts = PureWindowsPath(self.folder).parts[1:]
+        target = str(PureWindowsPath("\\", *parts[:self.address.GetSelection()]))
         if target != self.folder:
             self.browser.navigate(target)
 

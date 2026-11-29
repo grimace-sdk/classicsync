@@ -1,13 +1,14 @@
 import os
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 
 import wx
 
 from ....i18n import N_, _, format_original
 from ....rapi.structures import FILE_ATTRIBUTE_INROM
 from ...common.animation import AnimationPlayer, load_clip
-from ...common.device_browser import CUT, DeviceBrowser, join
+from ...common.device_browser import CUT, DeviceBrowser
 from ...common.file_icons import FileIcons
+from ...common.transfers import device_join
 from ...common.layout import dialog_rect, dialog_size, place
 from .artwork import ANIMATION_DEVICE_COPY, ANIMATION_DEVICE_MOVE, ANIMATION_FROM_DEVICE, ANIMATION_TO_DEVICE, EXPLORER
 from .commands import (
@@ -23,7 +24,7 @@ HIDDEN_TYPE_LABELS = [N_(".DLL     (Application extension)"), N_(".CPL     (Cont
 
 
 def display_name(root_label, folder):
-    return root_label if folder in ("", "\\") else folder.rstrip("\\").rsplit("\\", 1)[-1]
+    return PureWindowsPath(folder).name or root_label
 
 
 def free_space_text(free_bytes):
@@ -95,14 +96,14 @@ class HpcDeviceBrowser(DeviceBrowser):
     def _on_item_activated(self, event):
         entry = self.entries_view[event.GetIndex()]
         if entry.is_directory:
-            self.navigate(join(self.folder, entry.name))
+            self.navigate(device_join(self.folder, entry.name))
         else:
             self.show_properties()
 
     def open_selected(self):
         entries = self.selected_entries()
         if len(entries) == 1 and entries[0].is_directory:
-            self.navigate(join(self.folder, entries[0].name))
+            self.navigate(device_join(self.folder, entries[0].name))
         elif len(entries) == 1:
             self.show_properties()
 
@@ -144,7 +145,7 @@ class HpcDeviceBrowser(DeviceBrowser):
             sheet.ShowModal()
 
     def set_attributes(self, entry, attributes):
-        path = join(self.folder, entry.name)
+        path = device_join(self.folder, entry.name)
 
         async def update(client):
             await client.set_file_attributes(path, attributes)
@@ -210,7 +211,7 @@ class HpcDeviceBrowser(DeviceBrowser):
             if isinstance(path, Path):
                 return path.parent.name or str(path.parent)
             if "\\" in str(path):
-                return display_name(self.root_label, str(path).rsplit("\\", 1)[0])
+                return display_name(self.root_label, str(PureWindowsPath(path).parent))
             return Path(path).parent.name
 
         def report(name, detail, done_in_file, base):
@@ -227,7 +228,7 @@ class HpcDeviceBrowser(DeviceBrowser):
                 await prepare(client)
             base = 0
             for source, destination, size in jobs:
-                name = os.path.basename(str(source).replace("\\", "/"))
+                name = PureWindowsPath(source).name
                 detail = format_original(_("From '%s' to '%s'"), folder_label(source), folder_label(destination))
                 report(name, detail, 0, base)
                 await operation(client, source, destination,

@@ -5,7 +5,7 @@ import logging
 import sys
 from contextlib import asynccontextmanager
 from datetime import datetime, timezone
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 
 from . import cli_artwork, cli_backup, cli_convert, cli_install, cli_palm, cli_plugins, cli_sync, cli_translations
 from .connection.desktop import DESKTOP_IP, DEVICE_IP, Desktop
@@ -33,12 +33,7 @@ REGISTRY_TYPES = {name: value for value, name in REGISTRY_TYPE_NAMES.items()}
 
 
 def device_path(path):
-    path = path.replace("/", "\\")
-    return path if path.startswith("\\") else "\\" + path
-
-
-def join_device_path(directory, name):
-    return directory.rstrip("\\") + "\\" + name
+    return str(PureWindowsPath("\\", path))
 
 
 def hexdump(data, width=16):
@@ -212,7 +207,7 @@ async def command_info(arguments):
 async def command_ls(arguments):
     async with rapi_session(arguments) as client:
         path = device_path(arguments.path)
-        pattern = path if any(character in path for character in "*?") else join_device_path(path, "*.*")
+        pattern = path if any(character in path for character in "*?") else str(PureWindowsPath(path, "*.*"))
         entries = await client.find_all_files(pattern)
         for entry in sorted(entries, key=lambda item: (not item.is_directory, item.name.lower())):
             modified = filetime_to_datetime(entry.last_write_time)
@@ -224,9 +219,9 @@ async def command_ls(arguments):
 async def command_get(arguments):
     async with rapi_session(arguments) as client:
         remote = device_path(arguments.remote)
-        local = Path(arguments.local or remote.rsplit("\\", 1)[-1])
+        local = Path(arguments.local or PureWindowsPath(remote).name)
         if local.is_dir():
-            local = local / remote.rsplit("\\", 1)[-1]
+            local = local / PureWindowsPath(remote).name
         data = await client.read_file_contents(remote)
         local.write_bytes(data)
         print(transfer_text(remote, local, len(data)), file=sys.stderr)
@@ -235,10 +230,10 @@ async def command_get(arguments):
 async def command_put(arguments):
     async with rapi_session(arguments) as client:
         local = Path(arguments.local)
-        remote = device_path(arguments.remote or "\\My Documents\\" + local.name)
+        remote = device_path(arguments.remote or PureWindowsPath("\\My Documents", local.name))
         try:
             if (await client.get_file_attributes(remote)) & FILE_ATTRIBUTE_DIRECTORY:
-                remote = join_device_path(remote, local.name)
+                remote = str(PureWindowsPath(remote, local.name))
         except RapiError:
             pass
         data = local.read_bytes()

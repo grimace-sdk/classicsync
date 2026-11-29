@@ -2,7 +2,7 @@ import hashlib
 import json
 import posixpath
 from datetime import datetime, timezone
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 
 from ....convert.errors import ConversionError, Report
 from ....convert.rtf_reader import read_rtf
@@ -35,7 +35,7 @@ def text_hash(data):
 
 
 def root_name(folder):
-    return folder.strip("\\").split("\\")[-1]
+    return PureWindowsPath(folder).name
 
 
 def device_markdown(device_object):

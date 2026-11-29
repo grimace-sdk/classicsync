@@ -1,5 +1,5 @@
 from dataclasses import dataclass, field
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 
 from ..rapi.client import (
     HKEY_CLASSES_ROOT, HKEY_CURRENT_USER, HKEY_LOCAL_MACHINE, HKEY_USERS, REG_DWORD, REG_MULTI_SZ, REG_SZ, RapiError,
@@ -140,17 +140,6 @@ def processor_suffixes(processor_type):
     return ("mips",)
 
 
-def join_device_path(directory, name):
-    if not name:
-        return directory
-    return directory.rstrip("\\") + "\\" + name
-
-
-def strip_trailing_separators(path):
-    stripped = path.rstrip("\\")
-    return stripped or "\\"
-
-
 class UnloadScript:
     def __init__(self):
         self.lines = []
@@ -177,7 +166,7 @@ class LoadScriptInstaller:
         self.log = log or (lambda message: None)
         install_inf = read_install_inf(self.source_directory)
         self.app_name = install_inf.get("appname") or self.script_path.stem
-        self.install_directory = strip_trailing_separators(destination or install_inf.get("installdir") or DEFAULT_INSTALL_DIRECTORY)
+        self.install_directory = str(PureWindowsPath(destination or install_inf.get("installdir") or DEFAULT_INSTALL_DIRECTORY))
         if INSTALL_PATH_MACRO in self.install_directory.upper():
             raise InstallError("the install directory cannot contain %P")
         self.home_key = f"{APPS_KEY}\\{self.app_name}"
@@ -186,7 +175,7 @@ class LoadScriptInstaller:
 
     @property
     def unload_path(self):
-        return join_device_path(UNLOAD_DIRECTORY, self.app_name + UNLOAD_EXTENSION)
+        return str(PureWindowsPath(UNLOAD_DIRECTORY, self.app_name + UNLOAD_EXTENSION))
 
     async def run(self):
         try:
@@ -237,11 +226,7 @@ class LoadScriptInstaller:
         return "".join(expanded)
 
     def device_directory(self, directory):
-        if directory.startswith("\\"):
-            return strip_trailing_separators(directory)
-        if directory in (".", ""):
-            return self.install_directory
-        return join_device_path(self.install_directory, directory.rstrip("\\"))
+        return str(PureWindowsPath(self.install_directory, directory))
 
     def source_file(self, source_directory, name):
         folder = Path(source_directory)
@@ -265,12 +250,11 @@ class LoadScriptInstaller:
 
     async def make_directories(self, path):
         created = 0
-        parts = [part for part in path.split("\\") if part]
-        partial = ""
-        for part in parts:
-            partial = f"{partial}\\{part}"
-            if await self.exists(partial) is None:
-                await self.client.create_directory(partial)
+        folder = PureWindowsPath("\\")
+        for part in PureWindowsPath("\\", path).parts[1:]:
+            folder = folder / part
+            if await self.exists(str(folder)) is None:
+                await self.client.create_directory(str(folder))
                 created += 1
         return created
 
@@ -287,7 +271,7 @@ class LoadScriptInstaller:
         local = self.source_file(source_directory, name)
         folder = self.device_directory(destination_directory)
         await self.make_directories(folder)
-        remote = join_device_path(folder, name)
+        remote = str(PureWindowsPath(folder, name))
         await self.client.write_file_contents(remote, local.read_bytes())
         self.unload.prepend(f"{'1' if shared else '0'}\n {folder}\n {name}")
         if shared:
@@ -326,11 +310,11 @@ class LoadScriptInstaller:
 
     async def command_createshortcut(self, directory, link_name, target_directory, target):
         folder = self.device_directory(directory)
-        link = join_device_path(folder, link_name)
+        link = str(PureWindowsPath(folder, link_name))
         if target == '""':
             path = self.device_directory(target_directory)
         else:
-            path = join_device_path(self.device_directory(target_directory), target)
+            path = str(PureWindowsPath(self.device_directory(target_directory), target))
         if '"' in path:
             content = f'"{path}'
         elif " " in path:
@@ -346,7 +330,7 @@ class LoadScriptInstaller:
         if root == HOME_KEY or subkey == HOME_KEY or subkey.startswith(HOME_KEY + "\\"):
             relative = subkey[1:] if subkey.startswith(HOME_KEY) else subkey
             relative = relative.lstrip("\\")
-            path = join_device_path(self.home_key, relative) if relative else self.home_key
+            path = f"{self.home_key}\\{relative}" if relative else self.home_key
             if root == HOME_KEY:
                 return HKEY_LOCAL_MACHINE, "l", path, True
             root_key, letter = self.root_key(root)
@@ -406,7 +390,7 @@ class LoadScriptInstaller:
         await self.set_value(root, subkey, uninstall_flag, name, REG_DWORD, parse_integer(value) & 0xFFFFFFFF)
 
     async def command_remoteexec(self, program, arguments=None):
-        path = program if program.startswith("\\") else join_device_path(self.install_directory, program)
+        path = str(PureWindowsPath(self.install_directory, program))
         await self.client.create_process(path, arguments or None)
         self.log(f"started {path}")
 

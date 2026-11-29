@@ -2,7 +2,7 @@ import os
 import tempfile
 import threading
 from datetime import datetime, timezone
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 
 import wx
 
@@ -67,7 +67,7 @@ FILE_TYPES = {
     ".hlp": N_("Help File"), ".ini": N_("Configuration Settings"), ".pwi": N_("Pocket Word Ink"),
 }
 
-ROOT_NAMES = {"PocketPC": N_("My Pocket PC"), "Palm PC": N_("Palm PC"), "Palm PC2": N_("Palm PC")}
+ROOT_NAMES = {"PocketPC": N_("My Pocket PC"), "Palm PC": N_("Palm PC"), "Palm PC2": N_("My Pocket PC")}
 HANDHELD_ROOT_NAME = N_("My Handheld PC")
 INVALID_NAME_CHARACTERS = '\\/:*?"<>|'
 
@@ -83,15 +83,8 @@ def root_name(announcement):
     return _(ROOT_NAMES.get(platform, HANDHELD_ROOT_NAME))
 
 
-def join(folder, name):
-    return folder.rstrip("\\") + "\\" + name
-
-
 def parent_folder(folder):
-    if folder in ("", "\\"):
-        return "\\"
-    parent = folder.rstrip("\\").rsplit("\\", 1)[0]
-    return parent or "\\"
+    return str(PureWindowsPath("\\", folder).parent)
 
 
 def describe_type(entry):
@@ -189,6 +182,7 @@ class DeviceBrowser(wx.SplitterWindow):
         self.on_title = on_title or (lambda title: None)
         self.on_folder = on_folder or (lambda folder: None)
         self.folder = "\\"
+        self.requested_folder = "\\"
         self.entries = []
         self.entries_view = []
         self.sort_column = SORT_NAME
@@ -277,11 +271,9 @@ class DeviceBrowser(wx.SplitterWindow):
     def navigate(self, folder, then=None):
         if not self.connected:
             return
-        self.folder = folder
-        self.on_title(self.root_label if folder == "\\" else folder.rsplit("\\", 1)[-1])
-        self.on_folder(folder)
+        self.requested_folder = folder
         self.on_status(_("Reading folder..."), 0)
-        pattern = join(folder, "*.*")
+        pattern = device_join(folder, "*.*")
 
         async def read(client):
             entries = await client.find_all_files(pattern)
@@ -292,6 +284,11 @@ class DeviceBrowser(wx.SplitterWindow):
             return entries, store
 
         def shown(result):
+            if not self or folder != self.requested_folder:
+                return
+            self.folder = folder
+            self.on_title(self.root_label if folder == "\\" else PureWindowsPath(folder).name)
+            self.on_folder(folder)
             self._show_folder(result)
             if then and self:
                 then()
@@ -364,7 +361,7 @@ class DeviceBrowser(wx.SplitterWindow):
         folder = self.tree.GetItemData(item)
 
         async def read(client):
-            return await client.find_all_files(join(folder, "*.*"))
+            return await client.find_all_files(device_join(folder, "*.*"))
 
         def show(entries):
             if not self:
@@ -372,7 +369,7 @@ class DeviceBrowser(wx.SplitterWindow):
             folders = sorted((entry for entry in entries if entry.is_directory), key=lambda entry: entry.name.lower())
             for entry in folders:
                 child = self.tree.AppendItem(item, entry.name, IMAGE_FOLDER, IMAGE_FOLDER_OPEN)
-                self.tree.SetItemData(child, join(folder, entry.name))
+                self.tree.SetItemData(child, device_join(folder, entry.name))
                 self.tree.SetItemHasChildren(child, True)
             if not folders:
                 self.tree.SetItemHasChildren(item, False)
@@ -389,7 +386,7 @@ class DeviceBrowser(wx.SplitterWindow):
     def _on_item_activated(self, event):
         entry = self.entries_view[event.GetIndex()]
         if entry.is_directory:
-            self.navigate(join(self.folder, entry.name))
+            self.navigate(device_join(self.folder, entry.name))
         else:
             self.copy_to_computer([entry])
 
@@ -473,7 +470,7 @@ class DeviceBrowser(wx.SplitterWindow):
     def open_selected(self):
         entries = self.selected_entries()
         if len(entries) == 1 and entries[0].is_directory:
-            self.navigate(join(self.folder, entries[0].name))
+            self.navigate(device_join(self.folder, entries[0].name))
         elif entries:
             self.copy_to_computer(entries)
 
@@ -513,7 +510,7 @@ class DeviceBrowser(wx.SplitterWindow):
         while name.lower() in existing:
             name = f"{base_name} ({counter})"
             counter += 1
-        target = join(self.folder, name)
+        target = device_join(self.folder, name)
 
         async def create(client):
             await client.create_directory(target)
@@ -532,8 +529,8 @@ class DeviceBrowser(wx.SplitterWindow):
             wx.MessageBox(_("A file name cannot contain any of the following characters: \\ / : * ? \" < > |"), self.root_label,
                           wx.OK | wx.ICON_WARNING, self)
             return
-        source = join(self.folder, entry.name)
-        destination = join(self.folder, new_name)
+        source = device_join(self.folder, entry.name)
+        destination = device_join(self.folder, new_name)
 
         async def rename(client):
             await client.move_file(source, destination)
@@ -553,11 +550,11 @@ class DeviceBrowser(wx.SplitterWindow):
         caption = _("Confirm File Delete") if len(entries) == 1 and not entries[0].is_directory else _("Confirm Delete")
         if wx.MessageBox(question, caption, wx.YES_NO | wx.ICON_QUESTION, self) != wx.YES:
             return
-        paths = [(join(self.folder, entry.name), entry.is_directory) for entry in entries]
+        paths = [(device_join(self.folder, entry.name), entry.is_directory) for entry in entries]
 
         async def remove_tree(client, path):
-            for child in await client.find_all_files(join(path, "*.*")):
-                child_path = join(path, child.name)
+            for child in await client.find_all_files(device_join(path, "*.*")):
+                child_path = device_join(path, child.name)
                 if child.is_directory:
                     await remove_tree(client, child_path)
                 else:
@@ -657,7 +654,7 @@ class DeviceBrowser(wx.SplitterWindow):
         tree = TransferTree()
         for entry in entries:
             if not entry.is_directory:
-                tree.files.append((join(source_folder, entry.name), (entry.name,), entry.size))
+                tree.files.append((device_join(source_folder, entry.name), (entry.name,), entry.size))
                 tree.modified[(entry.name,)] = device_moment(entry.last_write_time)
         folders = [entry.name for entry in entries if entry.is_directory]
         if not folders:
@@ -667,7 +664,7 @@ class DeviceBrowser(wx.SplitterWindow):
         async def gather(client):
             for name in folders:
                 tree.folders.append((name,))
-                tree.add(await device_tree(client, join(source_folder, name), (name,)))
+                tree.add(await device_tree(client, device_join(source_folder, name), (name,)))
             return tree
 
         self.on_status(_("Reading folder..."), 0)
@@ -709,7 +706,7 @@ class DeviceBrowser(wx.SplitterWindow):
 
         async def download(client, source, destination_path, progress):
             data = await client.read_file_contents(source, progress=progress)
-            conversion_plan = desktop_conversion(source.rsplit("\\", 1)[-1], rules) if convert else None
+            conversion_plan = desktop_conversion(PureWindowsPath(source).name, rules) if convert else None
             if conversion_plan:
                 try:
                     conversion = converter(conversion_plan[0], conversion_plan[1])(data)
@@ -717,7 +714,7 @@ class DeviceBrowser(wx.SplitterWindow):
                     warnings.extend(conversion.warnings)
                 except (ConversionError, ValueError) as error:
                     warnings.append(str(error))
-                    destination_path = destination_path.with_name(source.rsplit("\\", 1)[-1])
+                    destination_path = destination_path.with_name(PureWindowsPath(source).name)
             destination_path.parent.mkdir(parents=True, exist_ok=True)
             destination_path.write_bytes(data)
 
@@ -766,7 +763,7 @@ class DeviceBrowser(wx.SplitterWindow):
         async def gather(client):
             found = dict(existing)
             for name in merging:
-                below = await device_tree(client, join(destination_folder, name), (name,))
+                below = await device_tree(client, device_join(destination_folder, name), (name,))
                 for source, relative, size in below.files:
                     found[lower_key(relative)] = (False, size, below.modified.get(relative))
                 for relative in below.folders:
@@ -874,7 +871,7 @@ class DeviceBrowser(wx.SplitterWindow):
         tree = TransferTree()
         for entry in entries:
             if not entry.is_directory:
-                tree.files.append((join(source_folder, entry.name), (entry.name,), entry.size))
+                tree.files.append((device_join(source_folder, entry.name), (entry.name,), entry.size))
                 tree.modified[(entry.name,)] = device_moment(entry.last_write_time)
         folders = [entry.name for entry in entries if entry.is_directory]
         if not folders:
@@ -884,9 +881,9 @@ class DeviceBrowser(wx.SplitterWindow):
         async def gather(client):
             for name in folders:
                 tree.folders.append((name,))
-                tree.add(await device_tree(client, join(source_folder, name), (name,)))
+                tree.add(await device_tree(client, device_join(source_folder, name), (name,)))
                 if name not in names and existing.get((name.lower(),), (False,))[0]:
-                    there = await device_tree(client, join(destination_folder, name), (name,))
+                    there = await device_tree(client, device_join(destination_folder, name), (name,))
                     for source, relative, size in there.files:
                         existing[lower_key(relative)] = (False, size, there.modified.get(relative))
                     for relative in there.folders:
@@ -936,7 +933,7 @@ class DeviceBrowser(wx.SplitterWindow):
         jobs = []
         replacing = set()
         for entry in entries:
-            destination_path = join(self.folder, entry.name)
+            destination_path = device_join(self.folder, entry.name)
             current = existing.get((entry.name.lower(),))
             if current is not None:
                 if entry.is_directory or current[0]:
@@ -950,7 +947,7 @@ class DeviceBrowser(wx.SplitterWindow):
                 if choice != REPLACE_OVERWRITE:
                     continue
                 replacing.add(destination_path)
-            jobs.append((join(source_folder, entry.name), destination_path, entry.size))
+            jobs.append((device_join(source_folder, entry.name), destination_path, entry.size))
         if not jobs:
             return True
 
@@ -970,7 +967,7 @@ class DeviceBrowser(wx.SplitterWindow):
         for target_folder, entry in targets:
             name = shortcut_name(entry.name, taken)
             taken.add(name.lower())
-            shortcuts.append((join(folder, name), join(target_folder, entry.name), entry.name))
+            shortcuts.append((device_join(folder, name), device_join(target_folder, entry.name), entry.name))
 
         async def create(client):
             for shortcut, target, label in shortcuts:
@@ -1001,17 +998,17 @@ class DeviceBrowser(wx.SplitterWindow):
         jobs = []
         for entry in entries:
             plan = desktop_conversion(entry.name, rules) if convert else None
-            jobs.append((join(self.folder, entry.name), folder / (plan[2] if plan else entry.name), entry.size))
+            jobs.append((device_join(self.folder, entry.name), folder / (plan[2] if plan else entry.name), entry.size))
         fetched = []
 
         async def fetch(client, source, destination_path, progress):
             data = await client.read_file_contents(source, progress=progress)
-            plan = desktop_conversion(source.rsplit("\\", 1)[-1], rules) if convert else None
+            plan = desktop_conversion(PureWindowsPath(source).name, rules) if convert else None
             if plan:
                 try:
                     data = converter(plan[0], plan[1])(data).data
                 except (ConversionError, ValueError):
-                    destination_path = destination_path.with_name(source.rsplit("\\", 1)[-1])
+                    destination_path = destination_path.with_name(PureWindowsPath(source).name)
             destination_path.write_bytes(data)
             fetched.append(destination_path)
 
