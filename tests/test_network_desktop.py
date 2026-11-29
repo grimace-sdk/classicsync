@@ -139,3 +139,37 @@ def test_status_requests_survive_the_device_reopening_its_window(run):
         writer.close()
         channel.close()
     run(scenario)
+
+
+def test_network_device_slow_to_answer_a_keepalive_stays_connected(run, monkeypatch):
+    monkeypatch.setattr(dccm, "KEEPALIVE_INTERVAL", 0.05)
+    monkeypatch.setattr(dccm, "KEEPALIVE_RESPONSE_WAIT", 0.1)
+    monkeypatch.setattr(dccm, "KEEPALIVE_GRACE", 5.0)
+
+    async def scenario():
+        desktop = NetworkDesktop(host="127.0.0.1", port=0, status_port=0)
+        await desktop.start()
+        reader, writer = await announce(desktop.listening_port(), build_block(name="Pocket_PC"))
+        device = await desktop.wait_for_device(5)
+        assert await reader.readexactly(4) == struct.pack("<I", KEEPALIVE)
+        await asyncio.sleep(0.5)
+        writer.write(struct.pack("<I", KEEPALIVE))
+        await writer.drain()
+        assert await asyncio.wait_for(reader.readexactly(4), 5) == struct.pack("<I", KEEPALIVE)
+        assert not device.lost and desktop.device is device
+        writer.close()
+        await asyncio.wait_for(desktop.link.finished, 5)
+        await desktop.close()
+    run(scenario)
+
+
+def test_device_rapi_mapping_picks_the_address_by_name_or_partner_id():
+    from classicsync.connection.dccm import DeviceInfo
+    from classicsync.connection.network import device_rapi_address, parse_device_rapi
+
+    entries = parse_device_rapi("Jornada720=127.0.0.1:1990, 795055499=127.0.0.1:1991")
+    assert device_rapi_address(entries, DeviceInfo(name="jornada720")) == "127.0.0.1:1990"
+    assert device_rapi_address(entries, DeviceInfo(name="Pocket_PC", partner_ids=(795055499, 0))) == "127.0.0.1:1991"
+    assert device_rapi_address(entries, DeviceInfo(name="HPC")) is None
+    assert device_rapi_address(parse_device_rapi("127.0.0.1:1990"), DeviceInfo(name="HPC")) == "127.0.0.1:1990"
+    assert device_rapi_address(parse_device_rapi("Pocket_PC=:1991 :1990"), None) == ":1990"

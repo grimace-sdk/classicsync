@@ -13,6 +13,23 @@ DEFAULT_LISTEN = "0.0.0.0"
 CONNECT_TIMEOUT = 10.0
 
 
+def parse_device_rapi(text):
+    entries = {}
+    for entry in text.replace(",", " ").split():
+        key, _separator, address = entry.rpartition("=")
+        entries[key] = address
+    return entries
+
+
+def device_rapi_address(entries, info):
+    for key, address in entries.items():
+        if not key or not info:
+            continue
+        if key.lower() == info.name.lower() or (key.isdigit() and int(key) in info.partner_ids):
+            return address
+    return entries.get("")
+
+
 class SocketConnection:
     def __init__(self, reader, writer):
         self.reader = reader
@@ -58,7 +75,7 @@ class SocketListener:
 
 
 class HostLinkState:
-    is_up = False
+    is_up = True
 
 
 class HostStack:
@@ -183,10 +200,14 @@ class NetworkDesktop:
         return listener.server.sockets[0].getsockname()[1]
 
     def rapi_target(self):
-        if self.rapi_address:
-            host, _separator, port = self.rapi_address.rpartition(":")
-            return host or "127.0.0.1", int(port)
-        return self.device.address, RAPI_PORT
+        if not self.rapi_address:
+            return self.device.address, RAPI_PORT
+        address = device_rapi_address(parse_device_rapi(self.rapi_address), self.device.info)
+        if address is None:
+            name = self.device.info.name if self.device.info else ""
+            raise ConnectionError(_("no Device RAPI address for {device}").format(device=name or _("this device")))
+        host, _separator, port = address.rpartition(":")
+        return host or "127.0.0.1", int(port)
 
     async def connect_rapi_socket(self):
         if self.device is None:

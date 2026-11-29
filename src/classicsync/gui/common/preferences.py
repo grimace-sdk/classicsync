@@ -47,8 +47,8 @@ class WindowsCePage(wx.Panel):
         self.proxy = place(self, wx.TextCtrl, 72, 52, 90, 12, settings.rapi_proxy)
         place(self, wx.StaticText, 72, 67, 150, 18, _("Command-line tools reach the connected device here."))
         place(self, wx.StaticText, 8, 88, 62, 9, _("D&evice RAPI:"))
-        self.device_rapi = place(self, wx.TextCtrl, 72, 86, 90, 12, settings.network_device_rapi)
-        place(self, wx.StaticText, 72, 101, 150, 18, _("For network devices reached through a tunnel. Leave empty to use the device's own address."))
+        self.device_rapi = place(self, wx.TextCtrl, 72, 86, 150, 12, settings.network_device_rapi)
+        place(self, wx.StaticText, 72, 101, 150, 27, _("For network devices reached through a tunnel: HOST:PORT, or NAME=HOST:PORT for each device. Leave empty to use the device's own address."))
 
 
 class PalmPage(wx.Panel):

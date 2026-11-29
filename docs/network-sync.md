@@ -39,4 +39,13 @@ classicsync serve network --network-listen 127.0.0.1:5679 --status-port 15999 --
 
 For the app, use the same tunnel but forward to the app's ports (`-R 15679:127.0.0.1:5679 -R 25999:127.0.0.1:999`), and set Device RAPI to `127.0.0.1:1990` in ClassicSync Settings.
 
+With several devices behind the gateway, forward a local port to each device's 990 and give each address the device's name or partner ID, so ClassicSync reaches the device that connected:
+
+```
+ssh -N -L 1990:192.168.77.64:990 -L 1991:192.168.77.20:990 GATEWAY
+classicsync serve network --device-rapi "Jornada720=127.0.0.1:1990, Pocket_PC=127.0.0.1:1991"
+```
+
+The same list goes in Device RAPI in ClassicSync Settings. A plain `HOST:PORT` in the list applies to any device not named.
+
 On the gateway, relay its own ports 5679 and 999 (on the device's network) to 15679 and 25999, with `socat` for example, and point the desktop's name at the gateway's address. Remote forwards bind to the gateway's loopback unless `GatewayPorts` is on in its sshd.

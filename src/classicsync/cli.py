@@ -446,7 +446,7 @@ def build_parser():
                            port=STATUS_PORT))
     serve.add_argument("--device-rapi", metavar="HOST:PORT",
                        help=_("with network: reach the device's RAPI here instead of at its own address, for example through an "
-                              "SSH tunnel"))
+                              "SSH tunnel; for several devices, NAME=HOST:PORT for each, matched by device name or partner ID"))
     serve.add_argument("--listen", default=DEFAULT_PROXY, help=_("local RAPI address (default {address})").format(address=DEFAULT_PROXY))
     serve.add_argument("--sync-time", action="store_true", help=_("set the device clock from this computer on connect"))
     add_link_arguments(serve)
