@@ -41,6 +41,28 @@ def is_unchanged(path, database):
             and palm_seconds(stored.modified) == palm_seconds(database.modified))
 
 
+async def read_resources(client, handle, count):
+    resources = []
+    unread = []
+    for index in range(count):
+        try:
+            kind, resource_id, data = await client.read_resource_by_index(handle, index)
+        except DlpError as error:
+            unread.append((index, error))
+            continue
+        resources.append(PdbResource(kind, resource_id, data))
+    if not unread:
+        return resources
+    if len(unread) > 1:
+        raise unread[0][1]
+    index = unread[0][0]
+    sizes = await client.read_open_database_sizes(handle)
+    size = sizes.data_bytes - sum(len(resource.data) for resource in resources)
+    kind, resource_id, data = await client.read_resource_by_index(handle, index, size)
+    resources.insert(index, PdbResource(kind, resource_id, data))
+    return resources
+
+
 async def read_database(client, info):
     database = PalmDatabase(info.name, info.type, info.creator, info.attributes, info.version, info.created, info.modified,
                             info.backed_up, info.modification_number)
@@ -48,9 +70,7 @@ async def read_database(client, info):
     try:
         count = await client.record_count(handle)
         if info.is_resource:
-            for index in range(count):
-                kind, resource_id, data = await client.read_resource_by_index(handle, index)
-                database.resources.append(PdbResource(kind, resource_id, data))
+            database.resources = await read_resources(client, handle, count)
         else:
             database.app_info = await client.read_app_block(handle)
             database.sort_info = await client.read_sort_block(handle)

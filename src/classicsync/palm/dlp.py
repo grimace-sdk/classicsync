@@ -45,6 +45,8 @@ READ_ALL_LARGE = 0xFFFFFFFF
 READ_PIECE = 0xFFF0
 LAST_OFFSET = 0xFFFF
 SIZE_FIELD_MASK = 0xFFFF
+FIND_DB_GET_SIZE = 0x40
+DATABASE_SIZES = struct.Struct(">IIIIII")
 RECORD_HEADER = struct.Struct(">IHHBB")
 RESOURCE_HEADER = struct.Struct(">4sHHH")
 LARGE_RESOURCE_HEADER = struct.Struct(">4sHHI")
@@ -277,6 +279,16 @@ def rom_version_text(rom_version):
 
 
 @dataclass
+class DatabaseSizes:
+    records: int
+    total_bytes: int
+    data_bytes: int
+    app_block_size: int
+    sort_block_size: int
+    max_record_size: int
+
+
+@dataclass
 class SysInfo:
     rom_version: int
     locale: int
@@ -501,33 +513,43 @@ class DlpClient:
         record_id, _index, size, attributes, category = LARGE_RECORD_HEADER.unpack_from(data)
         return record_id, attributes, category, data[LARGE_RECORD_HEADER.size:LARGE_RECORD_HEADER.size + size]
 
-    async def read_resource_by_index(self, handle, index):
+    async def read_open_database_sizes(self, handle):
+        arguments = await self.call(DlpCommand.FIND_DB, struct.pack(">BB", FIND_DB_GET_SIZE, handle), first=1)
+        return DatabaseSizes(*DATABASE_SIZES.unpack_from(arguments[FIRST_ARGUMENT + 1]))
+
+    async def read_resource_by_index(self, handle, index, size=None):
         arguments = await self.call(DlpCommand.READ_RESOURCE, struct.pack(">BBHHH", handle, 0, index, 0, READ_ALL))
         try:
             data = arguments[FIRST_ARGUMENT]
         except DlpError:
             try:
-                return await self.read_resource_in_pieces(handle, index)
-            except DlpError:
-                return await self.read_large_resource_by_index(handle, index)
+                return await self.read_resource_in_pieces(handle, index, size)
+            except DlpError as piecewise_error:
+                try:
+                    return await self.read_large_resource_by_index(handle, index)
+                except DlpError as error:
+                    if error.status == DlpStatus.ILLEGAL_REQUEST:
+                        raise piecewise_error from None
+                    raise
         kind, resource_id, _index, size = RESOURCE_HEADER.unpack_from(data)
         return kind.decode("latin-1"), resource_id, data[RESOURCE_HEADER.size:RESOURCE_HEADER.size + size]
 
-    async def read_resource_in_pieces(self, handle, index):
+    async def read_resource_in_pieces(self, handle, index, size=None):
         pieces = []
         offset = 0
-        while True:
-            request = struct.pack(">BBHHH", handle, 0, index, offset, READ_PIECE)
-            data = (await self.call(DlpCommand.READ_RESOURCE, request))[FIRST_ARGUMENT]
-            kind, resource_id, _index, size_field = RESOURCE_HEADER.unpack_from(data)
-            piece = data[RESOURCE_HEADER.size:]
-            pieces.append(piece)
-            offset += len(piece)
-            if len(piece) < READ_PIECE:
-                break
+        while size is None or offset < size:
             if offset > LAST_OFFSET:
                 raise DlpError(DlpCommand.READ_RESOURCE, DlpStatus.LIMIT_EXCEEDED)
-        if offset & SIZE_FIELD_MASK != size_field:
+            wanted = READ_PIECE if size is None else min(READ_PIECE, size - offset)
+            request = struct.pack(">BBHHH", handle, 0, index, offset, wanted)
+            data = (await self.call(DlpCommand.READ_RESOURCE, request))[FIRST_ARGUMENT]
+            kind, resource_id, _index, size_field = RESOURCE_HEADER.unpack_from(data)
+            piece = data[RESOURCE_HEADER.size:RESOURCE_HEADER.size + wanted]
+            pieces.append(piece)
+            offset += len(piece)
+            if len(piece) < wanted:
+                break
+        if offset & SIZE_FIELD_MASK != size_field or size is not None and offset != size:
             raise DlpError(DlpCommand.READ_RESOURCE, DlpStatus.ARGUMENT_SIZE)
         return kind.decode("latin-1"), resource_id, b"".join(pieces)
 
