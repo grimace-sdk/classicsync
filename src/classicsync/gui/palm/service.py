@@ -1,4 +1,5 @@
 import asyncio
+import concurrent.futures
 import logging
 import threading
 from pathlib import Path
@@ -6,11 +7,12 @@ from pathlib import Path
 from ...i18n import _
 from ...link.usb import usb_available
 from ...palm import DlpClient, NetSyncLink, PalmUsbTransport
+from ...palm.card import CardError, choose_volume, install_to_card
 from ...palm.conduits import BackupConduit
 from ...palm.dlp import END_OF_SYNC_CANCELLED, END_OF_SYNC_OTHER, DlpError
 from ...palm.install import InstallError, install_files, load_installables
 from ...palm.sync import create_palm_partnership, find_palm_partnership, synchronize_handheld
-from ...palm.usb import attached_palm
+from ...palm.usb import hotsync_palm
 from ...palm.users import new_identifier, set_user
 from .hotsync_log import append_session, conduit_line, stamp
 
@@ -19,12 +21,16 @@ log = logging.getLogger("classicsync.gui.palm")
 POLL_SECONDS = 0.5
 END_OF_SYNC_SECONDS = 5
 INSTALL_FOLDER = "Install"
+CARD_INSTALL_FOLDER = "Card"
+CARD_KEEPALIVE_SECONDS = 20
 
 EVENT_STARTED = "started"
 EVENT_STATUS = "status"
 EVENT_USER = "user"
 EVENT_STAGE = "stage"
 EVENT_FINISHED = "finished"
+EVENT_CARD_CONNECTED = "card-connected"
+EVENT_CARD_CLOSED = "card-closed"
 
 STAGE_CONNECTING = 1
 STAGE_IDENTIFIED = 2
@@ -45,6 +51,8 @@ class PalmService:
         self.session = None
         self.syncing = False
         self.ask_user_name = None
+        self.card_listener = None
+        self.card_operations = None
 
     def _run_loop(self):
         asyncio.set_event_loop(self.loop)
@@ -86,11 +94,12 @@ class PalmService:
 
     async def _watch(self):
         while True:
-            device = await asyncio.to_thread(attached_palm)
+            device = await asyncio.to_thread(hotsync_palm)
             if device is None:
                 await asyncio.sleep(POLL_SECONDS)
                 continue
-            self.session = asyncio.create_task(self._hotsync(device))
+            session = self._card_session(device) if self.card_listener else self._hotsync(device)
+            self.session = asyncio.create_task(session)
             try:
                 await self.session
             except asyncio.CancelledError:
@@ -99,7 +108,7 @@ class PalmService:
             except Exception as error:
                 log.info("HotSync failed: %s", error)
             self.session = None
-            while await asyncio.to_thread(attached_palm) is not None:
+            while await asyncio.to_thread(hotsync_palm) is not None:
                 await asyncio.sleep(POLL_SECONDS)
 
     def transport_for(self, device):
@@ -140,10 +149,10 @@ class PalmService:
     async def _install_queue(self, client, partnership):
         folder = Path(partnership.directory) / INSTALL_FOLDER
         files = sorted(path for path in folder.iterdir() if path.is_file() and not path.name.startswith(".")) if folder.is_dir() else []
+        lines = await self._install_card_queue(client, folder / CARD_INSTALL_FOLDER)
         if not files:
-            return []
+            return lines
         self.emit(EVENT_STATUS, _("Installing handheld applications"))
-        lines = []
         for path in files:
             try:
                 result = await install_files(client, load_installables([path]))
@@ -155,6 +164,85 @@ class PalmService:
             if result.reset_needed:
                 await client.reset_system()
         return lines
+
+    async def _install_card_queue(self, client, folder):
+        files = sorted(path for path in folder.iterdir() if path.is_file()) if folder.is_dir() else []
+        if not files:
+            return []
+        self.emit(EVENT_STATUS, _("Copying files to the expansion card"))
+        try:
+            volume = await choose_volume(client)
+        except CardError as error:
+            return [_("Install failed: {name} ({error})").format(name=path.name, error=error) for path in files]
+        lines = []
+        for path in files:
+            try:
+                installed = await install_to_card(client, volume, [path])
+            except (DlpError, OSError) as error:
+                lines.append(_("Install failed: {name} ({error})").format(name=path.name, error=error))
+                continue
+            path.unlink()
+            lines.append(_("Copied to card: {path}").format(path=installed[0]))
+        return lines
+
+    def open_card_session(self, listener):
+        self.card_listener = listener
+
+    def close_card_session(self):
+        self.card_listener = None
+        operations = self.card_operations
+        if operations is not None:
+            self.loop.call_soon_threadsafe(operations.put_nowait, None)
+
+    def submit_card(self, operation):
+        future = concurrent.futures.Future()
+        operations = self.card_operations
+        if operations is None:
+            future.set_exception(ConnectionError(_("the handheld is not connected")))
+            return future
+        self.loop.call_soon_threadsafe(operations.put_nowait, (operation, future))
+        return future
+
+    async def _card_session(self, device):
+        transport = self.transport_for(device)
+        client = None
+        self.card_operations = asyncio.Queue()
+        try:
+            await transport.open()
+            link = NetSyncLink(transport)
+            await link.accept()
+            client = DlpClient(link)
+            self.emit(EVENT_CARD_CONNECTED, client)
+            while self.card_listener:
+                try:
+                    item = await asyncio.wait_for(self.card_operations.get(), CARD_KEEPALIVE_SECONDS)
+                except asyncio.TimeoutError:
+                    await client.volume_refs()
+                    continue
+                if item is None:
+                    break
+                operation, future = item
+                try:
+                    future.set_result(await operation(client))
+                except Exception as error:
+                    future.set_exception(error)
+                    if isinstance(error, ConnectionError):
+                        raise
+            await client.end_of_sync()
+            self.emit(EVENT_CARD_CLOSED, None)
+        except asyncio.CancelledError:
+            await self._end_quietly(client, END_OF_SYNC_CANCELLED)
+            self.emit(EVENT_CARD_CLOSED, None)
+            raise
+        except Exception as error:
+            self.emit(EVENT_CARD_CLOSED, str(error))
+        finally:
+            operations, self.card_operations = self.card_operations, None
+            while not operations.empty():
+                item = operations.get_nowait()
+                if item:
+                    item[1].set_exception(ConnectionError(_("the handheld is not connected")))
+            await transport.close()
 
     async def _hotsync(self, device):
         self.syncing = True

@@ -94,6 +94,18 @@ class NetSyncLink:
             raise NetSyncError(f"reply for transaction {reply_xid}, expected {xid}")
         return reply
 
+    async def read_data(self, count):
+        data = b""
+        while len(data) < count:
+            _xid, payload = await self.receive()
+            data += payload
+        return data
+
+    async def write_data(self, payload):
+        await self.send(payload)
+        _xid, reply = await self.receive()
+        return reply
+
     async def accept(self):
         _xid, hello = await self.receive()
         if not hello or hello[0] != RITUAL_HELLO:

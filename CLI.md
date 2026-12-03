@@ -133,6 +133,25 @@ classicsync restore Backup.stg              # then disconnect and reset the devi
 classicsync backup-info Backup.stg --files
 ```
 
+## Palm OS handhelds
+
+`palm` commands wait for the HotSync button. Quit the app first if its HotSync Manager is watching the cradle.
+
+```
+classicsync palm info
+classicsync palm install PalmReaderEN.prc TheWizardOfOz.pdb
+classicsync palm install --card TheWizardOfOz.pdb     # into the card folder the handheld uses for .pdb, usually /PALM/Launcher
+classicsync palm card volumes
+classicsync palm card ls /PALM/Launcher
+classicsync palm card find "*.pdb"                    # or a name fragment; searches the whole card, or give a folder
+classicsync palm card get /PALM/Launcher/TheWizardOfOz.pdb ~/Books/
+classicsync palm card put Book.pdb --to /Books
+classicsync palm card mkdir /Books
+classicsync palm card rm /Books/Book.pdb
+```
+
+In the app, files in the `Install` folder of a Palm partnership are installed on the next HotSync, and files in `Install/Card` go to the expansion card. Expansion Card in the HotSync Manager menu opens a browser: press HotSync while it is open to browse, search and copy files on the card instead of synchronizing.
+
 ## Converting files
 
 No device needed; formats come from the extensions, and anything that does not carry over is listed.

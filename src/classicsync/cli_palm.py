@@ -1,10 +1,15 @@
+import posixpath
 import sys
+from pathlib import Path
 
 from .cli_sync import print_progress
 from .gui.settings import Settings
 from .i18n import _
 from .palm import palm_usb_session
 from .palm.backup import backup_handheld
+from .palm.card import (
+    card_path, card_volumes, choose_volume, delete_path, find_files, install_to_card, list_directory, read_file, write_file,
+)
 from .palm.ereader import build_ereader
 from .formats.ereader import build_ebook
 from .formats.pdb import write_pdb
@@ -33,8 +38,12 @@ def describe_database(database):
     return f"  {database.name:<32} {database.type} {database.creator}  {modified}  {', '.join(flags)}"
 
 
-async def command_palm_info(arguments):
+def waiting():
     print(_("Waiting for a Palm handheld: press the HotSync button on the cradle."))
+
+
+async def command_palm_info(arguments):
+    waiting()
     async with palm_usb_session(arguments.wait) as client:
         system = await client.read_sys_info()
         user = await client.read_user_info()
@@ -49,7 +58,7 @@ async def command_palm_info(arguments):
 
 
 async def command_palm_backup(arguments):
-    print(_("Waiting for a Palm handheld: press the HotSync button on the cradle."))
+    waiting()
     async with palm_usb_session(arguments.wait) as client:
         result = await backup_handheld(client, arguments.folder, everything=arguments.all,
                                        progress=lambda name: print(_("  reading {name}").format(name=name)))
@@ -75,7 +84,15 @@ async def command_palm_install(arguments):
         databases = load_installables(arguments.files)
     except InstallError as error:
         raise ValueError(str(error)) from error
-    print(_("Waiting for a Palm handheld: press the HotSync button on the cradle."))
+    waiting()
+    if arguments.card:
+        async with palm_usb_session(arguments.wait) as client:
+            volume = await choose_volume(client, arguments.volume)
+            installed = await install_to_card(client, volume, arguments.files)
+            await client.end_of_sync()
+        for path in installed:
+            print(_("copied to the card as {path}").format(path=path))
+        return
     async with palm_usb_session(arguments.wait) as client:
         result = await install_files(client, databases, progress=lambda name: print(_("  installing {name}").format(name=name)))
         if result.reset_needed:
@@ -88,7 +105,7 @@ async def command_palm_install(arguments):
 
 
 async def command_palm_user(arguments):
-    print(_("Waiting for a Palm handheld: press the HotSync button on the cradle."))
+    waiting()
     async with palm_usb_session(arguments.wait) as client:
         user_id = await set_user(client, arguments.name, pc_identifier())
         await client.end_of_sync()
@@ -96,7 +113,7 @@ async def command_palm_user(arguments):
 
 
 async def command_palm_sync(arguments):
-    print(_("Waiting for a Palm handheld: press the HotSync button on the cradle."))
+    waiting()
     async with palm_usb_session(arguments.wait) as client:
         user = await client.read_user_info()
         if not user.name:
@@ -139,11 +156,117 @@ async def command_palm_plucker(arguments):
         file.write(write_pdb(document))
     print(_("{name}: {pages} pages written to {output}").format(name=document.name, pages=len(document.records) - 1, output=output))
     if arguments.install:
-        print(_("Waiting for a Palm handheld: press the HotSync button on the cradle."))
+        waiting()
         async with palm_usb_session(arguments.wait) as client:
             await install_files(client, [(output, document)])
             await client.end_of_sync()
         print(_("installed {name}").format(name=document.name))
+
+
+def describe_card_file(item):
+    if item.is_directory:
+        return f"  {'<DIR>':>12}  {'':16}  {item.name}/"
+    modified = item.modified.strftime("%Y-%m-%d %H:%M") if item.modified else ""
+    return f"  {item.size:>12,}  {modified:16}  {item.name}"
+
+
+async def command_palm_card_volumes(arguments):
+    waiting()
+    async with palm_usb_session(arguments.wait) as client:
+        volumes = await card_volumes(client)
+        await client.end_of_sync()
+    if not volumes:
+        print(_("No expansion card in the handheld."))
+    for number, volume in enumerate(volumes, 1):
+        print(f"{number}. {volume.describe()}")
+
+
+async def command_palm_card_ls(arguments):
+    waiting()
+    async with palm_usb_session(arguments.wait) as client:
+        volume = await choose_volume(client, arguments.volume)
+        items = await list_directory(client, volume, arguments.path)
+        await client.end_of_sync()
+    print(card_path(arguments.path))
+    for item in items:
+        print(describe_card_file(item))
+
+
+async def command_palm_card_find(arguments):
+    waiting()
+    async with palm_usb_session(arguments.wait) as client:
+        volume = await choose_volume(client, arguments.volume)
+        found = await find_files(client, volume, arguments.pattern, arguments.path)
+        await client.end_of_sync()
+    for item in found:
+        print(item.path + ("/" if item.is_directory else ""))
+    print(_("{count} found").format(count=len(found)))
+
+
+async def command_palm_card_get(arguments):
+    local = Path(arguments.local or posixpath.basename(card_path(arguments.remote)))
+    if local.is_dir():
+        local = local / posixpath.basename(card_path(arguments.remote))
+    waiting()
+    async with palm_usb_session(arguments.wait) as client:
+        volume = await choose_volume(client, arguments.volume)
+        data = await read_file(client, volume, arguments.remote)
+        await client.end_of_sync()
+    local.write_bytes(data)
+    print(_("{remote} -> {local} ({size:,} bytes)").format(remote=card_path(arguments.remote), local=local, size=len(data)))
+
+
+async def command_palm_card_put(arguments):
+    files = [Path(path) for path in arguments.files]
+    waiting()
+    async with palm_usb_session(arguments.wait) as client:
+        volume = await choose_volume(client, arguments.volume)
+        for path in files:
+            remote = await write_file(client, volume, posixpath.join(card_path(arguments.to), path.name), path.read_bytes())
+            print(_("{local} -> {remote}").format(local=path, remote=remote))
+        await client.end_of_sync()
+
+
+async def command_palm_card_mkdir(arguments):
+    waiting()
+    async with palm_usb_session(arguments.wait) as client:
+        volume = await choose_volume(client, arguments.volume)
+        await client.create_directory(volume.ref, card_path(arguments.path))
+        await client.end_of_sync()
+
+
+async def command_palm_card_rm(arguments):
+    waiting()
+    async with palm_usb_session(arguments.wait) as client:
+        volume = await choose_volume(client, arguments.volume)
+        await delete_path(client, volume, arguments.path)
+        await client.end_of_sync()
+
+
+def add_card_commands(palm_commands):
+    card = palm_commands.add_parser("card", help=_("browse and copy files on the handheld's expansion card"))
+    card_commands = card.add_subparsers(dest="card_command", required=True)
+
+    def card_command(name, handler, help_text):
+        command = card_commands.add_parser(name, help=help_text)
+        command.add_argument("--volume", type=int, default=1, help=_("card volume number, from 'palm card volumes' (default 1)"))
+        command.add_argument("--wait", type=float, default=DEFAULT_WAIT, help=_("seconds to wait for the handheld"))
+        command.set_defaults(handler=handler)
+        return command
+
+    card_command("volumes", command_palm_card_volumes, _("list the card volumes and their free space"))
+    card_command("ls", command_palm_card_ls, _("list a folder on the card")).add_argument("path", nargs="?", default="/")
+    find = card_command("find", command_palm_card_find, _("search the card for names containing TEXT, or matching a pattern like *.pdb"))
+    find.add_argument("pattern", metavar="TEXT")
+    find.add_argument("path", nargs="?", default="/", help=_("folder to search (default: the whole card)"))
+    get = card_command("get", command_palm_card_get, _("copy a file from the card"))
+    get.add_argument("remote")
+    get.add_argument("local", nargs="?")
+    put = card_command("put", command_palm_card_put, _("copy files to the card"))
+    put.add_argument("files", nargs="+")
+    put.add_argument("--to", default="/", help=_("card folder to copy into, created if needed (default /)"))
+    card_command("mkdir", command_palm_card_mkdir, _("make a folder on the card")).add_argument("path")
+    card_command("rm", command_palm_card_rm, _("delete a file or empty folder on the card")).add_argument("path")
 
 
 async def command_palm_ereader(arguments):
@@ -177,6 +300,9 @@ def add_commands(subparsers):
     backup.set_defaults(handler=command_palm_backup)
     install = palm_commands.add_parser("install", help=_("install .prc, .pdb or .pqa files on the handheld"))
     install.add_argument("files", nargs="+")
+    install.add_argument("--card", action="store_true", help=_("copy to the expansion card, into the folder the handheld uses for "
+                                                              "that file type (usually /PALM/Launcher)"))
+    install.add_argument("--volume", type=int, default=1, help=_("with --card: card volume number (default 1)"))
     install.add_argument("--wait", type=float, default=DEFAULT_WAIT, help=_("seconds to wait for the handheld"))
     install.set_defaults(handler=command_palm_install)
     user = palm_commands.add_parser("user", help=_("set the handheld's HotSync user name"))
@@ -203,6 +329,7 @@ def add_commands(subparsers):
     plucker.add_argument("--install", action="store_true", help=_("install it on the handheld afterwards"))
     plucker.add_argument("--wait", type=float, default=DEFAULT_WAIT, help=_("seconds to wait for the handheld"))
     plucker.set_defaults(handler=command_palm_plucker)
+    add_card_commands(palm_commands)
     ereader = palm_commands.add_parser("ereader", help=_("make a Palm Reader (eReader) book from an ebook or document"))
     ereader.add_argument("source", help=_("EPUB, PML, HTML, text, RTF, Word or OpenDocument file"))
     ereader.add_argument("--title", help=_("book title (default: from the book, or its file name)"))

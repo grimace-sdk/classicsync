@@ -12,7 +12,7 @@ from classicsync.formats.pdb import PalmDatabase, PdbRecord, PdbResource, read_p
 from classicsync.palm.backup import backup_file_name, backup_handheld
 from classicsync.palm.install import InstallError, install_files, load_installable
 from classicsync.palm.users import set_user
-from classicsync.palm.usb import hotsync_port
+from classicsync.palm.usb import basic_hotsync_port, hotsync_port
 
 M500_HELLO = bytes.fromhex("90010000000000000020000000080000010000000000")
 M500_OPTIONS = bytes.fromhex("9201000000000000002000000024ffffffff003c003c40000000010000000000040000000400003c003c"
@@ -136,7 +136,16 @@ def test_dlp_errors_and_argument_forms():
 
 def test_hotsync_port_from_m500_connection_info():
     assert hotsync_port(M500_CONNECTION_INFO) == (0x82, 0x02)
-    assert hotsync_port(bytes(20)) == (0x82, 0x02)
+    assert hotsync_port(bytes(20)) is None
+
+
+def test_tungsten_tx_offers_hotsync_only_after_the_button():
+    charging = bytes.fromhex("0101000047726863006700000000000001010000")
+    hotsync = bytes.fromhex("01010000636e7973006700000000000001010000")
+    assert hotsync_port(charging) is None and hotsync_port(hotsync) == (0x86, 0x07)
+    assert hotsync_port(bytes.fromhex("010100004c736672006700000000000001010000")) is None
+    assert basic_hotsync_port(bytes.fromhex("020000010402")) is None
+    assert basic_hotsync_port(bytes.fromhex("010002020000")) == (0x82, 0x02)
 
 
 def test_pdb_round_trip():
@@ -320,3 +329,16 @@ def test_backup_skips_databases_that_cannot_be_opened(run, tmp_path):
     result = run(scenario)
     assert result.written == [("MemoDB.PDB", 0)]
     assert result.failed == [("Locked", "open_db 'Locked': cant open")]
+
+
+def test_idle_tungsten_t5_is_not_offering_hotsync():
+    pytest.importorskip("usb")
+    from types import SimpleNamespace
+
+    from classicsync.palm.usb import connection_endpoints
+
+    replies = {4: bytes.fromhex("010100004c736672006700000000000001010000"), 3: bytes.fromhex("020000010202")}
+    device = SimpleNamespace(ctrl_transfer=lambda request_type, request, value, index, length, timeout: replies[request])
+    assert connection_endpoints(device) is None
+    replies[4] = bytes.fromhex("01010000636e7973006700000000000001010000")
+    assert connection_endpoints(device) == (0x86, 0x07)

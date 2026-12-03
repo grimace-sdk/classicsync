@@ -1,6 +1,6 @@
 import struct
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import datetime, timedelta
 from enum import IntEnum
 
 from ..sync.device import DeviceSourceError
@@ -47,6 +47,16 @@ USER_MODIFY_ALL = 0xFF
 WRITE_RECORD_FLAGS = 0x80
 DB_ATTRIBUTE_OPEN_MASK = 0x8000
 
+VFS_MODE_READ = 0x0002
+VFS_MODE_PUT = 0x001F
+VFS_ATTRIBUTE_DIRECTORY = 0x00000010
+VFS_ITERATOR_START = 0
+VFS_ITERATOR_STOP = 0xFFFFFFFF
+VFS_DIRECTORY_BUFFER = 0x400
+VFS_DATE_MODIFIED = 2
+PALM_EPOCH = datetime(1904, 1, 1)
+VOLUME_INFO = struct.Struct(">IIIIHHII")
+
 
 class DlpCommand(IntEnum):
     READ_USER_INFO = 0x10
@@ -88,6 +98,24 @@ class DlpCommand(IntEnum):
     WRITE_NET_SYNC_INFO = 0x37
     READ_FEATURE = 0x38
     FIND_DB = 0x39
+    EXP_SLOT_ENUMERATE = 0x3C
+    VFS_GET_DEFAULT_DIR = 0x40
+    VFS_FILE_CREATE = 0x43
+    VFS_FILE_OPEN = 0x44
+    VFS_FILE_CLOSE = 0x45
+    VFS_FILE_WRITE = 0x46
+    VFS_FILE_READ = 0x47
+    VFS_FILE_DELETE = 0x48
+    VFS_FILE_RENAME = 0x49
+    VFS_FILE_GET_ATTRIBUTES = 0x4C
+    VFS_FILE_GET_DATE = 0x4E
+    VFS_DIR_CREATE = 0x50
+    VFS_DIR_ENTRY_ENUMERATE = 0x51
+    VFS_VOLUME_ENUMERATE = 0x55
+    VFS_VOLUME_INFO = 0x56
+    VFS_VOLUME_GET_LABEL = 0x57
+    VFS_VOLUME_SIZE = 0x59
+    VFS_FILE_SIZE = 0x5C
 
 
 class DlpStatus(IntEnum):
@@ -115,6 +143,40 @@ class DlpStatus(IntEnum):
     ARGUMENT_SIZE = 0x15
 
 
+EXP_UNSUPPORTED_OPERATION = 0x2901
+EXP_CARD_NOT_PRESENT = 0x2903
+EXP_ENUMERATION_EMPTY = 0x290D
+VFS_INVALID_OPERATION = 0x2A30
+PALM_OS_ERRORS = {
+    EXP_UNSUPPORTED_OPERATION: "unsupported operation",
+    0x2902: "not enough power",
+    EXP_CARD_NOT_PRESENT: "no card present",
+    0x2904: "bad slot",
+    0x290A: "slot driver not open",
+    EXP_ENUMERATION_EMPTY: "nothing to enumerate",
+    0x2A01: "buffer too small",
+    0x2A02: "file error",
+    0x2A03: "bad file reference",
+    0x2A04: "file still open",
+    0x2A05: "permission denied",
+    0x2A06: "file already exists",
+    0x2A07: "end of file",
+    0x2A08: "file not found",
+    0x2A09: "bad volume",
+    0x2A0B: "no file system",
+    0x2A0C: "bad data",
+    0x2A0D: "folder not empty",
+    0x2A0E: "bad name",
+    0x2A0F: "volume full",
+    0x2A10: "not implemented",
+    0x2A11: "not a folder",
+    0x2A12: "is a folder",
+    0x2A13: "folder not found",
+    VFS_INVALID_OPERATION: "no file system",
+}
+NO_CARD_STATUSES = {EXP_UNSUPPORTED_OPERATION, EXP_CARD_NOT_PRESENT, EXP_ENUMERATION_EMPTY, VFS_INVALID_OPERATION}
+
+
 class DlpError(DeviceSourceError):
     def __init__(self, command, status, subject=""):
         self.command = command
@@ -122,28 +184,37 @@ class DlpError(DeviceSourceError):
         try:
             name = DlpStatus(status).name.lower().replace("_", " ")
         except ValueError:
-            name = f"error {status:#x}"
+            name = PALM_OS_ERRORS.get(status, f"error {status:#x}")
         target = f" {subject}" if subject else ""
         super().__init__(f"{DlpCommand(command).name.lower()}{target}: {name}")
 
 
-def encode_argument(index, data, short=False):
+def encode_argument(index, data, short=False, wide=False):
     identifier = FIRST_ARGUMENT + index
-    if len(data) <= TINY_MAX and not short:
+    if len(data) <= TINY_MAX and not short and not wide:
         return bytes([identifier, len(data)]) + data
-    if len(data) <= SHORT_MAX:
+    if len(data) <= SHORT_MAX and not wide:
         return struct.pack(">BBH", identifier | SHORT_ARGUMENT, 0, len(data)) + data
     return struct.pack(">BBI", identifier | LONG_ARGUMENT, 0, len(data)) + data
 
 
-def encode_request(command, arguments, first=0, short=False):
-    encoded = b"".join(encode_argument(first + index, data, short) for index, data in enumerate(arguments))
+def encode_request(command, arguments, first=0, short=False, wide=False):
+    encoded = b"".join(encode_argument(first + index, data, short, wide) for index, data in enumerate(arguments))
     return bytes([command, len(arguments)]) + encoded
+
+
+MISLABELLED_REPLIES = {
+    DlpCommand.VFS_VOLUME_INFO: DlpCommand.VFS_VOLUME_SIZE,
+    DlpCommand.WRITE_RESOURCE: DlpCommand.END_OF_SYNC,
+}
 
 
 def decode_response(command, payload):
     reply_command, count, status = struct.unpack_from(">BBH", payload)
-    if reply_command != command | RESPONSE_FLAG:
+    expected = {command | RESPONSE_FLAG}
+    if command in MISLABELLED_REPLIES:
+        expected.add(MISLABELLED_REPLIES[command] | RESPONSE_FLAG)
+    if reply_command not in expected:
         raise ValueError(f"reply {reply_command:#x} to command {command:#x}")
     if status:
         raise DlpError(command, status)
@@ -282,12 +353,60 @@ def parse_database_list(arguments):
     return entries, last_index, bool(flags & LIST_MORE)
 
 
+def encode_path(path):
+    return path.encode("latin-1") + b"\0"
+
+
+def decode_string(data):
+    return data.split(b"\0")[0].decode("latin-1")
+
+
+@dataclass
+class VolumeInfo:
+    attributes: int
+    filesystem: str
+    creator: str
+    mount_class: str
+    slot_library: int
+    slot: int
+    media_type: str
+
+
+@dataclass
+class DirectoryEntry:
+    name: str
+    attributes: int
+
+    @property
+    def is_directory(self):
+        return bool(self.attributes & VFS_ATTRIBUTE_DIRECTORY)
+
+
+def parse_directory_entries(data):
+    iterator, count = struct.unpack_from(">II", data)
+    entries = []
+    offset = 8
+    for _ in range(count):
+        attributes = struct.unpack_from(">I", data, offset)[0]
+        if not attributes & 0xFFFF:
+            attributes >>= 16
+        end = data.index(b"\0", offset + 4)
+        entries.append(DirectoryEntry(data[offset + 4:end].decode("latin-1"), attributes))
+        length = end + 1 - (offset + 4)
+        offset += 4 + length + (length & 1)
+    return iterator, entries
+
+
+def four_cc(value):
+    return struct.pack(">I", value).decode("latin-1")
+
+
 class DlpClient:
     def __init__(self, link):
         self.link = link
 
-    async def call(self, command, *arguments, first=0, short=False):
-        payload = await self.link.request(encode_request(command, arguments, first, short))
+    async def call(self, command, *arguments, first=0, short=False, wide=False):
+        payload = await self.link.request(encode_request(command, arguments, first, short, wide))
         return decode_response(command, payload)
 
     async def read_sys_info(self, host_version=HOST_DLP_VERSION):
@@ -409,3 +528,90 @@ class DlpClient:
 
     async def reset_sync_flags(self, handle):
         await self.call(DlpCommand.RESET_SYNC_FLAGS, bytes([handle]))
+
+    async def volume_refs(self):
+        try:
+            data = (await self.call(DlpCommand.VFS_VOLUME_ENUMERATE, b""))[FIRST_ARGUMENT]
+        except DlpError as error:
+            if error.status in NO_CARD_STATUSES or error.status in (DlpStatus.NOT_FOUND, DlpStatus.SYSTEM, DlpStatus.ILLEGAL_REQUEST,
+                                                                  DlpStatus.NOT_SUPPORTED):
+                return []
+            raise
+        count = struct.unpack_from(">H", data)[0]
+        return list(struct.unpack_from(f">{count}H", data, 2))
+
+    async def volume_info(self, volume):
+        data = (await self.call(DlpCommand.VFS_VOLUME_INFO, struct.pack(">H", volume)))[FIRST_ARGUMENT]
+        attributes, filesystem, creator, mount_class, slot_library, slot, media_type, _reserved = VOLUME_INFO.unpack_from(data)
+        return VolumeInfo(attributes, four_cc(filesystem), four_cc(creator), four_cc(mount_class), slot_library, slot,
+                          four_cc(media_type))
+
+    async def volume_label(self, volume):
+        return decode_string((await self.call(DlpCommand.VFS_VOLUME_GET_LABEL, struct.pack(">H", volume)))[FIRST_ARGUMENT])
+
+    async def volume_size(self, volume):
+        data = (await self.call(DlpCommand.VFS_VOLUME_SIZE, struct.pack(">H", volume)))[FIRST_ARGUMENT]
+        return struct.unpack_from(">II", data)
+
+    async def default_directory(self, volume, file_type):
+        data = (await self.call(DlpCommand.VFS_GET_DEFAULT_DIR, struct.pack(">H", volume) + encode_path(file_type.lower()),
+                                     short=True))[FIRST_ARGUMENT]
+        length = struct.unpack_from(">H", data)[0]
+        return decode_string(data[2:2 + length])
+
+    async def open_file(self, volume, path, mode=VFS_MODE_READ):
+        try:
+            data = (await self.call(DlpCommand.VFS_FILE_OPEN, struct.pack(">HH", volume, mode) + encode_path(path), short=True))[FIRST_ARGUMENT]
+        except DlpError as error:
+            raise DlpError(error.command, error.status, repr(path)) from None
+        return struct.unpack_from(">I", data)[0]
+
+    async def close_file(self, file_ref):
+        await self.call(DlpCommand.VFS_FILE_CLOSE, struct.pack(">I", file_ref))
+
+    async def file_size(self, file_ref):
+        return struct.unpack_from(">I", (await self.call(DlpCommand.VFS_FILE_SIZE, struct.pack(">I", file_ref)))[FIRST_ARGUMENT])[0]
+
+    async def file_attributes(self, file_ref):
+        data = (await self.call(DlpCommand.VFS_FILE_GET_ATTRIBUTES, struct.pack(">I", file_ref)))[FIRST_ARGUMENT]
+        return struct.unpack_from(">I", data)[0]
+
+    async def file_modified(self, file_ref):
+        data = (await self.call(DlpCommand.VFS_FILE_GET_DATE, struct.pack(">IH", file_ref, VFS_DATE_MODIFIED)))[FIRST_ARGUMENT]
+        seconds = struct.unpack_from(">I", data)[0]
+        return PALM_EPOCH + timedelta(seconds=seconds) if seconds else None
+
+    async def read_file_chunk(self, file_ref, length):
+        arguments = await self.call(DlpCommand.VFS_FILE_READ, struct.pack(">II", file_ref, length))
+        count = struct.unpack_from(">I", arguments[FIRST_ARGUMENT])[0] if FIRST_ARGUMENT in arguments else length
+        return await self.link.read_data(count) if count else b""
+
+    async def write_file_chunk(self, file_ref, data):
+        await self.call(DlpCommand.VFS_FILE_WRITE, struct.pack(">II", file_ref, len(data)), wide=True)
+        decode_response(DlpCommand.VFS_FILE_WRITE, await self.link.write_data(data))
+
+    async def delete_file(self, volume, path):
+        try:
+            await self.call(DlpCommand.VFS_FILE_DELETE, struct.pack(">H", volume) + encode_path(path), short=True)
+        except DlpError as error:
+            raise DlpError(error.command, error.status, repr(path)) from None
+
+    async def create_directory(self, volume, path):
+        await self.call(DlpCommand.VFS_DIR_CREATE, struct.pack(">H", volume) + encode_path(path), short=True)
+
+    async def directory_entries(self, directory_ref):
+        entries = []
+        iterator = VFS_ITERATOR_START
+        while iterator != VFS_ITERATOR_STOP:
+            try:
+                request = struct.pack(">III", directory_ref, iterator, VFS_DIRECTORY_BUFFER)
+                arguments = await self.call(DlpCommand.VFS_DIR_ENTRY_ENUMERATE, request)
+            except DlpError as error:
+                if error.status in (DlpStatus.NOT_FOUND, EXP_ENUMERATION_EMPTY):
+                    break
+                raise
+            iterator, batch = parse_directory_entries(arguments[FIRST_ARGUMENT])
+            entries.extend(batch)
+            if not batch:
+                break
+        return entries

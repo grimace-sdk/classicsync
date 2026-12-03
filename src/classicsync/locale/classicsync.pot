@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: classicsync\n"
-"POT-Creation-Date: 2026-12-03 17:39+0000\n"
+"POT-Creation-Date: 2026-12-03 17:46+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -27,15 +27,15 @@ msgstr ""
 msgid "\r\nStatus: "
 msgstr ""
 
-#: classicsync/cli_palm.py:80
+#: classicsync/cli_palm.py:97
 msgid "  installing {name}"
 msgstr ""
 
-#: classicsync/cli_palm.py:55
+#: classicsync/cli_palm.py:64
 msgid "  reading {name}"
 msgstr ""
 
-#: classicsync/cli_palm.py:134
+#: classicsync/cli_palm.py:151
 msgid "  reading {source}"
 msgstr ""
 
@@ -69,7 +69,7 @@ msgstr ""
 msgid " You may choose to skip these files; however, they will not be correctly restored on your device."
 msgstr ""
 
-#: classicsync/gui/palm/hotsync.py:133
+#: classicsync/gui/palm/hotsync.py:134
 msgid " is already in use as a user or profile name."
 msgstr ""
 
@@ -245,7 +245,7 @@ msgstr ""
 msgid "&About Windows CE Services"
 msgstr ""
 
-#: classicsync/gui/palm/hotsync.py:230
+#: classicsync/gui/palm/hotsync.py:232
 msgid "&About..."
 msgstr ""
 
@@ -377,7 +377,7 @@ msgstr ""
 msgid "&Copy\tCtrl+C"
 msgstr ""
 
-#: classicsync/gui/palm/hotsync.py:226
+#: classicsync/gui/palm/hotsync.py:227
 msgid "&Custom..."
 msgstr ""
 
@@ -385,7 +385,7 @@ msgstr ""
 msgid "&Data Synchronization Settings..."
 msgstr ""
 
-#: classicsync/gui/common/device_browser.py:413 classicsync/gui/frontends/activesync31/partnership_wizard.py:162 classicsync/gui/frontends/ceservices22/mobile_devices.py:260 classicsync/gui/frontends/ceservices22/mobile_devices.py:607 classicsync/gui/frontends/ceservices22/mobile_devices.py:652 classicsync/gui/frontends/ceservices22/partnership_wizard.py:161 classicsync/gui/frontends/hpcexplorer11/browser.py:181 classicsync/gui/frontends/hpcexplorer11/explorer.py:181
+#: classicsync/gui/common/device_browser.py:413 classicsync/gui/frontends/activesync31/partnership_wizard.py:162 classicsync/gui/frontends/ceservices22/mobile_devices.py:260 classicsync/gui/frontends/ceservices22/mobile_devices.py:607 classicsync/gui/frontends/ceservices22/mobile_devices.py:652 classicsync/gui/frontends/ceservices22/partnership_wizard.py:161 classicsync/gui/frontends/hpcexplorer11/browser.py:181 classicsync/gui/frontends/hpcexplorer11/explorer.py:181 classicsync/gui/palm/card_browser.py:59
 msgid "&Delete"
 msgstr ""
 
@@ -457,7 +457,7 @@ msgstr ""
 msgid "&File"
 msgstr ""
 
-#: classicsync/gui/palm/hotsync.py:227
+#: classicsync/gui/palm/hotsync.py:228
 msgid "&File Link..."
 msgstr ""
 
@@ -497,7 +497,7 @@ msgstr ""
 msgid "&Help"
 msgstr ""
 
-#: classicsync/gui/palm/hotsync.py:231
+#: classicsync/gui/palm/hotsync.py:233
 msgid "&Help..."
 msgstr ""
 
@@ -513,7 +513,7 @@ msgstr ""
 msgid "&Incremental: back up only data that has changed since the last backup"
 msgstr ""
 
-#: classicsync/gui/palm/hotsync.py:222
+#: classicsync/gui/palm/hotsync.py:223
 msgid "&InfraRed"
 msgstr ""
 
@@ -527,6 +527,10 @@ msgstr ""
 
 #: classicsync/gui/common/app_manager.py:50
 msgid "&Install program into the default installation folder"
+msgstr ""
+
+#: classicsync/gui/palm/card_browser.py:57
+msgid "&Install to Card..."
 msgstr ""
 
 #: classicsync/gui/common/plugin_settings.py:244
@@ -569,7 +573,7 @@ msgstr ""
 msgid "&Local RAPI address:"
 msgstr ""
 
-#: classicsync/gui/palm/hotsync.py:218
+#: classicsync/gui/palm/hotsync.py:219
 msgid "&Local Serial"
 msgstr ""
 
@@ -585,7 +589,7 @@ msgstr ""
 msgid "&Mobile Device"
 msgstr ""
 
-#: classicsync/gui/palm/hotsync.py:220
+#: classicsync/gui/palm/hotsync.py:221
 msgid "&Modem"
 msgstr ""
 
@@ -597,7 +601,7 @@ msgstr ""
 msgid "&Naming:"
 msgstr ""
 
-#: classicsync/gui/palm/hotsync.py:221
+#: classicsync/gui/palm/hotsync.py:222
 msgid "&Network"
 msgstr ""
 
@@ -605,11 +609,15 @@ msgstr ""
 msgid "&New Folder"
 msgstr ""
 
+#: classicsync/gui/palm/card_browser.py:58
+msgid "&New Folder..."
+msgstr ""
+
 #: classicsync/gui/frontends/hpcexplorer11/__init__.py:162
 msgid "&New Partner"
 msgstr ""
 
-#: classicsync/gui/palm/hotsync.py:150
+#: classicsync/gui/palm/hotsync.py:151
 msgid "&New..."
 msgstr ""
 
@@ -697,7 +705,7 @@ msgstr ""
 msgid "&Read-only"
 msgstr ""
 
-#: classicsync/gui/frontends/ceservices22/mobile_devices.py:294 classicsync/gui/frontends/ceservices22/sync_status.py:102 classicsync/gui/frontends/hpcexplorer11/explorer.py:194
+#: classicsync/gui/frontends/ceservices22/mobile_devices.py:294 classicsync/gui/frontends/ceservices22/sync_status.py:102 classicsync/gui/frontends/hpcexplorer11/explorer.py:194 classicsync/gui/palm/card_browser.py:60
 msgid "&Refresh"
 msgstr ""
 
@@ -757,7 +765,7 @@ msgstr ""
 msgid "&Settings..."
 msgstr ""
 
-#: classicsync/gui/palm/hotsync.py:224
+#: classicsync/gui/palm/hotsync.py:225
 msgid "&Setup..."
 msgstr ""
 
@@ -825,6 +833,10 @@ msgstr ""
 msgid "&Undo\tCtrl+Z"
 msgstr ""
 
+#: classicsync/gui/palm/card_browser.py:42
+msgid "&Up"
+msgstr ""
+
 #: classicsync/gui/frontends/ceservices22/mobile_devices.py:301
 msgid "&Up One Level"
 msgstr ""
@@ -833,11 +845,11 @@ msgstr ""
 msgid "&View"
 msgstr ""
 
-#: classicsync/gui/palm/hotsync.py:315
+#: classicsync/gui/palm/hotsync.py:327
 msgid "&View Log"
 msgstr ""
 
-#: classicsync/gui/palm/hotsync.py:228
+#: classicsync/gui/palm/hotsync.py:229
 msgid "&View Log..."
 msgstr ""
 
@@ -977,7 +989,7 @@ msgstr ""
 msgid "AC"
 msgstr ""
 
-#: classicsync/gui/palm/hotsync.py:197
+#: classicsync/gui/palm/hotsync.py:198
 msgid "About HotSync Manager"
 msgstr ""
 
@@ -1317,7 +1329,7 @@ msgstr ""
 msgid "Back up to"
 msgstr ""
 
-#: classicsync/gui/palm/service.py:185
+#: classicsync/gui/palm/service.py:273
 msgid "Backing up handheld databases"
 msgstr ""
 
@@ -1529,7 +1541,7 @@ msgstr ""
 msgid "Calendars"
 msgstr ""
 
-#: classicsync/gui/common/app_manager.py:95 classicsync/gui/common/app_manager.py:186 classicsync/gui/common/backup_dialogs.py:214 classicsync/gui/common/backup_dialogs.py:247 classicsync/gui/common/backup_dialogs.py:261 classicsync/gui/common/backup_dialogs.py:163 classicsync/gui/common/backup_dialogs.py:307 classicsync/gui/common/backup_dialogs.py:117 classicsync/gui/common/classic_wizard.py:35 classicsync/gui/common/conflicts.py:94 classicsync/gui/common/conflicts.py:187 classicsync/gui/common/file_conversion.py:85 classicsync/gui/common/font_conversion.py:39 classicsync/gui/common/plugin_settings.py:144 classicsync/gui/common/plugin_settings.py:195 classicsync/gui/common/plugin_settings.py:251 classicsync/gui/common/preferences.py:80 classicsync/gui/common/replace_dialog.py:103 classicsync/gui/common/replace_dialog.py:77 classicsync/gui/common/replace_dialog.py:81 classicsync/gui/frontends/activesync31/connection_settings.py:87 classicsync/gui/frontends/activesync31/get_connected.py:52 classicsync/gui/frontends/activesync31/partnership_wizard.py:83 classicsync/gui/frontends/ceservices22/activesync.py:208 classicsync/gui/frontends/ceservices22/activesync.py:389 classicsync/gui/frontends/ceservices22/get_connected.py:51 classicsync/gui/frontends/ceservices22/properties.py:52 classicsync/gui/frontends/ceservices22/sheet.py:14 classicsync/gui/frontends/hpcexplorer11/browser.py:55 classicsync/gui/frontends/hpcexplorer11/sheet.py:25 classicsync/gui/frontends/hpcexplorer11/synchronization.py:257 classicsync/gui/frontends/hpcexplorer11/synchronization.py:316 classicsync/gui/frontends/pcconnect10/dialogs.py:29 classicsync/gui/frontends/pcconnect10/dialogs.py:74 classicsync/gui/frontends/pcconnect10/dialogs.py:115 classicsync/gui/frontends/pcconnect10/dialogs.py:95 classicsync/gui/palm/hotsync.py:82 classicsync/gui/palm/hotsync.py:123 classicsync/gui/palm/hotsync.py:151
+#: classicsync/gui/common/app_manager.py:95 classicsync/gui/common/app_manager.py:186 classicsync/gui/common/backup_dialogs.py:214 classicsync/gui/common/backup_dialogs.py:247 classicsync/gui/common/backup_dialogs.py:261 classicsync/gui/common/backup_dialogs.py:163 classicsync/gui/common/backup_dialogs.py:307 classicsync/gui/common/backup_dialogs.py:117 classicsync/gui/common/classic_wizard.py:35 classicsync/gui/common/conflicts.py:94 classicsync/gui/common/conflicts.py:187 classicsync/gui/common/file_conversion.py:85 classicsync/gui/common/font_conversion.py:39 classicsync/gui/common/plugin_settings.py:144 classicsync/gui/common/plugin_settings.py:195 classicsync/gui/common/plugin_settings.py:251 classicsync/gui/common/preferences.py:80 classicsync/gui/common/replace_dialog.py:103 classicsync/gui/common/replace_dialog.py:77 classicsync/gui/common/replace_dialog.py:81 classicsync/gui/frontends/activesync31/connection_settings.py:87 classicsync/gui/frontends/activesync31/get_connected.py:52 classicsync/gui/frontends/activesync31/partnership_wizard.py:83 classicsync/gui/frontends/ceservices22/activesync.py:208 classicsync/gui/frontends/ceservices22/activesync.py:389 classicsync/gui/frontends/ceservices22/get_connected.py:51 classicsync/gui/frontends/ceservices22/properties.py:52 classicsync/gui/frontends/ceservices22/sheet.py:14 classicsync/gui/frontends/hpcexplorer11/browser.py:55 classicsync/gui/frontends/hpcexplorer11/sheet.py:25 classicsync/gui/frontends/hpcexplorer11/synchronization.py:257 classicsync/gui/frontends/hpcexplorer11/synchronization.py:316 classicsync/gui/frontends/pcconnect10/dialogs.py:29 classicsync/gui/frontends/pcconnect10/dialogs.py:74 classicsync/gui/frontends/pcconnect10/dialogs.py:115 classicsync/gui/frontends/pcconnect10/dialogs.py:95 classicsync/gui/palm/hotsync.py:83 classicsync/gui/palm/hotsync.py:124 classicsync/gui/palm/hotsync.py:152
 msgid "Cancel"
 msgstr ""
 
@@ -1537,7 +1549,7 @@ msgstr ""
 msgid "Cancel Application Installation"
 msgstr ""
 
-#: classicsync/gui/palm/hotsync.py:105
+#: classicsync/gui/palm/hotsync.py:106
 msgid "Cancel HotSync operation"
 msgstr ""
 
@@ -1545,7 +1557,7 @@ msgstr ""
 msgid "Cancel backup?"
 msgstr ""
 
-#: classicsync/gui/palm/hotsync.py:106
+#: classicsync/gui/palm/hotsync.py:107
 msgid "Canceling - this may take 1 minute"
 msgstr ""
 
@@ -1591,6 +1603,10 @@ msgstr ""
 
 #: classicsync/gui/frontends/ceservices22/partnership_wizard.py:133
 msgid "Cannot rename device to '%s'. This name may already in use by another partnership or is an illegal device name.\r\n\r\nPlease type in another name now."
+msgstr ""
+
+#: classicsync/palm/card.py:22
+msgid "Card"
 msgstr ""
 
 #: classicsync/pcconnect/session.py:38
@@ -1753,6 +1769,10 @@ msgstr ""
 msgid "Communications disabled"
 msgstr ""
 
+#: classicsync/palm/card.py:18
+msgid "CompactFlash card"
+msgstr ""
+
 #: classicsync/sync/folder.py:26
 msgid "Company: {value}"
 msgstr ""
@@ -1837,7 +1857,7 @@ msgstr ""
 msgid "Connecting"
 msgstr ""
 
-#: classicsync/gui/palm/service.py:162
+#: classicsync/gui/palm/service.py:250
 msgid "Connecting with handheld"
 msgstr ""
 
@@ -1957,11 +1977,19 @@ msgstr ""
 msgid "Converts and prints the selected item."
 msgstr ""
 
+#: classicsync/gui/palm/service.py:185
+msgid "Copied to card: {path}"
+msgstr ""
+
 #: classicsync/gui/common/device_browser.py:613
 msgid "Copied {count} file to {target}"
 msgid_plural "Copied {count} files to {target}"
 msgstr[0] ""
 msgstr[1] ""
+
+#: classicsync/gui/palm/card_browser.py:229
+msgid "Copied {count} files to {folder}"
+msgstr ""
 
 #: classicsync/gui/frontends/hpcexplorer11/commands.py:90
 msgid "Copies selected items to the Clipboard. Use Paste to put them in a new location."
@@ -2003,6 +2031,18 @@ msgstr ""
 msgid "Copy selected items to this computer"
 msgstr ""
 
+#: classicsync/gui/palm/card_browser.py:55
+msgid "Copy to &Computer..."
+msgstr ""
+
+#: classicsync/gui/palm/card_browser.py:56
+msgid "Copy to C&ard..."
+msgstr ""
+
+#: classicsync/gui/palm/card_browser.py:236
+msgid "Copy to Card"
+msgstr ""
+
 #: classicsync/gui/common/device_browser.py:497
 msgid "Copy to Mobile Device"
 msgstr ""
@@ -2015,8 +2055,24 @@ msgstr ""
 msgid "Copy to which folder on this computer?"
 msgstr ""
 
+#: classicsync/gui/palm/card_browser.py:218
+msgid "Copy to which folder?"
+msgstr ""
+
 #: classicsync/gui/common/device_browser.py:595
 msgid "Copying '{name}'"
+msgstr ""
+
+#: classicsync/gui/palm/service.py:172
+msgid "Copying files to the expansion card"
+msgstr ""
+
+#: classicsync/gui/palm/card_browser.py:228
+msgid "Copying from the card..."
+msgstr ""
+
+#: classicsync/gui/palm/card_browser.py:247
+msgid "Copying to the card..."
 msgstr ""
 
 #: classicsync/gui/common/device_browser.py:725 classicsync/gui/common/device_browser.py:825 classicsync/gui/common/device_browser.py:926 classicsync/gui/common/device_browser.py:1032 classicsync/gui/frontends/hpcexplorer11/browser.py:206
@@ -2027,7 +2083,7 @@ msgstr ""
 msgid "Copying:  %s"
 msgstr ""
 
-#: classicsync/gui/palm/hotsync.py:134
+#: classicsync/gui/palm/hotsync.py:135
 msgid "Could not add user '{name}'. '{name}' is an illegal user name."
 msgstr ""
 
@@ -2065,6 +2121,10 @@ msgstr ""
 
 #: classicsync/gui/frontends/hpcexplorer11/commands.py:110
 msgid "Creates shortcuts to the selected items."
+msgstr ""
+
+#: classicsync/gui/palm/card_browser.py:271
+msgid "Creating {path}..."
 msgstr ""
 
 #: classicsync/gui/common/device_browser.py:408 classicsync/gui/frontends/ceservices22/mobile_devices.py:650 classicsync/gui/frontends/ceservices22/mobile_devices.py:272 classicsync/gui/frontends/hpcexplorer11/browser.py:180
@@ -2119,7 +2179,7 @@ msgstr ""
 msgid "Date: {value}"
 msgstr ""
 
-#: classicsync/gui/frontends/activesync31/explore.py:31 classicsync/gui/frontends/activesync31/explore.py:31 classicsync/gui/frontends/ceservices22/mobile_devices.py:228 classicsync/gui/frontends/ceservices22/mobile_devices.py:228
+#: classicsync/gui/frontends/activesync31/explore.py:31 classicsync/gui/frontends/activesync31/explore.py:31 classicsync/gui/frontends/ceservices22/mobile_devices.py:228 classicsync/gui/frontends/ceservices22/mobile_devices.py:228 classicsync/gui/palm/card_browser.py:278
 msgid "Delete"
 msgstr ""
 
@@ -2139,12 +2199,20 @@ msgstr ""
 msgid "Delete selected item(s)"
 msgstr ""
 
+#: classicsync/gui/palm/card_browser.py:278
+msgid "Delete these from the card?\n\n{names}"
+msgstr ""
+
 #: classicsync/gui/frontends/hpcexplorer11/commands.py:92
 msgid "Deletes the selected items."
 msgstr ""
 
 #: classicsync/gui/frontends/activesync31/main_window.py:49
 msgid "Deleting the selected partnership deletes all device-specific information from this computer. However, any existing backup file for this partnership will not be deleted.\n\nAre you sure you want to delete this partnership?"
+msgstr ""
+
+#: classicsync/gui/palm/card_browser.py:286
+msgid "Deleting..."
 msgstr ""
 
 #: classicsync/gui/app.py:281 classicsync/gui/frontends/ceservices22/mobile_devices.py:84
@@ -2359,7 +2427,7 @@ msgstr ""
 msgid "E&nabled"
 msgstr ""
 
-#: classicsync/gui/frontends/activesync31/tray.py:58 classicsync/gui/frontends/ceservices22/tray.py:76 classicsync/gui/frontends/hpcexplorer11/tray.py:42 classicsync/gui/frontends/pcconnect10/__init__.py:100 classicsync/gui/palm/hotsync.py:233
+#: classicsync/gui/frontends/activesync31/tray.py:58 classicsync/gui/frontends/ceservices22/tray.py:76 classicsync/gui/frontends/hpcexplorer11/tray.py:42 classicsync/gui/frontends/pcconnect10/__init__.py:100 classicsync/gui/palm/hotsync.py:235
 msgid "E&xit"
 msgstr ""
 
@@ -2371,7 +2439,7 @@ msgstr ""
 msgid "E-mail: {value}"
 msgstr ""
 
-#: classicsync/cli_palm.py:207
+#: classicsync/cli_palm.py:334
 msgid "EPUB, PML, HTML, text, RTF, Word or OpenDocument file"
 msgstr ""
 
@@ -2403,7 +2471,7 @@ msgstr ""
 msgid "English and localized installers (.msi or .exe), or directories of them; an English installer with no localized build is matched by text and resource id"
 msgstr ""
 
-#: classicsync/gui/palm/hotsync.py:159
+#: classicsync/gui/palm/hotsync.py:160
 msgid "Enter a new user name:"
 msgstr ""
 
@@ -2431,6 +2499,10 @@ msgstr ""
 msgid "Error Deleting Partnership Profile"
 msgstr ""
 
+#: classicsync/gui/palm/card_browser.py:124
+msgid "Error: {error}"
+msgstr ""
+
 #: classicsync/gui/frontends/hpcexplorer11/__init__.py:162
 msgid "Establish this H/PC as the new partner. Choose this option if you have taken over this desktop computer and wish to establish a new partnership."
 msgstr ""
@@ -2453,6 +2525,14 @@ msgstr ""
 
 #: classicsync/gui/frontends/hpcexplorer11/partner_wizard.py:107
 msgid "Exit Setup"
+msgstr ""
+
+#: classicsync/gui/palm/hotsync.py:230
+msgid "Expansion C&ard..."
+msgstr ""
+
+#: classicsync/gui/palm/card_browser.py:29
+msgid "Expansion Card"
 msgstr ""
 
 #: classicsync/gui/common/conflicts.py:221
@@ -2559,12 +2639,20 @@ msgstr ""
 msgid "Files in \\My Documents and one level of subfolders. A {product} addition."
 msgstr ""
 
+#: classicsync/gui/palm/card_browser.py:45
+msgid "Find on card"
+msgstr ""
+
 #: classicsync/gui/common/classic_wizard.py:75 classicsync/gui/frontends/activesync31/partnership_wizard.py:237
 msgid "Finish"
 msgstr ""
 
 #: classicsync/sync/folder.py:324
 msgid "Folder"
+msgstr ""
+
+#: classicsync/gui/palm/card_browser.py:263
+msgid "Folder name:"
 msgstr ""
 
 #: classicsync/sync/folder.py:327
@@ -2711,23 +2799,23 @@ msgstr ""
 msgid "Hide files of these &types:"
 msgstr ""
 
-#: classicsync/gui/palm/service.py:205
+#: classicsync/gui/palm/service.py:293
 msgid "HotSync Error: {error}"
 msgstr ""
 
-#: classicsync/gui/palm/hotsync.py:176
+#: classicsync/gui/palm/hotsync.py:177
 msgid "HotSync Log"
 msgstr ""
 
-#: classicsync/gui/palm/hotsync.py:314 classicsync/gui/palm/hotsync.py:311
+#: classicsync/gui/palm/hotsync.py:326 classicsync/gui/palm/hotsync.py:323
 msgid "HotSync Problem"
 msgstr ""
 
-#: classicsync/gui/palm/hotsync.py:61
+#: classicsync/gui/palm/hotsync.py:62
 msgid "HotSync Progress"
 msgstr ""
 
-#: classicsync/gui/palm/hotsync.py:201
+#: classicsync/gui/palm/hotsync.py:202
 msgid "HotSync for Palm OS handhelds on Linux, macOS and Windows."
 msgstr ""
 
@@ -2735,11 +2823,11 @@ msgstr ""
 msgid "HotSync operation canceled."
 msgstr ""
 
-#: classicsync/gui/palm/hotsync_log.py:28 classicsync/gui/palm/service.py:194
+#: classicsync/gui/palm/hotsync_log.py:28 classicsync/gui/palm/service.py:282
 msgid "HotSync operation complete"
 msgstr ""
 
-#: classicsync/cli_palm.py:95
+#: classicsync/cli_palm.py:112
 msgid "HotSync user set to {name} (ID {user_id:#x})"
 msgstr ""
 
@@ -2783,7 +2871,7 @@ msgstr ""
 msgid "Identification"
 msgstr ""
 
-#: classicsync/gui/palm/service.py:176
+#: classicsync/gui/palm/service.py:264
 msgid "Identifying user"
 msgstr ""
 
@@ -2799,7 +2887,7 @@ msgstr ""
 msgid "If there is a conflict (an item has been changed on both the mobile device and desktop computer):"
 msgstr ""
 
-#: classicsync/gui/palm/hotsync.py:102
+#: classicsync/gui/palm/hotsync.py:103
 msgid "If you cancel this HotSync operation now, some of your data will not be synchronized. You will need to perform a complete HotSync operation later to insure all your data is safely backed up.\n\nCancel this HotSync operation?"
 msgstr ""
 
@@ -2883,11 +2971,15 @@ msgstr ""
 msgid "Install Sync Provider"
 msgstr ""
 
-#: classicsync/gui/palm/service.py:151
+#: classicsync/gui/palm/service.py:176 classicsync/gui/palm/service.py:160 classicsync/gui/palm/service.py:182
 msgid "Install failed: {name} ({error})"
 msgstr ""
 
-#: classicsync/gui/palm/service.py:154
+#: classicsync/gui/palm/card_browser.py:250
+msgid "Install to Card"
+msgstr ""
+
+#: classicsync/gui/palm/service.py:163
 msgid "Installed file: {name}"
 msgstr ""
 
@@ -2903,12 +2995,20 @@ msgstr ""
 msgid "Installing Applications"
 msgstr ""
 
-#: classicsync/gui/palm/service.py:145
+#: classicsync/gui/palm/service.py:155
 msgid "Installing handheld applications"
+msgstr ""
+
+#: classicsync/gui/palm/card_browser.py:260
+msgid "Installing to the card..."
 msgstr ""
 
 #: classicsync/gui/common/plugin_settings.py:312
 msgid "Installing {spec}..."
+msgstr ""
+
+#: classicsync/palm/card.py:20
+msgid "Internal drive"
 msgstr ""
 
 #: classicsync/gui/frontends/activesync31/partnership_wizard.py:46 classicsync/gui/frontends/ceservices22/partnership_wizard.py:128
@@ -2963,7 +3063,7 @@ msgstr ""
 msgid "List"
 msgstr ""
 
-#: classicsync/gui/palm/hotsync.py:219
+#: classicsync/gui/palm/hotsync.py:220
 msgid "Local &USB"
 msgstr ""
 
@@ -2993,6 +3093,10 @@ msgstr ""
 
 #: classicsync/palm/conduits.py:73
 msgid "Memo Pad"
+msgstr ""
+
+#: classicsync/palm/card.py:17
+msgid "Memory Stick"
 msgstr ""
 
 #: classicsync/gui/frontends/ceservices22/device_properties.py:74
@@ -3059,7 +3163,7 @@ msgstr ""
 msgid "Model:"
 msgstr ""
 
-#: classicsync/gui/common/device_browser.py:54 classicsync/gui/frontends/hpcexplorer11/explorer.py:103
+#: classicsync/gui/common/device_browser.py:54 classicsync/gui/frontends/hpcexplorer11/explorer.py:103 classicsync/gui/palm/card_browser.py:49
 msgid "Modified"
 msgstr ""
 
@@ -3073,6 +3177,10 @@ msgstr ""
 
 #: classicsync/gui/frontends/hpcexplorer11/browser.py:220
 msgid "Moving:  {name}"
+msgstr ""
+
+#: classicsync/palm/card.py:19
+msgid "MultiMediaCard"
 msgstr ""
 
 #: classicsync/gui/frontends/ceservices22/partnership_wizard.py:100
@@ -3107,7 +3215,7 @@ msgstr ""
 msgid "NOTE:\nThe backup is a raw image of the whole flash memory, about 16 MB. It takes about a minute. PC Connect's own backup file format is not written yet, so PC Connect cannot restore this file."
 msgstr ""
 
-#: classicsync/gui/common/app_manager.py:167 classicsync/gui/common/backup_dialogs.py:275 classicsync/gui/common/device_browser.py:53 classicsync/gui/common/duplicates.py:17 classicsync/gui/frontends/ceservices22/activesync.py:239 classicsync/gui/frontends/ceservices22/mobile_devices.py:84 classicsync/gui/frontends/ceservices22/sync_status.py:153 classicsync/gui/frontends/hpcexplorer11/explorer.py:102 classicsync/gui/frontends/hpcexplorer11/synchronization.py:195
+#: classicsync/gui/common/app_manager.py:167 classicsync/gui/common/backup_dialogs.py:275 classicsync/gui/common/device_browser.py:53 classicsync/gui/common/duplicates.py:17 classicsync/gui/frontends/ceservices22/activesync.py:239 classicsync/gui/frontends/ceservices22/mobile_devices.py:84 classicsync/gui/frontends/ceservices22/sync_status.py:153 classicsync/gui/frontends/hpcexplorer11/explorer.py:102 classicsync/gui/frontends/hpcexplorer11/synchronization.py:195 classicsync/gui/palm/card_browser.py:47
 msgid "Name"
 msgstr ""
 
@@ -3171,7 +3279,7 @@ msgstr ""
 msgid "Network serial port (emulator)"
 msgstr ""
 
-#: classicsync/gui/common/device_browser.py:507 classicsync/gui/frontends/activesync31/explore.py:30 classicsync/gui/frontends/activesync31/explore.py:30 classicsync/gui/frontends/hpcexplorer11/commands.py:80
+#: classicsync/gui/common/device_browser.py:507 classicsync/gui/frontends/activesync31/explore.py:30 classicsync/gui/frontends/activesync31/explore.py:30 classicsync/gui/frontends/hpcexplorer11/commands.py:80 classicsync/gui/palm/card_browser.py:263
 msgid "New Folder"
 msgstr ""
 
@@ -3187,7 +3295,7 @@ msgstr ""
 msgid "New Partnership Wizard"
 msgstr ""
 
-#: classicsync/gui/palm/hotsync.py:159
+#: classicsync/gui/palm/hotsync.py:160
 msgid "New User"
 msgstr ""
 
@@ -3197,6 +3305,10 @@ msgstr ""
 
 #: classicsync/sync/providers/macos/provider.py:123
 msgid "No answer to the request to use {name}."
+msgstr ""
+
+#: classicsync/cli_palm.py:179
+msgid "No expansion card in the handheld."
 msgstr ""
 
 #: classicsync/gui/common/device_browser.py:697
@@ -3211,7 +3323,7 @@ msgstr ""
 msgid "No port selected"
 msgstr ""
 
-#: classicsync/gui/palm/service.py:130
+#: classicsync/gui/palm/service.py:139
 msgid "No user name was chosen"
 msgstr ""
 
@@ -3331,7 +3443,7 @@ msgstr ""
 msgid "OEM"
 msgstr ""
 
-#: classicsync/gui/common/app_manager.py:184 classicsync/gui/common/backup_dialogs.py:305 classicsync/gui/common/backup_dialogs.py:213 classicsync/gui/common/backup_dialogs.py:117 classicsync/gui/common/backup_dialogs.py:117 classicsync/gui/common/conflicts.py:186 classicsync/gui/common/file_conversion.py:84 classicsync/gui/common/font_conversion.py:38 classicsync/gui/common/password.py:22 classicsync/gui/common/plugin_settings.py:143 classicsync/gui/common/plugin_settings.py:194 classicsync/gui/common/plugin_settings.py:250 classicsync/gui/common/preferences.py:79 classicsync/gui/frontends/activesync31/__init__.py:31 classicsync/gui/frontends/activesync31/connection_settings.py:86 classicsync/gui/frontends/ceservices22/__init__.py:45 classicsync/gui/frontends/ceservices22/activesync.py:207 classicsync/gui/frontends/ceservices22/properties.py:51 classicsync/gui/frontends/ceservices22/sheet.py:11 classicsync/gui/frontends/hpcexplorer11/__init__.py:45 classicsync/gui/frontends/hpcexplorer11/sheet.py:22 classicsync/gui/frontends/hpcexplorer11/synchronization.py:256 classicsync/gui/frontends/pcconnect10/__init__.py:71 classicsync/gui/frontends/pcconnect10/dialogs.py:28 classicsync/gui/frontends/pcconnect10/dialogs.py:73 classicsync/gui/frontends/pcconnect10/dialogs.py:140 classicsync/gui/palm/hotsync.py:315 classicsync/gui/palm/hotsync.py:122 classicsync/gui/palm/hotsync.py:149 classicsync/gui/palm/hotsync.py:181 classicsync/gui/palm/hotsync.py:204
+#: classicsync/gui/common/app_manager.py:184 classicsync/gui/common/backup_dialogs.py:305 classicsync/gui/common/backup_dialogs.py:213 classicsync/gui/common/backup_dialogs.py:117 classicsync/gui/common/backup_dialogs.py:117 classicsync/gui/common/conflicts.py:186 classicsync/gui/common/file_conversion.py:84 classicsync/gui/common/font_conversion.py:38 classicsync/gui/common/password.py:22 classicsync/gui/common/plugin_settings.py:143 classicsync/gui/common/plugin_settings.py:194 classicsync/gui/common/plugin_settings.py:250 classicsync/gui/common/preferences.py:79 classicsync/gui/frontends/activesync31/__init__.py:31 classicsync/gui/frontends/activesync31/connection_settings.py:86 classicsync/gui/frontends/ceservices22/__init__.py:45 classicsync/gui/frontends/ceservices22/activesync.py:207 classicsync/gui/frontends/ceservices22/properties.py:51 classicsync/gui/frontends/ceservices22/sheet.py:11 classicsync/gui/frontends/hpcexplorer11/__init__.py:45 classicsync/gui/frontends/hpcexplorer11/sheet.py:22 classicsync/gui/frontends/hpcexplorer11/synchronization.py:256 classicsync/gui/frontends/pcconnect10/__init__.py:71 classicsync/gui/frontends/pcconnect10/dialogs.py:28 classicsync/gui/frontends/pcconnect10/dialogs.py:73 classicsync/gui/frontends/pcconnect10/dialogs.py:140 classicsync/gui/palm/hotsync.py:327 classicsync/gui/palm/hotsync.py:123 classicsync/gui/palm/hotsync.py:150 classicsync/gui/palm/hotsync.py:182 classicsync/gui/palm/hotsync.py:205
 msgid "OK"
 msgstr ""
 
@@ -3567,12 +3679,16 @@ msgstr ""
 msgid "Palm"
 msgstr ""
 
-#: classicsync/cli_palm.py:43
+#: classicsync/cli_palm.py:52
 msgid "Palm OS {version}, desktop link protocol {major}.{minor}"
 msgstr ""
 
 #: classicsync/gui/common/device_browser.py:70
 msgid "Palm PC"
+msgstr ""
+
+#: classicsync/gui/palm/card_browser.py:250
+msgid "Palm applications and databases (*.prc;*.pdb;*.pqa)|*.prc;*.pdb;*.pqa"
 msgstr ""
 
 #: classicsync/cli_plugins.py:55
@@ -3687,11 +3803,11 @@ msgstr ""
 msgid "Please enter a name containing no spaces or any of the following characters: \\ / : * ? \" < > | &&.\n\nYou may also enter a device description at this time."
 msgstr ""
 
-#: classicsync/gui/palm/hotsync.py:130
+#: classicsync/gui/palm/hotsync.py:131
 msgid "Please enter a user name."
 msgstr ""
 
-#: classicsync/gui/palm/hotsync.py:167
+#: classicsync/gui/palm/hotsync.py:168
 msgid "Please select a user name."
 msgstr ""
 
@@ -3749,6 +3865,10 @@ msgstr ""
 
 #: classicsync/gui/common/device_browser.py:575
 msgid "Preparing..."
+msgstr ""
+
+#: classicsync/gui/palm/card_browser.py:40 classicsync/gui/palm/card_browser.py:143
+msgid "Press the HotSync button on the cradle to open the handheld's expansion card."
 msgstr ""
 
 #: classicsync/gui/common/device_browser.py:1019
@@ -3825,6 +3945,14 @@ msgstr ""
 
 #: classicsync/gui/common/device_browser.py:275 classicsync/gui/common/device_browser.py:670 classicsync/gui/common/device_browser.py:773 classicsync/gui/common/device_browser.py:893
 msgid "Reading folder..."
+msgstr ""
+
+#: classicsync/gui/palm/card_browser.py:134
+msgid "Reading the expansion card..."
+msgstr ""
+
+#: classicsync/gui/palm/card_browser.py:173
+msgid "Reading {folder}..."
 msgstr ""
 
 #: classicsync/gui/frontends/pcconnect10/__init__.py:135
@@ -4091,8 +4219,16 @@ msgstr ""
 msgid "S&top"
 msgstr ""
 
+#: classicsync/palm/card.py:16
+msgid "SD card"
+msgstr ""
+
 #: classicsync/gui/frontends/ceservices22/mobile_devices.py:69 classicsync/gui/frontends/ceservices22/sync_status.py:36 classicsync/gui/frontends/hpcexplorer11/explorer.py:202
 msgid "Search the &Web..."
+msgstr ""
+
+#: classicsync/gui/palm/card_browser.py:188
+msgid "Searching {folder}..."
 msgstr ""
 
 #: classicsync/gui/frontends/hpcexplorer11/explorer.py:186
@@ -4131,7 +4267,7 @@ msgstr ""
 msgid "Select a program's check box if you want to install it on your mobile device, or clear the check box if you want to remove the program from your device."
 msgstr ""
 
-#: classicsync/gui/palm/hotsync.py:144
+#: classicsync/gui/palm/hotsync.py:145
 msgid "Select a user:"
 msgstr ""
 
@@ -4299,7 +4435,7 @@ msgstr ""
 msgid "Shows/hides the ActiveSync progress messages."
 msgstr ""
 
-#: classicsync/gui/common/app_manager.py:168 classicsync/gui/common/device_browser.py:53 classicsync/gui/frontends/hpcexplorer11/explorer.py:102
+#: classicsync/gui/common/app_manager.py:168 classicsync/gui/common/device_browser.py:53 classicsync/gui/frontends/hpcexplorer11/explorer.py:102 classicsync/gui/palm/card_browser.py:48
 msgid "Size"
 msgstr ""
 
@@ -4403,7 +4539,7 @@ msgstr ""
 msgid "Status icon"
 msgstr ""
 
-#: classicsync/gui/frontends/activesync31/connection_settings.py:52 classicsync/gui/frontends/activesync31/connection_settings.py:69 classicsync/gui/frontends/activesync31/connection_settings.py:74 classicsync/gui/frontends/activesync31/connection_settings.py:79 classicsync/gui/frontends/ceservices22/properties.py:72 classicsync/gui/frontends/ceservices22/properties.py:91 classicsync/gui/palm/hotsync.py:65
+#: classicsync/gui/frontends/activesync31/connection_settings.py:52 classicsync/gui/frontends/activesync31/connection_settings.py:69 classicsync/gui/frontends/activesync31/connection_settings.py:74 classicsync/gui/frontends/activesync31/connection_settings.py:79 classicsync/gui/frontends/ceservices22/properties.py:72 classicsync/gui/frontends/ceservices22/properties.py:91 classicsync/gui/palm/hotsync.py:66
 msgid "Status:"
 msgstr ""
 
@@ -4515,7 +4651,7 @@ msgstr ""
 msgid "Synchronization did not complete.\n\n{error}"
 msgstr ""
 
-#: classicsync/gui/palm/hotsync.py:305
+#: classicsync/gui/palm/hotsync.py:317
 msgid "Synchronization generated one or more messages. Please see the HotSync Log for details."
 msgstr ""
 
@@ -4659,7 +4795,7 @@ msgstr ""
 msgid "Synchronizing"
 msgstr ""
 
-#: classicsync/gui/palm/service.py:187
+#: classicsync/gui/palm/service.py:275
 msgid "Synchronizing {conduit}"
 msgstr ""
 
@@ -4715,11 +4851,11 @@ msgstr ""
 msgid "The H/PC you have connected has already established another computer as its partner desktop computer. Proceeding with this wizard will remove the other computer as the partner, replacing it with this desktop computer."
 msgstr ""
 
-#: classicsync/gui/palm/hotsync.py:307
+#: classicsync/gui/palm/hotsync.py:319
 msgid "The HotSync operation was interrupted. Some of your data was NOT backed up.\n\nFor details, click 'View Log' below."
 msgstr ""
 
-#: classicsync/gui/palm/hotsync.py:310
+#: classicsync/gui/palm/hotsync.py:322
 msgid "The HotSync operation was interrupted. Some of your data was NOT backed up.\n\n{error}"
 msgstr ""
 
@@ -4783,6 +4919,10 @@ msgstr ""
 msgid "The connected device has not established a partnership with this computer.  Click Synchronize to establish a partnership or click one of the other connection options below."
 msgstr ""
 
+#: classicsync/gui/palm/card_browser.py:141
+msgid "The connection ended: {error}. Press the HotSync button to reconnect."
+msgstr ""
+
 #: classicsync/gui/frontends/ceservices22/partnership_wizard.py:34
 msgid "The device you have connected has already been established as a partner device for this desktop computer."
 msgstr ""
@@ -4803,7 +4943,7 @@ msgstr ""
 msgid "The following information type on your mobile device has items that have not been synchronized with this computer before."
 msgstr ""
 
-#: classicsync/cli_palm.py:87
+#: classicsync/cli_palm.py:104
 msgid "The handheld will restart to finish installing."
 msgstr ""
 
@@ -4857,6 +4997,10 @@ msgstr ""
 
 #: classicsync/sync/providers/macos/provider.py:226
 msgid "There is no default calendar or list."
+msgstr ""
+
+#: classicsync/gui/palm/card_browser.py:150
+msgid "There is no expansion card in the handheld."
 msgstr ""
 
 #: classicsync/gui/common/app_manager.py:29
@@ -5151,7 +5295,7 @@ msgstr ""
 msgid "Use an app password where the service offers one. Saved in the system keyring when the keyring package is installed; otherwise saved unencrypted in the settings file."
 msgstr ""
 
-#: classicsync/gui/palm/hotsync.py:135
+#: classicsync/gui/palm/hotsync.py:136
 msgid "User Name Exists"
 msgstr ""
 
@@ -5159,15 +5303,15 @@ msgstr ""
 msgid "User name"
 msgstr ""
 
-#: classicsync/gui/palm/hotsync.py:67
+#: classicsync/gui/palm/hotsync.py:68
 msgid "User:"
 msgstr ""
 
-#: classicsync/cli_palm.py:45
+#: classicsync/cli_palm.py:54
 msgid "User: {user}"
 msgstr ""
 
-#: classicsync/gui/palm/hotsync.py:142
+#: classicsync/gui/palm/hotsync.py:143
 msgid "Users"
 msgstr ""
 
@@ -5199,7 +5343,7 @@ msgstr ""
 msgid "Waiting for CASSIOPEIA"
 msgstr ""
 
-#: classicsync/cli_palm.py:37 classicsync/cli_palm.py:52 classicsync/cli_palm.py:78 classicsync/cli_palm.py:91 classicsync/cli_palm.py:99 classicsync/cli_palm.py:142 classicsync/cli_palm.py:159
+#: classicsync/cli_palm.py:42 classicsync/cli_palm.py:282
 msgid "Waiting for a Palm handheld: press the HotSync button on the cradle."
 msgstr ""
 
@@ -5427,11 +5571,11 @@ msgstr ""
 msgid "artwork directory (default: <data directory>/artwork)"
 msgstr ""
 
-#: classicsync/cli_palm.py:209
+#: classicsync/cli_palm.py:336
 msgid "author (default: from the book)"
 msgstr ""
 
-#: classicsync/cli_palm.py:58
+#: classicsync/cli_palm.py:67
 msgid "backed up {name} ({count} entries)"
 msgstr ""
 
@@ -5439,8 +5583,12 @@ msgstr ""
 msgid "battery"
 msgstr ""
 
-#: classicsync/cli_palm.py:208
+#: classicsync/cli_palm.py:335
 msgid "book title (default: from the book, or its file name)"
+msgstr ""
+
+#: classicsync/cli_palm.py:247
+msgid "browse and copy files on the handheld's expansion card"
 msgstr ""
 
 #: classicsync/rapi/client.py:51
@@ -5489,6 +5637,14 @@ msgstr ""
 
 #: classicsync/cli_convert.py:12
 msgid "cannot tell the output format from {name!r}; use --to"
+msgstr ""
+
+#: classicsync/cli_palm.py:267
+msgid "card folder to copy into, created if needed (default /)"
+msgstr ""
+
+#: classicsync/cli_palm.py:252
+msgid "card volume number, from 'palm card volumes' (default 1)"
 msgstr ""
 
 #: classicsync/cli_plugins.py:226
@@ -5547,6 +5703,14 @@ msgstr ""
 msgid "converted the existing {name} partnership (partner {partner})"
 msgstr ""
 
+#: classicsync/cli_palm.py:94
+msgid "copied to the card as {path}"
+msgstr ""
+
+#: classicsync/cli_palm.py:262
+msgid "copy a file from the card"
+msgstr ""
+
 #: classicsync/cli.py:466
 msgid "copy a file from the device"
 msgstr ""
@@ -5555,15 +5719,23 @@ msgstr ""
 msgid "copy a file to the device"
 msgstr ""
 
-#: classicsync/cli_palm.py:173
+#: classicsync/cli_palm.py:265
+msgid "copy files to the card"
+msgstr ""
+
+#: classicsync/cli_palm.py:296
 msgid "copy the handheld's databases to .pdb and .prc files"
+msgstr ""
+
+#: classicsync/cli_palm.py:303
+msgid "copy to the expansion card, into the folder the handheld uses for that file type (usually /PALM/Launcher)"
 msgstr ""
 
 #: classicsync/cli_install.py:10
 msgid "copying {percent}%"
 msgstr ""
 
-#: classicsync/cli_palm.py:60
+#: classicsync/cli_palm.py:69
 msgid "could not back up {name}: {reason}"
 msgstr ""
 
@@ -5585,6 +5757,10 @@ msgstr ""
 
 #: classicsync/cli_plugins.py:17
 msgid "default"
+msgstr ""
+
+#: classicsync/cli_palm.py:269
+msgid "delete a file or empty folder on the card"
 msgstr ""
 
 #: classicsync/cli_sync.py:254
@@ -5623,11 +5799,11 @@ msgstr ""
 msgid "disconnected"
 msgstr ""
 
-#: classicsync/cli_palm.py:199
+#: classicsync/cli_palm.py:325
 msgid "document name (default: the first page's title)"
 msgstr ""
 
-#: classicsync/cli_palm.py:202
+#: classicsync/cli_palm.py:328
 msgid "don't compress, for viewers without SysZLib"
 msgstr ""
 
@@ -5671,11 +5847,15 @@ msgstr ""
 msgid "folder not empty"
 msgstr ""
 
-#: classicsync/cli_palm.py:191 classicsync/cli_sync.py:266
+#: classicsync/cli_palm.py:317 classicsync/cli_sync.py:266
 msgid "folder provider: where to keep the desktop copies"
 msgstr ""
 
-#: classicsync/cli_palm.py:200
+#: classicsync/cli_palm.py:261
+msgid "folder to search (default: the whole card)"
+msgstr ""
+
+#: classicsync/cli_palm.py:326
 msgid "follow links on the same site this many levels deep"
 msgstr ""
 
@@ -5695,11 +5875,11 @@ msgstr ""
 msgid "implicit, converted on next connect"
 msgstr ""
 
-#: classicsync/cli_palm.py:175
+#: classicsync/cli_palm.py:298
 msgid "include databases HotSync would leave out"
 msgstr ""
 
-#: classicsync/cli_palm.py:171
+#: classicsync/cli_palm.py:294
 msgid "include databases in ROM"
 msgstr ""
 
@@ -5707,7 +5887,7 @@ msgstr ""
 msgid "input format"
 msgstr ""
 
-#: classicsync/cli_palm.py:178
+#: classicsync/cli_palm.py:301
 msgid "install .prc, .pdb or .pqa files on the handheld"
 msgstr ""
 
@@ -5723,7 +5903,7 @@ msgstr ""
 msgid "install folder for .load scripts"
 msgstr ""
 
-#: classicsync/cli_palm.py:203 classicsync/cli_palm.py:211
+#: classicsync/cli_palm.py:329 classicsync/cli_palm.py:338
 msgid "install it on the handheld afterwards"
 msgstr ""
 
@@ -5739,7 +5919,7 @@ msgstr ""
 msgid "installed package"
 msgstr ""
 
-#: classicsync/cli_palm.py:146 classicsync/cli_palm.py:163 classicsync/cli_palm.py:85
+#: classicsync/cli_palm.py:163 classicsync/cli_palm.py:286 classicsync/cli_palm.py:102
 msgid "installed {name}"
 msgstr ""
 
@@ -5791,6 +5971,10 @@ msgstr ""
 msgid "list a device folder"
 msgstr ""
 
+#: classicsync/cli_palm.py:258
+msgid "list a folder on the card"
+msgstr ""
+
 #: classicsync/cli.py:492
 msgid "list or dump object store databases"
 msgstr ""
@@ -5801,6 +5985,10 @@ msgstr ""
 
 #: classicsync/cli_plugins.py:213
 msgid "list sync plugins and the providers they offer"
+msgstr ""
+
+#: classicsync/cli_palm.py:257
+msgid "list the card volumes and their free space"
 msgstr ""
 
 #: classicsync/cli_sync.py:244
@@ -5831,12 +6019,16 @@ msgstr ""
 msgid "macOS Contacts, Calendar and Reminders"
 msgstr ""
 
-#: classicsync/cli_palm.py:206
+#: classicsync/cli_palm.py:333
 msgid "make a Palm Reader (eReader) book from an ebook or document"
 msgstr ""
 
-#: classicsync/cli_palm.py:197
+#: classicsync/cli_palm.py:323
 msgid "make a Plucker document from web pages or text files"
+msgstr ""
+
+#: classicsync/cli_palm.py:268
+msgid "make a folder on the card"
 msgstr ""
 
 #: classicsync/gui/common/replace_dialog.py:37
@@ -5867,7 +6059,7 @@ msgstr ""
 msgid "network sync failed: {error}"
 msgstr ""
 
-#: classicsync/cli_palm.py:24 classicsync/cli_sync.py:183 classicsync/cli_sync.py:163
+#: classicsync/cli_palm.py:29 classicsync/cli_sync.py:183 classicsync/cli_sync.py:163
 msgid "never"
 msgstr ""
 
@@ -5901,6 +6093,10 @@ msgstr ""
 
 #: classicsync/pcconnect/session.py:151
 msgid "no device connected ({error})"
+msgstr ""
+
+#: classicsync/palm/card.py:83
+msgid "no expansion card in the handheld"
 msgstr ""
 
 #: classicsync/rapi/client.py:50
@@ -5943,7 +6139,7 @@ msgstr ""
 msgid "none"
 msgstr ""
 
-#: classicsync/cli_palm.py:23
+#: classicsync/cli_palm.py:28
 msgid "none (this handheld has never been synchronized)"
 msgstr ""
 
@@ -5975,7 +6171,7 @@ msgstr ""
 msgid "not installed"
 msgstr ""
 
-#: classicsync/cli_convert.py:22 classicsync/cli_palm.py:152
+#: classicsync/cli_convert.py:22 classicsync/cli_palm.py:275
 msgid "not kept: {warning}"
 msgstr ""
 
@@ -5995,7 +6191,7 @@ msgstr ""
 msgid "only this device"
 msgstr ""
 
-#: classicsync/cli_palm.py:190
+#: classicsync/cli_palm.py:316
 msgid "only this type (repeatable)"
 msgstr ""
 
@@ -6063,7 +6259,7 @@ msgstr ""
 msgid "reading sector {sector} of {total}"
 msgstr ""
 
-#: classicsync/cli_palm.py:29
+#: classicsync/cli_palm.py:34
 msgid "records"
 msgstr ""
 
@@ -6075,7 +6271,7 @@ msgstr ""
 msgid "reinstall a sync plugin from where it came from, upgrading it"
 msgstr ""
 
-#: classicsync/cli_palm.py:192
+#: classicsync/cli_palm.py:318
 msgid "remember --provider, --only and --folder for this handheld"
 msgstr ""
 
@@ -6111,11 +6307,11 @@ msgstr ""
 msgid "rename the device first (starts with a letter; A-Z, 0-9 and _)"
 msgstr ""
 
-#: classicsync/cli_palm.py:85
+#: classicsync/cli_palm.py:102
 msgid "replaced {name}"
 msgstr ""
 
-#: classicsync/cli_palm.py:29
+#: classicsync/cli_palm.py:34
 msgid "resource"
 msgstr ""
 
@@ -6127,11 +6323,15 @@ msgstr ""
 msgid "saved {path}"
 msgstr ""
 
+#: classicsync/cli_palm.py:259
+msgid "search the card for names containing TEXT, or matching a pattern like *.pdb"
+msgstr ""
+
 #: classicsync/cli.py:424
 msgid "seconds to wait for a device"
 msgstr ""
 
-#: classicsync/cli_palm.py:170 classicsync/cli_palm.py:176 classicsync/cli_palm.py:180 classicsync/cli_palm.py:184 classicsync/cli_palm.py:195 classicsync/cli_palm.py:204 classicsync/cli_palm.py:212
+#: classicsync/cli_palm.py:293 classicsync/cli_palm.py:299 classicsync/cli_palm.py:306 classicsync/cli_palm.py:310 classicsync/cli_palm.py:321 classicsync/cli_palm.py:330 classicsync/cli_palm.py:339 classicsync/cli_palm.py:253
 msgid "seconds to wait for the handheld"
 msgstr ""
 
@@ -6151,7 +6351,7 @@ msgstr ""
 msgid "set the device clock from this computer on connect"
 msgstr ""
 
-#: classicsync/cli_palm.py:182
+#: classicsync/cli_palm.py:308
 msgid "set the handheld's HotSync user name"
 msgstr ""
 
@@ -6199,15 +6399,15 @@ msgstr ""
 msgid "show the connected device's partnership slots"
 msgstr ""
 
-#: classicsync/cli_palm.py:169
+#: classicsync/cli_palm.py:292
 msgid "show the handheld's OS, HotSync user and databases"
 msgstr ""
 
-#: classicsync/cli_palm.py:187 classicsync/cli_sync.py:262
+#: classicsync/cli_palm.py:313 classicsync/cli_sync.py:262
 msgid "show what would change without changing anything"
 msgstr ""
 
-#: classicsync/cli_palm.py:126 classicsync/cli_sync.py:130
+#: classicsync/cli_palm.py:143 classicsync/cli_sync.py:130
 msgid "skipped {error}"
 msgstr ""
 
@@ -6215,7 +6415,7 @@ msgstr ""
 msgid "skipped {message}"
 msgstr ""
 
-#: classicsync/cli_palm.py:136
+#: classicsync/cli_palm.py:153
 msgid "skipped {source}: {reason}"
 msgstr ""
 
@@ -6235,11 +6435,11 @@ msgstr ""
 msgid "stopped"
 msgstr ""
 
-#: classicsync/cli_palm.py:188 classicsync/cli_sync.py:263
+#: classicsync/cli_palm.py:314 classicsync/cli_sync.py:263
 msgid "sync provider (default: folder, or the saved one)"
 msgstr ""
 
-#: classicsync/cli_palm.py:186
+#: classicsync/cli_palm.py:312
 msgid "synchronize addresses, the date book, to do items and memos"
 msgstr ""
 
@@ -6255,7 +6455,7 @@ msgstr ""
 msgid "talk Casio PC Connect (BE-300) instead of ActiveSync; PORT 'usb' means usb:07cf:2002"
 msgstr ""
 
-#: classicsync/cli_palm.py:167
+#: classicsync/cli_palm.py:290
 msgid "talk to a Palm OS handheld over HotSync"
 msgstr ""
 
@@ -6303,11 +6503,19 @@ msgstr ""
 msgid "the device went away during the PC Connect handshake"
 msgstr ""
 
+#: classicsync/palm/card.py:85
+msgid "the handheld has {count} card volumes; choose 1 to {count}"
+msgstr ""
+
+#: classicsync/gui/palm/service.py:201 classicsync/gui/palm/service.py:244
+msgid "the handheld is not connected"
+msgstr ""
+
 #: classicsync/cli_plugins.py:17 classicsync/connection/network.py:208
 msgid "this device"
 msgstr ""
 
-#: classicsync/cli_palm.py:104
+#: classicsync/cli_palm.py:121
 msgid "this handheld has no HotSync user yet; set one with 'classicsync palm user NAME'"
 msgstr ""
 
@@ -6347,11 +6555,11 @@ msgstr ""
 msgid "waiting for a device on {port}"
 msgstr ""
 
-#: classicsync/cli_palm.py:198
+#: classicsync/cli_palm.py:324
 msgid "web addresses, HTML files or text files; the first is the home page"
 msgstr ""
 
-#: classicsync/cli_palm.py:194
+#: classicsync/cli_palm.py:320
 msgid "what to do when both sides already have items"
 msgstr ""
 
@@ -6359,12 +6567,16 @@ msgstr ""
 msgid "when both sides already have items of a type never synchronized: combine them (default), replace the device's items with this computer's, or skip the type"
 msgstr ""
 
-#: classicsync/cli_palm.py:210
+#: classicsync/cli_palm.py:337
 msgid "where to save the .pdb (default: the book title)"
 msgstr ""
 
-#: classicsync/cli_palm.py:201
+#: classicsync/cli_palm.py:327
 msgid "where to save the .pdb (default: the document name)"
+msgstr ""
+
+#: classicsync/cli_palm.py:305
+msgid "with --card: card volume number (default 1)"
 msgstr ""
 
 #: classicsync/cli.py:437
@@ -6383,7 +6595,7 @@ msgstr ""
 msgid "with this one?"
 msgstr ""
 
-#: classicsync/cli_palm.py:124 classicsync/cli_sync.py:128
+#: classicsync/cli_palm.py:141 classicsync/cli_sync.py:128
 msgid "would {action}"
 msgstr ""
 
@@ -6411,7 +6623,7 @@ msgstr ""
 msgid "{count} conflict kept both"
 msgstr ""
 
-#: classicsync/cli_palm.py:46
+#: classicsync/cli_palm.py:55
 msgid "{count} databases:"
 msgstr ""
 
@@ -6438,6 +6650,14 @@ msgid "{count} file"
 msgid_plural "{count} files"
 msgstr[0] ""
 msgstr[1] ""
+
+#: classicsync/cli_palm.py:203
+msgid "{count} found"
+msgstr ""
+
+#: classicsync/gui/palm/card_browser.py:187
+msgid "{count} found for \"{pattern}\" in {folder}"
+msgstr ""
 
 #: classicsync/gui/common/device_browser.py:615
 msgid "{count} replaced"
@@ -6515,11 +6735,11 @@ msgstr ""
 msgid "{device}: partnership {partnership}"
 msgstr ""
 
-#: classicsync/cli_palm.py:127 classicsync/cli_sync.py:131 classicsync/cli_sync.py:68
+#: classicsync/cli_palm.py:144 classicsync/cli_sync.py:131 classicsync/cli_sync.py:68
 msgid "{device}: {summary}"
 msgstr ""
 
-#: classicsync/cli_palm.py:127 classicsync/cli_sync.py:131
+#: classicsync/cli_palm.py:144 classicsync/cli_sync.py:131
 msgid "{device}: {summary} (dry run)"
 msgstr ""
 
@@ -6591,11 +6811,15 @@ msgstr ""
 msgid "{language}: {translations} translations, {derived} without accelerators, {conflicts} conflicts -> {path}"
 msgstr ""
 
+#: classicsync/cli_palm.py:226
+msgid "{local} -> {remote}"
+msgstr ""
+
 #: classicsync/cli_sync.py:182
 msgid "{name}  ({kind})  created {created}  last sync {last_sync}"
 msgstr ""
 
-#: classicsync/cli_palm.py:25
+#: classicsync/cli_palm.py:30
 msgid "{name} (ID {user_id:#x}, last synchronized {last})"
 msgstr ""
 
@@ -6671,7 +6895,7 @@ msgstr ""
 msgid "{name}: the package header lists {expected} files but the package holds {found}; CoInstall would not install them all"
 msgstr ""
 
-#: classicsync/cli_palm.py:157
+#: classicsync/cli_palm.py:280
 msgid "{name}: {chapters} chapters written to {output}"
 msgstr ""
 
@@ -6679,7 +6903,11 @@ msgstr ""
 msgid "{name}: {display_name} ({types})"
 msgstr ""
 
-#: classicsync/cli_palm.py:140
+#: classicsync/palm/card.py:47
+msgid "{name}: {free:,} K free of {total:,} K ({filesystem})"
+msgstr ""
+
+#: classicsync/cli_palm.py:157
 msgid "{name}: {pages} pages written to {output}"
 msgstr ""
 
@@ -6741,6 +6969,10 @@ msgstr ""
 
 #: classicsync/cli_plugins.py:127
 msgid "{provider} settings for {device}"
+msgstr ""
+
+#: classicsync/cli_palm.py:216
+msgid "{remote} -> {local} ({size:,} bytes)"
 msgstr ""
 
 #: classicsync/sync/folder.py:65
@@ -6805,6 +7037,6 @@ msgstr ""
 msgid "{wheel} needs {requirements}, and installing those needs uv or pip"
 msgstr ""
 
-#: classicsync/cli_palm.py:61
+#: classicsync/cli_palm.py:70
 msgid "{written} written, {unchanged} unchanged, {skipped} not backed up"
 msgstr ""

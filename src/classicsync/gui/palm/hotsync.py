@@ -9,7 +9,7 @@ from ..common.artwork import Artwork, draw_sync_badge, drawn_icon
 from ..common.layout import dialog_size, place
 from .hotsync_log import read_log
 from .service import (
-    EVENT_FINISHED, EVENT_STAGE, EVENT_STARTED, EVENT_STATUS, EVENT_USER, STAGE_CONNECTING, STAGE_IDENTIFIED, STAGE_SYNCHRONIZING,
+    EVENT_CARD_CLOSED, EVENT_CARD_CONNECTED, EVENT_FINISHED, EVENT_STAGE, EVENT_STARTED, EVENT_STATUS, EVENT_USER, STAGE_CONNECTING, STAGE_IDENTIFIED, STAGE_SYNCHRONIZING,
 )
 
 KEY = "hotsync40"
@@ -33,6 +33,7 @@ ID_SETUP = 32776 - ORIGINAL_ID_OFFSET
 ID_CUSTOM = 32778 - ORIGINAL_ID_OFFSET
 ID_FILE_LINK = 32782 - ORIGINAL_ID_OFFSET
 ID_VIEW_LOG = 32779 - ORIGINAL_ID_OFFSET
+ID_CARD = 32799 - ORIGINAL_ID_OFFSET
 ID_ABOUT = 57664 - ORIGINAL_ID_OFFSET
 ID_HELP = 57667 - ORIGINAL_ID_OFFSET
 ID_EXIT = 57665 - ORIGINAL_ID_OFFSET
@@ -226,6 +227,7 @@ class HotSyncTray(wx.adv.TaskBarIcon):
         menu.Append(ID_CUSTOM, _("&Custom...")).Enable(False)
         menu.Append(ID_FILE_LINK, _("&File Link...")).Enable(False)
         menu.Append(ID_VIEW_LOG, _("&View Log..."))
+        menu.Append(ID_CARD, _("Expansion C&ard..."))
         menu.AppendSeparator()
         menu.Append(ID_ABOUT, _("&About..."))
         menu.Append(ID_HELP, _("&Help...")).Enable(False)
@@ -241,6 +243,8 @@ class HotSyncTray(wx.adv.TaskBarIcon):
             self.manager.show_setup()
         elif identifier == ID_VIEW_LOG:
             self.manager.show_log()
+        elif identifier == ID_CARD:
+            self.manager.show_card_browser()
         elif identifier == ID_ABOUT:
             self.manager.show_about()
         elif identifier == ID_EXIT:
@@ -255,6 +259,7 @@ class HotSyncManager:
         self.artwork = HotSyncArtwork()
         self.tray = None
         self.progress = None
+        self.card_browser = None
         service.ask_user_name = lambda reply: wx.CallAfter(self.ask_user_name, reply)
 
     def start(self):
@@ -285,6 +290,13 @@ class HotSyncManager:
         self.apply_tray_setting()
 
     def on_event(self, kind, payload):
+        if kind in (EVENT_CARD_CONNECTED, EVENT_CARD_CLOSED):
+            if self.card_browser:
+                if kind == EVENT_CARD_CONNECTED:
+                    self.card_browser.connected_to(payload)
+                else:
+                    self.card_browser.disconnected(payload)
+            return
         if kind == EVENT_STARTED:
             if self.progress is None:
                 self.progress = ProgressDialog(self)
@@ -331,6 +343,13 @@ class HotSyncManager:
     def show_log(self):
         with LogDialog(None) as dialog:
             dialog.ShowModal()
+
+    def show_card_browser(self):
+        from .card_browser import CardBrowser
+        if self.card_browser is None:
+            self.card_browser = CardBrowser(self)
+        self.card_browser.Show()
+        self.card_browser.Raise()
 
     def show_about(self):
         with AboutDialog(None, self.artwork) as dialog:
