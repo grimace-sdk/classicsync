@@ -179,6 +179,9 @@ def database_entry(name, kind, creator, attributes, index):
     return bytes([len(entry)]) + entry[1:]
 
 
+LARGE_RESOURCE = bytes(range(256)) * 280
+
+
 def test_backup_reads_each_database(run, tmp_path):
     memo = [(0x111111, 0x40, 1, b"First memo\0"), (0x111112, 0x10, 0, b"Private\0")]
     entries = (database_entry("MemoDB", "DATA", "memo", 0x0008, 0) + database_entry("Saved Preferences", "sprf", "psys", 0x0001, 1)
@@ -203,9 +206,15 @@ def test_backup_reads_each_database(run, tmp_path):
         body = struct.pack(">4sHHH", b"code", 0, 0, 2) + b"\x4e\x75"
         return bytes.fromhex("a3010000") + bytes([0x20, len(body)]) + body
 
+    def read_large_resource(payload):
+        assert payload[:4] == bytes.fromhex("6401200c") and payload[4:] == struct.pack(">BBHII", 3, 0, 0, 0, 0xFFFFFFFF)
+        body = struct.pack(">4sHHI", b"J9cl", 1, 0, len(LARGE_RESOURCE)) + LARGE_RESOURCE
+        return bytes.fromhex("e4010000") + struct.pack(">BBI", 0x60, 0, len(body)) + body
+
     handheld = FakeHandheld(m500_replies())
     handheld.replies.update({
         0x16: database_list_reply(entries, 4, 3, False),
+        0x64: read_large_resource,
         0x17: open_database,
         0x2B: record_count,
         0x1B: bytes.fromhex("9b0100002004") + b"\0\x02AB",
@@ -221,8 +230,9 @@ def test_backup_reads_each_database(run, tmp_path):
         return await backup_handheld(DlpClient(link), tmp_path)
 
     result = run(scenario)
-    assert result.written == [("MemoDB.PDB", 2), ("Giraffe.PRC", 1)] and result.skipped == ["Saved Preferences"]
-    assert result.failed == [("J9 MIDP Bundle", "read_resource: argument missing")]
+    assert result.written == [("MemoDB.PDB", 2), ("J9_MIDP_Bundle.PRC", 1), ("Giraffe.PRC", 1)]
+    assert result.skipped == ["Saved Preferences"] and not result.failed
+    assert read_pdb((tmp_path / "J9_MIDP_Bundle.PRC").read_bytes()).resources == [PdbResource("J9cl", 1, LARGE_RESOURCE)]
     memo_file = read_pdb((tmp_path / "MemoDB.PDB").read_bytes())
     assert memo_file.app_info == b"AB" and memo_file.sort_info == b""
     assert [(record.unique_id, record.attributes, record.data) for record in memo_file.records] == [

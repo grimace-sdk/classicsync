@@ -41,8 +41,10 @@ OPEN_EXCLUSIVE = 0x20
 OPEN_SECRET = 0x10
 CLOSE_UPDATE_BACKUP_DATE = 0x80
 READ_ALL = 0xFFFF
+READ_ALL_LARGE = 0xFFFFFFFF
 RECORD_HEADER = struct.Struct(">IHHBB")
 RESOURCE_HEADER = struct.Struct(">4sHHH")
+LARGE_RESOURCE_HEADER = struct.Struct(">4sHHI")
 USER_MODIFY_ALL = 0xFF
 WRITE_RECORD_FLAGS = 0x80
 DB_ATTRIBUTE_OPEN_MASK = 0x8000
@@ -116,6 +118,7 @@ class DlpCommand(IntEnum):
     VFS_VOLUME_GET_LABEL = 0x57
     VFS_VOLUME_SIZE = 0x59
     VFS_FILE_SIZE = 0x5C
+    READ_LARGE_RESOURCE = 0x64
 
 
 class DlpStatus(IntEnum):
@@ -486,9 +489,18 @@ class DlpClient:
 
     async def read_resource_by_index(self, handle, index):
         arguments = await self.call(DlpCommand.READ_RESOURCE, struct.pack(">BBHHH", handle, 0, index, 0, READ_ALL))
-        data = arguments[FIRST_ARGUMENT]
+        try:
+            data = arguments[FIRST_ARGUMENT]
+        except DlpError:
+            return await self.read_large_resource_by_index(handle, index)
         kind, resource_id, _index, size = RESOURCE_HEADER.unpack_from(data)
         return kind.decode("latin-1"), resource_id, data[RESOURCE_HEADER.size:RESOURCE_HEADER.size + size]
+
+    async def read_large_resource_by_index(self, handle, index):
+        request = struct.pack(">BBHII", handle, 0, index, 0, READ_ALL_LARGE)
+        data = (await self.call(DlpCommand.READ_LARGE_RESOURCE, request))[FIRST_ARGUMENT]
+        kind, resource_id, _index, size = LARGE_RESOURCE_HEADER.unpack_from(data)
+        return kind.decode("latin-1"), resource_id, data[LARGE_RESOURCE_HEADER.size:LARGE_RESOURCE_HEADER.size + size]
 
     async def write_user_info(self, user_id, viewer_id, last_sync_pc, last_sync, name):
         encoded = name.encode("latin-1") + b"\0"
