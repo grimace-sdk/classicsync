@@ -66,6 +66,7 @@ class NoteStore(Store):
         self.trash = Trash(root)
         self.root.mkdir(parents=True, exist_ok=True)
         self.index = self.load_index()
+        self.content_hashes = {}
 
     def load_index(self):
         try:
@@ -204,7 +205,25 @@ class NoteStore(Store):
             self.raw_path(device_id).unlink(missing_ok=True)
         self.save_index()
 
+    def content_hash(self, item_id):
+        if item_id not in self.content_hashes:
+            try:
+                self.content_hashes[item_id] = text_hash(self.path_for(item_id).read_bytes())
+            except OSError:
+                self.content_hashes[item_id] = None
+        return self.content_hashes[item_id]
+
+    def duplicate_key(self, item_id):
+        return self.content_hash(item_id)
+
     def find_match(self, device_id, device_object, unmatched_item_ids):
+        try:
+            content = text_hash(self.device_markdown(device_object).encode("utf-8"))
+        except (ConversionError, ValueError):
+            content = None
+        match = next((item_id for item_id in unmatched_item_ids if content and self.content_hash(item_id) == content), None)
+        if match is not None:
+            return match
         wanted = (posixpath.splitext(self.device_name(device_id, device_object))[0] + MARKDOWN_EXTENSION).lower()
         return next((item_id for item_id in unmatched_item_ids if item_id.lower() == wanted), None)
 

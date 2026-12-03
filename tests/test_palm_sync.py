@@ -201,13 +201,13 @@ def handheld_databases():
     }
 
 
-async def sync_once(palm, partnership, folder):
+async def sync_once(palm, partnership, folder, **arguments):
     link = NetSyncLink(palm)
     await link.accept()
     options = partnership.load_options()
     options.provider = "folder"
     options.provider_settings["folder"] = str(folder)
-    return await synchronize_handheld(DlpClient(link), partnership, 0x0BEE, options)
+    return await synchronize_handheld(DlpClient(link), partnership, 0x0BEE, options, **arguments)
 
 
 def test_palm_sync_copies_handheld_records_and_back(run, tmp_path):
@@ -343,3 +343,34 @@ def test_two_handhelds_sharing_a_user_never_lose_records(run, tmp_path, monkeypa
     assert "Only on the second handheld" in first_memos and len(first_memos) == len(set(first_memos))
     report = run(lambda: sync_once(FakePalm(first, user=first_user), partnership, folder))
     assert not report.slow_sync
+
+    def counts():
+        on_handhelds = [len(database["records"]) for handheld in (first, second) for database in handheld.values()]
+        on_desktop = [len(list((folder / name).glob(pattern))) for name, pattern in
+                      (("Contacts", "*.vcf"), ("Calendar", "*.ics"), ("Tasks", "*.ics"), ("Notes", "**/*.md"))]
+        return on_handhelds, on_desktop
+
+    settled = counts()
+    for _ in range(3):
+        assert run(lambda: sync_once(FakePalm(second, user=second_user), partnership, folder)).slow_sync
+        assert run(lambda: sync_once(FakePalm(first, user=first_user), partnership, folder)).slow_sync
+    assert counts() == settled
+
+
+def test_removing_duplicates_clears_them_from_the_handheld_and_desktop(run, tmp_path):
+    databases = handheld_databases()
+    appointment = databases["DatebookDB"]["records"][0]
+    memo = databases["MemoDB"]["records"][0]
+    databases["DatebookDB"]["records"] += [(0x400100 + index, *appointment[1:]) for index in range(3)]
+    databases["MemoDB"]["records"] += [(0x400200 + index, *memo[1:]) for index in range(3)]
+    partnership = create_palm_partnership("Phil Howard", 0x1234, base=tmp_path / "partnerships")
+    folder = tmp_path / "desktop"
+    user = FakePalm(databases).user
+    assert not run(lambda: sync_once(FakePalm(databases, user=user), partnership, folder)).errors
+    assert len(list((folder / "Calendar").glob("*.ics"))) == 4
+    report = run(lambda: sync_once(FakePalm(databases, user=user), partnership, folder,
+                                   duplicates=lambda found: [item for group in found.groups for item, _ in group.extras],
+                                   find_duplicates=True))
+    assert not report.errors
+    assert len(databases["DatebookDB"]["records"]) == 1 and len(list((folder / "Calendar").glob("*.ics"))) == 1
+    assert len(databases["MemoDB"]["records"]) == 2 and len([note for note in (folder / "Notes").rglob("*.md") if ".trash" not in note.parts]) == 2

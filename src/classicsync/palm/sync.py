@@ -68,7 +68,7 @@ def palm_options(options, providers, by_type):
 
 
 async def synchronize_handheld(client, partnership, pc_id, options=None, progress=None, providers=None, first_sync=None,
-                               conduits=None, log=None, on_conduit=None):
+                               conduits=None, log=None, on_conduit=None, duplicates=None, find_duplicates=False):
     if providers is None or conduits is None:
         sources = discover_plugins()
         providers = providers if providers is not None else providers_from_sources(sources)
@@ -89,7 +89,8 @@ async def synchronize_handheld(client, partnership, pc_id, options=None, progres
             on_conduit(by_type[object_type.key])
         return by_type[object_type.key].source(source_client)
 
-    report = await synchronize(client, partnership, options, progress, providers, first_sync, device=device, source_for=palm_source)
+    report = await synchronize(client, partnership, options, progress, providers, first_sync, duplicates=duplicates,
+                               find_duplicates=find_duplicates, device=device, source_for=palm_source)
     context = ConduitContext(client, partnership, user, partnership.directory, log or (lambda text: None), options.dry_run)
     for conduit in active:
         if isinstance(conduit, FreeformConduit):

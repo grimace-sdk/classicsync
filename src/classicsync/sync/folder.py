@@ -187,6 +187,7 @@ class RecordStore(Store):
         self.os_major = os_major
         self.trash = trash
         self.raw_directory.mkdir(parents=True, exist_ok=True)
+        self.content_keys = {}
 
     def to_text(self, properties, uid):
         raise NotImplementedError
@@ -254,6 +255,28 @@ class RecordStore(Store):
             return properties_hash(self.from_text(self.item_path(item_id).read_text(encoding="utf-8"), []))
         except (OSError, ValueError):
             return None
+
+    def content_key(self, item_id):
+        if item_id not in self.content_keys:
+            self.content_keys[item_id] = self.duplicate_key(item_id)
+        return self.content_keys[item_id]
+
+    def find_match(self, device_id, device_object, unmatched_item_ids):
+        named = re.compile(rf"-{re.escape(device_id)}(-\d+)?$", re.IGNORECASE)
+        match = next((item_id for item_id in unmatched_item_ids if named.search(item_id)), None)
+        if match is not None:
+            return match
+        try:
+            wanted = properties_hash(self.from_text(self.to_text(device_object.properties, device_id), []))
+        except ValueError:
+            return None
+        return next((item_id for item_id in unmatched_item_ids if self.content_key(item_id) == wanted), None)
+
+    def same_content(self, item_id, device_id, device_object):
+        try:
+            return self.item_path(item_id).read_bytes() == self.to_text(device_object.properties, item_id).encode("utf-8")
+        except (OSError, ValueError):
+            return False
 
     def describe_device(self, device_id, device_object):
         return self.title(device_object.properties) or None

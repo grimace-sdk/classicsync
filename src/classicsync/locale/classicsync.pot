@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: classicsync\n"
-"POT-Creation-Date: 2026-12-03 17:46+0000\n"
+"POT-Creation-Date: 2026-12-03 20:48+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -35,7 +35,7 @@ msgstr ""
 msgid "  reading {name}"
 msgstr ""
 
-#: classicsync/cli_palm.py:151
+#: classicsync/cli_palm.py:165
 msgid "  reading {source}"
 msgstr ""
 
@@ -1141,7 +1141,7 @@ msgstr ""
 msgid "Also put a shortcut to each page in Pocket Internet Explorer's Favorites."
 msgstr ""
 
-#: classicsync/sync/providers/notes/provider.py:240
+#: classicsync/sync/providers/notes/provider.py:259
 msgid "Also synchronize Pocket Word (.pwd) files as notes. New Markdown files become Pocket Word files, so without this they stay on this computer."
 msgstr ""
 
@@ -1941,7 +1941,7 @@ msgstr ""
 msgid "Convert Font to Mobile Device Format"
 msgstr ""
 
-#: classicsync/sync/folder.py:329
+#: classicsync/sync/folder.py:352
 msgid "Convert documents"
 msgstr ""
 
@@ -1961,15 +1961,15 @@ msgstr ""
 msgid "Convert to mobile device files of the type:"
 msgstr ""
 
-#: classicsync/sync/folder.py:331
+#: classicsync/sync/folder.py:354
 msgid "Converted documents"
 msgstr ""
 
-#: classicsync/sync/folder.py:338
+#: classicsync/sync/folder.py:361
 msgid "Converted images"
 msgstr ""
 
-#: classicsync/sync/folder.py:334
+#: classicsync/sync/folder.py:357
 msgid "Converted spreadsheets"
 msgstr ""
 
@@ -2315,15 +2315,15 @@ msgstr ""
 msgid "Device folder for the shortcuts; give it a different name from the pages folder."
 msgstr ""
 
-#: classicsync/sync/folder.py:340 classicsync/sync/providers/notes/provider.py:235
+#: classicsync/sync/folder.py:363 classicsync/sync/providers/notes/provider.py:254
 msgid "Device folders"
 msgstr ""
 
-#: classicsync/sync/providers/notes/provider.py:236
+#: classicsync/sync/providers/notes/provider.py:255
 msgid "Device folders holding notes."
 msgstr ""
 
-#: classicsync/sync/folder.py:341
+#: classicsync/sync/folder.py:364
 msgid "Device folders to synchronize."
 msgstr ""
 
@@ -2439,7 +2439,7 @@ msgstr ""
 msgid "E-mail: {value}"
 msgstr ""
 
-#: classicsync/cli_palm.py:334
+#: classicsync/cli_palm.py:350
 msgid "EPUB, PML, HTML, text, RTF, Word or OpenDocument file"
 msgstr ""
 
@@ -2647,7 +2647,7 @@ msgstr ""
 msgid "Finish"
 msgstr ""
 
-#: classicsync/sync/folder.py:324
+#: classicsync/sync/folder.py:347
 msgid "Folder"
 msgstr ""
 
@@ -2655,7 +2655,7 @@ msgstr ""
 msgid "Folder name:"
 msgstr ""
 
-#: classicsync/sync/folder.py:327
+#: classicsync/sync/folder.py:350
 msgid "Folder on this computer"
 msgstr ""
 
@@ -2675,15 +2675,15 @@ msgstr ""
 msgid "For network devices reached through a tunnel: HOST:PORT, or NAME=HOST:PORT for each device. Leave empty to use the device's own address."
 msgstr ""
 
-#: classicsync/sync/folder.py:339
+#: classicsync/sync/folder.py:362
 msgid "Format of the Converted copies of 2bp images."
 msgstr ""
 
-#: classicsync/sync/folder.py:336
+#: classicsync/sync/folder.py:359
 msgid "Format of the Converted copies of Pocket Excel workbooks. CSV holds the first sheet only; edits to it keep the other sheets and formulas whose values did not change."
 msgstr ""
 
-#: classicsync/sync/folder.py:333
+#: classicsync/sync/folder.py:356
 msgid "Format of the Converted copies of Pocket Word documents. Changing it replaces the copies."
 msgstr ""
 
@@ -2835,11 +2835,11 @@ msgstr ""
 msgid "HotSync® Manager Version 4.0.1"
 msgstr ""
 
-#: classicsync/sync/providers/notes/provider.py:238
+#: classicsync/sync/providers/notes/provider.py:257
 msgid "How many levels of subfolders to include below each device folder."
 msgstr ""
 
-#: classicsync/sync/folder.py:343
+#: classicsync/sync/folder.py:366
 msgid "How many levels of subfolders to synchronize below each device folder."
 msgstr ""
 
@@ -2915,7 +2915,7 @@ msgstr ""
 msgid "Include &description bar for right and left panes"
 msgstr ""
 
-#: classicsync/sync/providers/notes/provider.py:239
+#: classicsync/sync/providers/notes/provider.py:258
 msgid "Include Pocket Word files"
 msgstr ""
 
@@ -3019,7 +3019,7 @@ msgstr ""
 msgid "Item"
 msgstr ""
 
-#: classicsync/sync/folder.py:330
+#: classicsync/sync/folder.py:353
 msgid "Keep Word, Excel and image copies of Pocket Word, Pocket Excel and 2bp files in a Converted folder."
 msgstr ""
 
@@ -3087,7 +3087,7 @@ msgstr ""
 msgid "Ma&nually"
 msgstr ""
 
-#: classicsync/sync/providers/notes/provider.py:233
+#: classicsync/sync/providers/notes/provider.py:252
 msgid "Markdown folder"
 msgstr ""
 
@@ -3307,7 +3307,7 @@ msgstr ""
 msgid "No answer to the request to use {name}."
 msgstr ""
 
-#: classicsync/cli_palm.py:179
+#: classicsync/cli_palm.py:193
 msgid "No expansion card in the handheld."
 msgstr ""
 
@@ -3399,7 +3399,7 @@ msgstr ""
 msgid "Notes"
 msgstr ""
 
-#: classicsync/sync/providers/notes/provider.py:230
+#: classicsync/sync/providers/notes/provider.py:249
 msgid "Notes as Markdown"
 msgstr ""
 
@@ -4571,7 +4571,7 @@ msgstr ""
 msgid "Storage free"
 msgstr ""
 
-#: classicsync/sync/folder.py:342 classicsync/sync/providers/notes/provider.py:237
+#: classicsync/sync/folder.py:365 classicsync/sync/providers/notes/provider.py:256
 msgid "Subfolder depth"
 msgstr ""
 
@@ -5343,7 +5343,7 @@ msgstr ""
 msgid "Waiting for CASSIOPEIA"
 msgstr ""
 
-#: classicsync/cli_palm.py:42 classicsync/cli_palm.py:282
+#: classicsync/cli_palm.py:42
 msgid "Waiting for a Palm handheld: press the HotSync button on the cradle."
 msgstr ""
 
@@ -5407,7 +5407,7 @@ msgstr ""
 msgid "When would you like Auto Connect enabled?"
 msgstr ""
 
-#: classicsync/sync/providers/notes/provider.py:234
+#: classicsync/sync/providers/notes/provider.py:253
 msgid "Where the Markdown copies of notes are kept. Empty: a Notes folder in the device's synchronization folder."
 msgstr ""
 
@@ -5415,7 +5415,7 @@ msgstr ""
 msgid "Where the address books are, if not on the same server: https://contacts.icloud.com, https://carddav.fastmail.com. Empty: the server address."
 msgstr ""
 
-#: classicsync/sync/folder.py:328
+#: classicsync/sync/folder.py:351
 msgid "Where the desktop copies are kept. Empty: a folder named after the device in the classicsync data folder."
 msgstr ""
 
@@ -5571,7 +5571,7 @@ msgstr ""
 msgid "artwork directory (default: <data directory>/artwork)"
 msgstr ""
 
-#: classicsync/cli_palm.py:336
+#: classicsync/cli_palm.py:352
 msgid "author (default: from the book)"
 msgstr ""
 
@@ -5583,11 +5583,11 @@ msgstr ""
 msgid "battery"
 msgstr ""
 
-#: classicsync/cli_palm.py:335
+#: classicsync/cli_palm.py:351
 msgid "book title (default: from the book, or its file name)"
 msgstr ""
 
-#: classicsync/cli_palm.py:247
+#: classicsync/cli_palm.py:261
 msgid "browse and copy files on the handheld's expansion card"
 msgstr ""
 
@@ -5639,11 +5639,11 @@ msgstr ""
 msgid "cannot tell the output format from {name!r}; use --to"
 msgstr ""
 
-#: classicsync/cli_palm.py:267
+#: classicsync/cli_palm.py:281
 msgid "card folder to copy into, created if needed (default /)"
 msgstr ""
 
-#: classicsync/cli_palm.py:252
+#: classicsync/cli_palm.py:266
 msgid "card volume number, from 'palm card volumes' (default 1)"
 msgstr ""
 
@@ -5707,7 +5707,7 @@ msgstr ""
 msgid "copied to the card as {path}"
 msgstr ""
 
-#: classicsync/cli_palm.py:262
+#: classicsync/cli_palm.py:276
 msgid "copy a file from the card"
 msgstr ""
 
@@ -5719,15 +5719,15 @@ msgstr ""
 msgid "copy a file to the device"
 msgstr ""
 
-#: classicsync/cli_palm.py:265
+#: classicsync/cli_palm.py:279
 msgid "copy files to the card"
 msgstr ""
 
-#: classicsync/cli_palm.py:296
+#: classicsync/cli_palm.py:310
 msgid "copy the handheld's databases to .pdb and .prc files"
 msgstr ""
 
-#: classicsync/cli_palm.py:303
+#: classicsync/cli_palm.py:317
 msgid "copy to the expansion card, into the folder the handheld uses for that file type (usually /PALM/Launcher)"
 msgstr ""
 
@@ -5759,7 +5759,7 @@ msgstr ""
 msgid "default"
 msgstr ""
 
-#: classicsync/cli_palm.py:269
+#: classicsync/cli_palm.py:283
 msgid "delete a file or empty folder on the card"
 msgstr ""
 
@@ -5799,11 +5799,11 @@ msgstr ""
 msgid "disconnected"
 msgstr ""
 
-#: classicsync/cli_palm.py:325
+#: classicsync/cli_palm.py:341
 msgid "document name (default: the first page's title)"
 msgstr ""
 
-#: classicsync/cli_palm.py:328
+#: classicsync/cli_palm.py:344
 msgid "don't compress, for viewers without SysZLib"
 msgstr ""
 
@@ -5847,15 +5847,15 @@ msgstr ""
 msgid "folder not empty"
 msgstr ""
 
-#: classicsync/cli_palm.py:317 classicsync/cli_sync.py:266
+#: classicsync/cli_palm.py:331 classicsync/cli_sync.py:266
 msgid "folder provider: where to keep the desktop copies"
 msgstr ""
 
-#: classicsync/cli_palm.py:261
+#: classicsync/cli_palm.py:275
 msgid "folder to search (default: the whole card)"
 msgstr ""
 
-#: classicsync/cli_palm.py:326
+#: classicsync/cli_palm.py:342
 msgid "follow links on the same site this many levels deep"
 msgstr ""
 
@@ -5875,11 +5875,11 @@ msgstr ""
 msgid "implicit, converted on next connect"
 msgstr ""
 
-#: classicsync/cli_palm.py:298
+#: classicsync/cli_palm.py:312
 msgid "include databases HotSync would leave out"
 msgstr ""
 
-#: classicsync/cli_palm.py:294
+#: classicsync/cli_palm.py:308
 msgid "include databases in ROM"
 msgstr ""
 
@@ -5887,7 +5887,7 @@ msgstr ""
 msgid "input format"
 msgstr ""
 
-#: classicsync/cli_palm.py:301
+#: classicsync/cli_palm.py:315
 msgid "install .prc, .pdb or .pqa files on the handheld"
 msgstr ""
 
@@ -5903,7 +5903,7 @@ msgstr ""
 msgid "install folder for .load scripts"
 msgstr ""
 
-#: classicsync/cli_palm.py:329 classicsync/cli_palm.py:338
+#: classicsync/cli_palm.py:345 classicsync/cli_palm.py:354
 msgid "install it on the handheld afterwards"
 msgstr ""
 
@@ -5919,7 +5919,7 @@ msgstr ""
 msgid "installed package"
 msgstr ""
 
-#: classicsync/cli_palm.py:163 classicsync/cli_palm.py:286 classicsync/cli_palm.py:102
+#: classicsync/cli_palm.py:177 classicsync/cli_palm.py:300 classicsync/cli_palm.py:102
 msgid "installed {name}"
 msgstr ""
 
@@ -5971,7 +5971,7 @@ msgstr ""
 msgid "list a device folder"
 msgstr ""
 
-#: classicsync/cli_palm.py:258
+#: classicsync/cli_palm.py:272
 msgid "list a folder on the card"
 msgstr ""
 
@@ -5987,7 +5987,7 @@ msgstr ""
 msgid "list sync plugins and the providers they offer"
 msgstr ""
 
-#: classicsync/cli_palm.py:257
+#: classicsync/cli_palm.py:271
 msgid "list the card volumes and their free space"
 msgstr ""
 
@@ -6015,19 +6015,23 @@ msgstr ""
 msgid "look for items stored twice on this computer and remove the extra copies here and on the device"
 msgstr ""
 
+#: classicsync/cli_palm.py:336
+msgid "look for items stored twice on this computer and remove the extra copies here and on the handheld"
+msgstr ""
+
 #: classicsync/sync/providers/macos/provider.py:369
 msgid "macOS Contacts, Calendar and Reminders"
 msgstr ""
 
-#: classicsync/cli_palm.py:333
+#: classicsync/cli_palm.py:349
 msgid "make a Palm Reader (eReader) book from an ebook or document"
 msgstr ""
 
-#: classicsync/cli_palm.py:323
+#: classicsync/cli_palm.py:339
 msgid "make a Plucker document from web pages or text files"
 msgstr ""
 
-#: classicsync/cli_palm.py:268
+#: classicsync/cli_palm.py:282
 msgid "make a folder on the card"
 msgstr ""
 
@@ -6171,7 +6175,7 @@ msgstr ""
 msgid "not installed"
 msgstr ""
 
-#: classicsync/cli_convert.py:22 classicsync/cli_palm.py:275
+#: classicsync/cli_convert.py:22 classicsync/cli_palm.py:289
 msgid "not kept: {warning}"
 msgstr ""
 
@@ -6191,7 +6195,7 @@ msgstr ""
 msgid "only this device"
 msgstr ""
 
-#: classicsync/cli_palm.py:316
+#: classicsync/cli_palm.py:330
 msgid "only this type (repeatable)"
 msgstr ""
 
@@ -6271,7 +6275,7 @@ msgstr ""
 msgid "reinstall a sync plugin from where it came from, upgrading it"
 msgstr ""
 
-#: classicsync/cli_palm.py:318
+#: classicsync/cli_palm.py:332
 msgid "remember --provider, --only and --folder for this handheld"
 msgstr ""
 
@@ -6323,7 +6327,7 @@ msgstr ""
 msgid "saved {path}"
 msgstr ""
 
-#: classicsync/cli_palm.py:259
+#: classicsync/cli_palm.py:273
 msgid "search the card for names containing TEXT, or matching a pattern like *.pdb"
 msgstr ""
 
@@ -6331,7 +6335,7 @@ msgstr ""
 msgid "seconds to wait for a device"
 msgstr ""
 
-#: classicsync/cli_palm.py:293 classicsync/cli_palm.py:299 classicsync/cli_palm.py:306 classicsync/cli_palm.py:310 classicsync/cli_palm.py:321 classicsync/cli_palm.py:330 classicsync/cli_palm.py:339 classicsync/cli_palm.py:253
+#: classicsync/cli_palm.py:307 classicsync/cli_palm.py:313 classicsync/cli_palm.py:320 classicsync/cli_palm.py:324 classicsync/cli_palm.py:337 classicsync/cli_palm.py:346 classicsync/cli_palm.py:355 classicsync/cli_palm.py:267
 msgid "seconds to wait for the handheld"
 msgstr ""
 
@@ -6351,7 +6355,7 @@ msgstr ""
 msgid "set the device clock from this computer on connect"
 msgstr ""
 
-#: classicsync/cli_palm.py:308
+#: classicsync/cli_palm.py:322
 msgid "set the handheld's HotSync user name"
 msgstr ""
 
@@ -6399,15 +6403,15 @@ msgstr ""
 msgid "show the connected device's partnership slots"
 msgstr ""
 
-#: classicsync/cli_palm.py:292
+#: classicsync/cli_palm.py:306
 msgid "show the handheld's OS, HotSync user and databases"
 msgstr ""
 
-#: classicsync/cli_palm.py:313 classicsync/cli_sync.py:262
+#: classicsync/cli_palm.py:327 classicsync/cli_sync.py:262
 msgid "show what would change without changing anything"
 msgstr ""
 
-#: classicsync/cli_palm.py:143 classicsync/cli_sync.py:130
+#: classicsync/cli_palm.py:153 classicsync/cli_sync.py:130
 msgid "skipped {error}"
 msgstr ""
 
@@ -6415,7 +6419,7 @@ msgstr ""
 msgid "skipped {message}"
 msgstr ""
 
-#: classicsync/cli_palm.py:153
+#: classicsync/cli_palm.py:167
 msgid "skipped {source}: {reason}"
 msgstr ""
 
@@ -6435,11 +6439,11 @@ msgstr ""
 msgid "stopped"
 msgstr ""
 
-#: classicsync/cli_palm.py:314 classicsync/cli_sync.py:263
+#: classicsync/cli_palm.py:328 classicsync/cli_sync.py:263
 msgid "sync provider (default: folder, or the saved one)"
 msgstr ""
 
-#: classicsync/cli_palm.py:312
+#: classicsync/cli_palm.py:326
 msgid "synchronize addresses, the date book, to do items and memos"
 msgstr ""
 
@@ -6455,7 +6459,7 @@ msgstr ""
 msgid "talk Casio PC Connect (BE-300) instead of ActiveSync; PORT 'usb' means usb:07cf:2002"
 msgstr ""
 
-#: classicsync/cli_palm.py:290
+#: classicsync/cli_palm.py:304
 msgid "talk to a Palm OS handheld over HotSync"
 msgstr ""
 
@@ -6555,11 +6559,11 @@ msgstr ""
 msgid "waiting for a device on {port}"
 msgstr ""
 
-#: classicsync/cli_palm.py:324
+#: classicsync/cli_palm.py:340
 msgid "web addresses, HTML files or text files; the first is the home page"
 msgstr ""
 
-#: classicsync/cli_palm.py:320
+#: classicsync/cli_palm.py:334
 msgid "what to do when both sides already have items"
 msgstr ""
 
@@ -6567,15 +6571,15 @@ msgstr ""
 msgid "when both sides already have items of a type never synchronized: combine them (default), replace the device's items with this computer's, or skip the type"
 msgstr ""
 
-#: classicsync/cli_palm.py:337
+#: classicsync/cli_palm.py:353
 msgid "where to save the .pdb (default: the book title)"
 msgstr ""
 
-#: classicsync/cli_palm.py:327
+#: classicsync/cli_palm.py:343
 msgid "where to save the .pdb (default: the document name)"
 msgstr ""
 
-#: classicsync/cli_palm.py:305
+#: classicsync/cli_palm.py:319
 msgid "with --card: card volume number (default 1)"
 msgstr ""
 
@@ -6595,7 +6599,7 @@ msgstr ""
 msgid "with this one?"
 msgstr ""
 
-#: classicsync/cli_palm.py:141 classicsync/cli_sync.py:128
+#: classicsync/cli_palm.py:151 classicsync/cli_sync.py:128
 msgid "would {action}"
 msgstr ""
 
@@ -6635,7 +6639,7 @@ msgstr ""
 msgid "{count} delete to device"
 msgstr ""
 
-#: classicsync/cli_sync.py:136
+#: classicsync/cli_palm.py:157 classicsync/cli_sync.py:136
 msgid "{count} duplicate item found; run again with --remove-duplicates to remove it"
 msgid_plural "{count} duplicate items found; run again with --remove-duplicates to remove them"
 msgstr[0] ""
@@ -6651,7 +6655,7 @@ msgid_plural "{count} files"
 msgstr[0] ""
 msgstr[1] ""
 
-#: classicsync/cli_palm.py:203
+#: classicsync/cli_palm.py:217
 msgid "{count} found"
 msgstr ""
 
@@ -6735,11 +6739,11 @@ msgstr ""
 msgid "{device}: partnership {partnership}"
 msgstr ""
 
-#: classicsync/cli_palm.py:144 classicsync/cli_sync.py:131 classicsync/cli_sync.py:68
+#: classicsync/cli_palm.py:154 classicsync/cli_sync.py:131 classicsync/cli_sync.py:68
 msgid "{device}: {summary}"
 msgstr ""
 
-#: classicsync/cli_palm.py:144 classicsync/cli_sync.py:131
+#: classicsync/cli_palm.py:154 classicsync/cli_sync.py:131
 msgid "{device}: {summary} (dry run)"
 msgstr ""
 
@@ -6811,7 +6815,7 @@ msgstr ""
 msgid "{language}: {translations} translations, {derived} without accelerators, {conflicts} conflicts -> {path}"
 msgstr ""
 
-#: classicsync/cli_palm.py:226
+#: classicsync/cli_palm.py:240
 msgid "{local} -> {remote}"
 msgstr ""
 
@@ -6839,11 +6843,11 @@ msgstr ""
 msgid "{name} could not be converted: {error}"
 msgstr ""
 
-#: classicsync/sync/providers/notes/provider.py:187
+#: classicsync/sync/providers/notes/provider.py:188
 msgid "{name} could not be read: {error}"
 msgstr ""
 
-#: classicsync/sync/providers/notes/provider.py:132
+#: classicsync/sync/providers/notes/provider.py:133
 msgid "{name} is an ink note, which is kept as it is on the device; your changes were saved as {copy}"
 msgstr ""
 
@@ -6895,7 +6899,7 @@ msgstr ""
 msgid "{name}: the package header lists {expected} files but the package holds {found}; CoInstall would not install them all"
 msgstr ""
 
-#: classicsync/cli_palm.py:280
+#: classicsync/cli_palm.py:294
 msgid "{name}: {chapters} chapters written to {output}"
 msgstr ""
 
@@ -6907,7 +6911,7 @@ msgstr ""
 msgid "{name}: {free:,} K free of {total:,} K ({filesystem})"
 msgstr ""
 
-#: classicsync/cli_palm.py:157
+#: classicsync/cli_palm.py:171
 msgid "{name}: {pages} pages written to {output}"
 msgstr ""
 
@@ -6971,7 +6975,7 @@ msgstr ""
 msgid "{provider} settings for {device}"
 msgstr ""
 
-#: classicsync/cli_palm.py:216
+#: classicsync/cli_palm.py:230
 msgid "{remote} -> {local} ({size:,} bytes)"
 msgstr ""
 

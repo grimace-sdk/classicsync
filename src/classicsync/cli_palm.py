@@ -4,7 +4,7 @@ from pathlib import Path
 
 from .cli_sync import print_progress
 from .gui.settings import Settings
-from .i18n import _
+from .i18n import _, ngettext
 from .palm import palm_usb_session
 from .palm.backup import backup_handheld
 from .palm.card import (
@@ -133,8 +133,18 @@ async def command_palm_sync(arguments):
         if arguments.save:
             partnership.save_options(options)
         options.dry_run = arguments.dry_run
+        found = []
+
+        def duplicates(groups):
+            extras = [item_id for group in groups.groups for item_id, _description in group.extras]
+            if arguments.remove_duplicates:
+                return extras
+            found.extend(extras)
+            return []
+
         report = await synchronize_handheld(client, partnership, pc_identifier(), options, print_progress,
-                                            first_sync=lambda question: arguments.first_sync, log=print)
+                                            first_sync=lambda question: arguments.first_sync, log=print, duplicates=duplicates,
+                                            find_duplicates=arguments.remove_duplicates)
         await client.end_of_sync()
     for action in report.actions:
         if action.action != "match" or arguments.verbose:
@@ -143,6 +153,10 @@ async def command_palm_sync(arguments):
         print(_("skipped {error}").format(error=error))
     summary = _("{device}: {summary} (dry run)") if report.dry_run else _("{device}: {summary}")
     print(summary.format(device=report.device, summary=report.summary()))
+    if found:
+        print(ngettext("{count} duplicate item found; run again with --remove-duplicates to remove it",
+                       "{count} duplicate items found; run again with --remove-duplicates to remove them", len(found)).format(
+            count=len(found)))
 
 
 async def command_palm_plucker(arguments):
@@ -318,6 +332,8 @@ def add_commands(subparsers):
     sync.add_argument("--save", action="store_true", help=_("remember --provider, --only and --folder for this handheld"))
     sync.add_argument("--first-sync", choices=FIRST_SYNC_CHOICES, default=FIRST_SYNC_COMBINE,
                       help=_("what to do when both sides already have items"))
+    sync.add_argument("--remove-duplicates", action="store_true",
+                      help=_("look for items stored twice on this computer and remove the extra copies here and on the handheld"))
     sync.add_argument("--wait", type=float, default=DEFAULT_WAIT, help=_("seconds to wait for the handheld"))
     sync.set_defaults(handler=command_palm_sync)
     plucker = palm_commands.add_parser("plucker", help=_("make a Plucker document from web pages or text files"))
