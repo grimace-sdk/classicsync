@@ -36,10 +36,16 @@ MATCH = "match"
 
 RESOLVED_DIRECTIONS = {"device": TO_DESKTOP, "desktop": TO_DEVICE}
 COUNT_LABELS = {
-    "add to desktop": N_("{count} add to desktop"), "add to device": N_("{count} add to device"),
-    "update to desktop": N_("{count} update to desktop"), "update to device": N_("{count} update to device"),
-    "delete to desktop": N_("{count} delete to desktop"), "delete to device": N_("{count} delete to device"),
-    "conflict": N_("{count} conflict"), "conflict kept both": N_("{count} conflict kept both"),
+    "add to desktop": N_("{count} copied to the desktop"), "add to device": N_("{count} copied to the device"),
+    "update to desktop": N_("{count} updated on the desktop"), "update to device": N_("{count} updated on the device"),
+    "delete to desktop": N_("{count} deleted from the desktop"), "delete to device": N_("{count} deleted from the device"),
+    "conflict": N_("{count} in conflict"), "conflict kept both": N_("{count} in conflict, both copies kept"),
+}
+ACTION_PHRASES = {
+    "add to desktop": N_("copy to the desktop"), "add to device": N_("copy to the device"),
+    "update to desktop": N_("update on the desktop"), "update to device": N_("update on the device"),
+    "delete to desktop": N_("delete from the desktop"), "delete to device": N_("delete from the device"),
+    "conflict": N_("conflict"), "match": N_("already the same"),
 }
 
 
@@ -77,9 +83,8 @@ class SyncAction:
         return f"{self.action} {self.direction}".strip()
 
     def __str__(self):
-        text = f"{self.object_type}: {self.action}"
-        if self.direction:
-            text += f" {self.direction}"
+        key = f"{self.action} {self.direction}".strip()
+        text = f"{self.object_type}: {_(ACTION_PHRASES[key]) if key in ACTION_PHRASES else key}"
         if self.resolution:
             text += f" ({self.resolution})"
         text += f": {self.description}"
