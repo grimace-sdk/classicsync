@@ -1,8 +1,12 @@
+import sys
+
 from .cli_sync import print_progress
 from .gui.settings import Settings
 from .i18n import _
 from .palm import palm_usb_session
 from .palm.backup import backup_handheld
+from .palm.ereader import build_ereader
+from .formats.ereader import build_ebook
 from .formats.pdb import write_pdb
 from .formats.plucker import COMPRESSION_DOC, COMPRESSION_ZLIB
 from .palm.install import InstallError, install_files, load_installables
@@ -142,6 +146,23 @@ async def command_palm_plucker(arguments):
         print(_("installed {name}").format(name=document.name))
 
 
+async def command_palm_ereader(arguments):
+    book, warnings = build_ereader(arguments.source, arguments.title, arguments.author)
+    for warning in warnings:
+        print("  " + _("not kept: {warning}").format(warning=warning), file=sys.stderr)
+    document = build_ebook(book)
+    output = arguments.output or f"{document.name}.pdb"
+    with open(output, "wb") as file:
+        file.write(write_pdb(document))
+    print(_("{name}: {chapters} chapters written to {output}").format(name=document.name, chapters=len(book.chapters), output=output))
+    if arguments.install:
+        print(_("Waiting for a Palm handheld: press the HotSync button on the cradle."))
+        async with palm_usb_session(arguments.wait) as client:
+            await install_files(client, [(output, document)])
+            await client.end_of_sync()
+        print(_("installed {name}").format(name=document.name))
+
+
 def add_commands(subparsers):
     palm = subparsers.add_parser("palm", help=_("talk to a Palm OS handheld over HotSync"))
     palm_commands = palm.add_subparsers(dest="palm_command", required=True)
@@ -182,3 +203,11 @@ def add_commands(subparsers):
     plucker.add_argument("--install", action="store_true", help=_("install it on the handheld afterwards"))
     plucker.add_argument("--wait", type=float, default=DEFAULT_WAIT, help=_("seconds to wait for the handheld"))
     plucker.set_defaults(handler=command_palm_plucker)
+    ereader = palm_commands.add_parser("ereader", help=_("make a Palm Reader (eReader) book from an ebook or document"))
+    ereader.add_argument("source", help=_("EPUB, PML, HTML, text, RTF, Word or OpenDocument file"))
+    ereader.add_argument("--title", help=_("book title (default: from the book, or its file name)"))
+    ereader.add_argument("--author", help=_("author (default: from the book)"))
+    ereader.add_argument("-o", "--output", help=_("where to save the .pdb (default: the book title)"))
+    ereader.add_argument("--install", action="store_true", help=_("install it on the handheld afterwards"))
+    ereader.add_argument("--wait", type=float, default=DEFAULT_WAIT, help=_("seconds to wait for the handheld"))
+    ereader.set_defaults(handler=command_palm_ereader)

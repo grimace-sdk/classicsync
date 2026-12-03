@@ -48,6 +48,7 @@ class Paragraph:
     list_kind: str = ""
     heading_level: int = 0
     page_break_before: bool = False
+    chapters: list = field(default_factory=list)
 
     def text(self):
         return "".join(run.text for run in self.runs if run.picture is None)
@@ -65,6 +66,7 @@ class Document:
     default_font: str = DEFAULT_FONT
     default_size_half_points: int = DEFAULT_SIZE_HALF_POINTS
     title: str = ""
+    author: str = ""
 
     def fonts(self):
         names = [self.default_font]

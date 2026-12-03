@@ -13,6 +13,7 @@ TWO_BIT_PALETTE = [(0, 0, 0), (0x80, 0x80, 0x80), (0xC0, 0xC0, 0xC0), (0xFF, 0xF
 EXACT_GRAY_LEVELS = {(0, 0, 0): 0, (0x55, 0x55, 0x55): 1, (0x80, 0x80, 0x80): 1, (0xAA, 0xAA, 0xAA): 2,
                      (0xFF, 0xFF, 0xFF): 3}
 PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
+JPEG_SIGNATURE = b"\xff\xd8\xff"
 ADAM7_PASSES = [(0, 0, 8, 8), (4, 0, 8, 8), (0, 4, 4, 8), (2, 0, 4, 4), (0, 2, 2, 4), (1, 0, 2, 2), (0, 1, 1, 2)]
 
 
@@ -336,4 +337,6 @@ def reduce_to_two_bit(bitmap):
 def read_image(data):
     if data.startswith(PNG_SIGNATURE):
         return read_png(data)
+    if data.startswith(JPEG_SIGNATURE):
+        raise ConversionError("JPEG pictures are not supported")
     return read_bmp(data)

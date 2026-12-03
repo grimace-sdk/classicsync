@@ -130,9 +130,11 @@ def parse_style(value):
 
 
 class DocumentBuilder(HTMLParser):
-    def __init__(self, report):
+    def __init__(self, report, load_image=None):
         super().__init__(convert_charrefs=True)
         self.report = report
+        self.load_image = load_image
+        self.anchors = {}
         self.document = Document()
         self.format_stack = [(None, CharacterFormat())]
         self.paragraph = Paragraph()
@@ -196,6 +198,9 @@ class DocumentBuilder(HTMLParser):
                 self.paragraph.heading_level = int(tag[1:])
             if tag == "pre":
                 self.preformatted += 1
+        for name in (attributes.get("id"), attributes.get("name")):
+            if name:
+                self.anchors.setdefault(name, len(self.document.paragraphs))
         character = self.current_format()
         styles = parse_style(attributes.get("style"))
         if tag in ("b", "strong") or tag[0] == "h" and tag[1:].isdigit() or tag == "th":
@@ -291,11 +296,12 @@ class DocumentBuilder(HTMLParser):
     def image(self, attributes):
         source = attributes.get("src", "")
         match = re.match(r"data:image/[\w.+-]+;base64,(.*)$", source, re.DOTALL)
-        if not match:
+        data = self.load_image(source) if not match and self.load_image else None
+        if not match and data is None:
             self.report.lost("linked images (only embedded data: images are kept)")
             return
         try:
-            bitmap = read_image(base64.b64decode(match.group(1)))
+            bitmap = read_image(base64.b64decode(match.group(1)) if match else data)
         except (ConversionError, ValueError) as error:
             self.report.lost(f"an image that could not be decoded ({error})")
             return
