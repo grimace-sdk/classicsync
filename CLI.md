@@ -141,6 +141,8 @@ classicsync backup-info Backup.stg --files
 classicsync palm info
 classicsync palm install PalmReaderEN.prc TheWizardOfOz.pdb
 classicsync palm install --card TheWizardOfOz.pdb     # into the card folder the handheld uses for .pdb, usually /PALM/Launcher
+classicsync palm ereader Book.epub --install          # Palm Reader book from EPUB, PML, HTML, text, RTF, Word or OpenDocument
+classicsync palm plucker https://example.com --depth 1  # Plucker document from web pages or files
 classicsync palm card volumes
 classicsync palm card ls /PALM/Launcher
 classicsync palm card find "*.pdb"                    # or a name fragment; searches the whole card, or give a folder

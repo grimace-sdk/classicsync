@@ -279,7 +279,7 @@ async def command_palm_ereader(arguments):
         file.write(write_pdb(document))
     print(_("{name}: {chapters} chapters written to {output}").format(name=document.name, chapters=len(book.chapters), output=output))
     if arguments.install:
-        print(_("Waiting for a Palm handheld: press the HotSync button on the cradle."))
+        waiting()
         async with palm_usb_session(arguments.wait) as client:
             await install_files(client, [(output, document)])
             await client.end_of_sync()
