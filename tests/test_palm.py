@@ -182,6 +182,15 @@ def database_entry(name, kind, creator, attributes, index):
 LARGE_RESOURCE = bytes(range(256)) * 280
 
 
+def t3_resource_reply(payload):
+    offset, most = struct.unpack(">HH", payload[8:12])
+    if most == 0xFFFF:
+        return bytes.fromhex("a3000000")
+    piece = LARGE_RESOURCE[offset:offset + most]
+    body = struct.pack(">4sHHH", b"J9cl", 1, 0, len(LARGE_RESOURCE) & 0xFFFF) + piece
+    return bytes.fromhex("a3010000") + struct.pack(">BBH", 0xA0, 0, len(body)) + body
+
+
 def test_backup_reads_each_database(run, tmp_path):
     memo = [(0x111111, 0x40, 1, b"First memo\0"), (0x111112, 0x10, 0, b"Private\0")]
     entries = (database_entry("MemoDB", "DATA", "memo", 0x0008, 0) + database_entry("Saved Preferences", "sprf", "psys", 0x0001, 1)
@@ -204,7 +213,7 @@ def test_backup_reads_each_database(run, tmp_path):
 
     def read_resource(payload):
         if payload[4] == 3:
-            return bytes.fromhex("a3000000")
+            return t3_resource_reply(payload)
         body = struct.pack(">4sHHH", b"code", 0, 0, 2) + b"\x4e\x75"
         return bytes.fromhex("a3010000") + bytes([0x20, len(body)]) + body
 
@@ -213,16 +222,10 @@ def test_backup_reads_each_database(run, tmp_path):
         body = struct.pack(">IHxxIBB", 0x111113, len(memo), len(LARGE_RESOURCE), 0x40, 2) + LARGE_RESOURCE
         return bytes.fromhex("e0010000") + struct.pack(">BBI", 0x60, 0, len(body)) + body
 
-    def read_large_resource(payload):
-        assert payload[:4] == bytes.fromhex("6401200c") and payload[4:] == struct.pack(">BBHII", 3, 0, 0, 0, 0xFFFFFFFF)
-        body = struct.pack(">4sHHI", b"J9cl", 1, 0, len(LARGE_RESOURCE)) + LARGE_RESOURCE
-        return bytes.fromhex("e4010000") + struct.pack(">BBI", 0x60, 0, len(body)) + body
-
     handheld = FakeHandheld(m500_replies())
     handheld.replies.update({
         0x16: database_list_reply(entries, 4, 3, False),
         0x60: read_large_record,
-        0x64: read_large_resource,
         0x17: open_database,
         0x2B: record_count,
         0x1B: bytes.fromhex("9b0100002004") + b"\0\x02AB",
@@ -365,3 +368,21 @@ def test_idle_tungsten_t5_is_not_offering_hotsync():
     assert connection_endpoints(device) is None
     replies[4] = bytes.fromhex("01010000636e7973006700000000000001010000")
     assert connection_endpoints(device) == (0x86, 0x07)
+
+
+def test_resources_beyond_piecewise_reads_use_the_large_read(run):
+    handheld = FakeHandheld(m500_replies())
+
+    def read_large_resource(payload):
+        assert payload[:4] == bytes.fromhex("6401200c") and payload[4:] == struct.pack(">BBHII", 3, 0, 0, 0, 0xFFFFFFFF)
+        body = struct.pack(">4sHHI", b"J9cl", 1, 0, len(LARGE_RESOURCE)) + LARGE_RESOURCE
+        return bytes.fromhex("e4010000") + struct.pack(">BBI", 0x60, 0, len(body)) + body
+
+    handheld.replies.update({0x23: bytes.fromhex("a3000000"), 0x64: read_large_resource})
+
+    async def scenario():
+        link = NetSyncLink(handheld)
+        await link.accept()
+        return await DlpClient(link).read_resource_by_index(3, 0)
+
+    assert run(scenario) == ("J9cl", 1, LARGE_RESOURCE)

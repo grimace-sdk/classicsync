@@ -42,6 +42,9 @@ OPEN_SECRET = 0x10
 CLOSE_UPDATE_BACKUP_DATE = 0x80
 READ_ALL = 0xFFFF
 READ_ALL_LARGE = 0xFFFFFFFF
+READ_PIECE = 0xFFF0
+LAST_OFFSET = 0xFFFF
+SIZE_FIELD_MASK = 0xFFFF
 RECORD_HEADER = struct.Struct(">IHHBB")
 RESOURCE_HEADER = struct.Struct(">4sHHH")
 LARGE_RESOURCE_HEADER = struct.Struct(">4sHHI")
@@ -503,9 +506,30 @@ class DlpClient:
         try:
             data = arguments[FIRST_ARGUMENT]
         except DlpError:
-            return await self.read_large_resource_by_index(handle, index)
+            try:
+                return await self.read_resource_in_pieces(handle, index)
+            except DlpError:
+                return await self.read_large_resource_by_index(handle, index)
         kind, resource_id, _index, size = RESOURCE_HEADER.unpack_from(data)
         return kind.decode("latin-1"), resource_id, data[RESOURCE_HEADER.size:RESOURCE_HEADER.size + size]
+
+    async def read_resource_in_pieces(self, handle, index):
+        pieces = []
+        offset = 0
+        while True:
+            request = struct.pack(">BBHHH", handle, 0, index, offset, READ_PIECE)
+            data = (await self.call(DlpCommand.READ_RESOURCE, request))[FIRST_ARGUMENT]
+            kind, resource_id, _index, size_field = RESOURCE_HEADER.unpack_from(data)
+            piece = data[RESOURCE_HEADER.size:]
+            pieces.append(piece)
+            offset += len(piece)
+            if len(piece) < READ_PIECE:
+                break
+            if offset > LAST_OFFSET:
+                raise DlpError(DlpCommand.READ_RESOURCE, DlpStatus.LIMIT_EXCEEDED)
+        if offset & SIZE_FIELD_MASK != size_field:
+            raise DlpError(DlpCommand.READ_RESOURCE, DlpStatus.ARGUMENT_SIZE)
+        return kind.decode("latin-1"), resource_id, b"".join(pieces)
 
     async def read_large_resource_by_index(self, handle, index):
         request = struct.pack(">BBHII", handle, 0, index, 0, READ_ALL_LARGE)
