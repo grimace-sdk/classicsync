@@ -192,10 +192,12 @@ def test_backup_reads_each_database(run, tmp_path):
         return bytes.fromhex("970100002001") + bytes([{"MemoDB": 1, "Giraffe": 2, "J9 MIDP Bundle": 3}[name]])
 
     def record_count(payload):
-        return bytes.fromhex("ab0100002002") + struct.pack(">H", {1: len(memo), 2: 1, 3: 1}[payload[4]])
+        return bytes.fromhex("ab0100002002") + struct.pack(">H", {1: len(memo) + 1, 2: 1, 3: 1}[payload[4]])
 
     def read_record(payload):
         index = struct.unpack(">H", payload[6:8])[0]
+        if index == len(memo):
+            return bytes.fromhex("a0000000")
         record_id, attributes, category, data = memo[index]
         body = struct.pack(">IHHBB", record_id, index, len(data), attributes, category) + data
         return bytes.fromhex("a0010000") + bytes([0x20, len(body)]) + body
@@ -206,6 +208,11 @@ def test_backup_reads_each_database(run, tmp_path):
         body = struct.pack(">4sHHH", b"code", 0, 0, 2) + b"\x4e\x75"
         return bytes.fromhex("a3010000") + bytes([0x20, len(body)]) + body
 
+    def read_large_record(payload):
+        assert payload[:4] == bytes.fromhex("6001210c") and payload[4:] == struct.pack(">BBHII", 1, 0, len(memo), 0, 0xFFFFFFFF)
+        body = struct.pack(">IHxxIBB", 0x111113, len(memo), len(LARGE_RESOURCE), 0x40, 2) + LARGE_RESOURCE
+        return bytes.fromhex("e0010000") + struct.pack(">BBI", 0x60, 0, len(body)) + body
+
     def read_large_resource(payload):
         assert payload[:4] == bytes.fromhex("6401200c") and payload[4:] == struct.pack(">BBHII", 3, 0, 0, 0, 0xFFFFFFFF)
         body = struct.pack(">4sHHI", b"J9cl", 1, 0, len(LARGE_RESOURCE)) + LARGE_RESOURCE
@@ -214,6 +221,7 @@ def test_backup_reads_each_database(run, tmp_path):
     handheld = FakeHandheld(m500_replies())
     handheld.replies.update({
         0x16: database_list_reply(entries, 4, 3, False),
+        0x60: read_large_record,
         0x64: read_large_resource,
         0x17: open_database,
         0x2B: record_count,
@@ -230,13 +238,13 @@ def test_backup_reads_each_database(run, tmp_path):
         return await backup_handheld(DlpClient(link), tmp_path)
 
     result = run(scenario)
-    assert result.written == [("MemoDB.PDB", 2), ("J9_MIDP_Bundle.PRC", 1), ("Giraffe.PRC", 1)]
+    assert result.written == [("MemoDB.PDB", 3), ("J9_MIDP_Bundle.PRC", 1), ("Giraffe.PRC", 1)]
     assert result.skipped == ["Saved Preferences"] and not result.failed
     assert read_pdb((tmp_path / "J9_MIDP_Bundle.PRC").read_bytes()).resources == [PdbResource("J9cl", 1, LARGE_RESOURCE)]
     memo_file = read_pdb((tmp_path / "MemoDB.PDB").read_bytes())
     assert memo_file.app_info == b"AB" and memo_file.sort_info == b""
     assert [(record.unique_id, record.attributes, record.data) for record in memo_file.records] == [
-        (0x111111, 0x41, b"First memo\0"), (0x111112, 0x10, b"Private\0")]
+        (0x111111, 0x41, b"First memo\0"), (0x111112, 0x10, b"Private\0"), (0x111113, 0x42, LARGE_RESOURCE)]
     assert read_pdb((tmp_path / "Giraffe.PRC").read_bytes()).resources == [PdbResource("code", 0, b"\x4e\x75")]
 
 

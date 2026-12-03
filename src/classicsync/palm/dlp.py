@@ -45,6 +45,7 @@ READ_ALL_LARGE = 0xFFFFFFFF
 RECORD_HEADER = struct.Struct(">IHHBB")
 RESOURCE_HEADER = struct.Struct(">4sHHH")
 LARGE_RESOURCE_HEADER = struct.Struct(">4sHHI")
+LARGE_RECORD_HEADER = struct.Struct(">IHxxIBB")
 USER_MODIFY_ALL = 0xFF
 WRITE_RECORD_FLAGS = 0x80
 DB_ATTRIBUTE_OPEN_MASK = 0x8000
@@ -118,6 +119,7 @@ class DlpCommand(IntEnum):
     VFS_VOLUME_GET_LABEL = 0x57
     VFS_VOLUME_SIZE = 0x59
     VFS_FILE_SIZE = 0x5C
+    READ_LARGE_RECORD = 0x60
     READ_LARGE_RESOURCE = 0x64
 
 
@@ -483,9 +485,18 @@ class DlpClient:
 
     async def read_record_by_index(self, handle, index):
         arguments = await self.call(DlpCommand.READ_RECORD, struct.pack(">BBHHH", handle, 0, index, 0, READ_ALL), first=1)
-        data = arguments[FIRST_ARGUMENT]
+        try:
+            data = arguments[FIRST_ARGUMENT]
+        except DlpError:
+            return await self.read_large_record_by_index(handle, index)
         record_id, _index, size, attributes, category = RECORD_HEADER.unpack_from(data)
         return record_id, attributes, category, data[RECORD_HEADER.size:RECORD_HEADER.size + size]
+
+    async def read_large_record_by_index(self, handle, index):
+        request = struct.pack(">BBHII", handle, 0, index, 0, READ_ALL_LARGE)
+        data = (await self.call(DlpCommand.READ_LARGE_RECORD, request, first=1))[FIRST_ARGUMENT]
+        record_id, _index, size, attributes, category = LARGE_RECORD_HEADER.unpack_from(data)
+        return record_id, attributes, category, data[LARGE_RECORD_HEADER.size:LARGE_RECORD_HEADER.size + size]
 
     async def read_resource_by_index(self, handle, index):
         arguments = await self.call(DlpCommand.READ_RESOURCE, struct.pack(">BBHHH", handle, 0, index, 0, READ_ALL))
