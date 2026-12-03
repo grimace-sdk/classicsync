@@ -1,9 +1,13 @@
+import struct
+
 from test_palm_sync import FakePalm, handheld_databases
 
+from classicsync.formats.pdb import PalmDatabase, PdbResource, write_pdb
 from classicsync.gui.palm.hotsync_log import KEPT_SESSIONS, append_session, read_log
 from classicsync.gui.palm.service import EVENT_FINISHED, EVENT_STATUS, EVENT_USER, PalmService
 from classicsync.gui.settings import Settings
-from classicsync.palm.sync import palm_partnerships
+from classicsync.palm.dlp import END_OF_SYNC_NORMAL, END_OF_SYNC_OTHER
+from classicsync.palm.sync import create_palm_partnership, palm_partnerships
 
 
 def service_for(palm, events):
@@ -72,3 +76,58 @@ def test_a_failure_before_the_user_is_known_is_reported(run, tmp_path, monkeypat
     run(lambda: service._hotsync(None))
     succeeded, message, logged = events[-1][1]
     assert not succeeded and message and not logged
+
+
+class RecordingPalm(FakePalm):
+    def __init__(self, databases, failing_command=None):
+        super().__init__(databases)
+        self.failing_command = failing_command
+        self.ended = []
+        self.created = {}
+
+    def answer(self, payload):
+        command = payload[0]
+        if command == 0x2F:
+            self.ended.append(struct.unpack_from(">H", self.arguments(payload)[0])[0])
+        if command == 0x1A:
+            return self.reply(command, status=0x0F)
+        if command == 0x18:
+            name = self.arguments(payload)[0][14:-1].decode()
+            self.created[name] = []
+            self.handles[len(self.handles) + 1] = name
+            return self.reply(command, bytes([len(self.handles)]))
+        if command == 0x24:
+            arguments = self.arguments(payload)
+            self.created[self.handles[arguments[0][0]]].append(arguments[0][10:])
+            return self.reply(command)
+        if command == self.failing_command:
+            return self.reply(command, status=0x01)
+        return super().answer(payload)
+
+
+def test_files_built_into_the_handheld_install_alongside_the_rom_copy(run, tmp_path, monkeypatch):
+    monkeypatch.setenv("CLASSICSYNC_HOME", str(tmp_path))
+    partnership = create_palm_partnership("Phil Howard", 0x1234)
+    install = partnership.directory / "Install"
+    install.mkdir()
+    rom_library = PalmDatabase("StatusBarLib", "libr", "SBar", 0x0001, 1, resources=[PdbResource("code", 0, b"\0")])
+    (install / "StatusBarLib.prc").write_bytes(write_pdb(rom_library))
+    (install / ".DS_Store").write_bytes(b"\0")
+    events = []
+    palm = RecordingPalm(handheld_databases())
+    run(lambda: service_for(palm, events)._hotsync(None))
+    succeeded, _summary, _problems = events[-1][1]
+    log = read_log(partnership)
+    assert succeeded and palm.ended == [END_OF_SYNC_NORMAL]
+    assert palm.created == {"StatusBarLib": [b"\0"]}
+    assert "Installed file: StatusBarLib.prc" in log and ".DS_Store" not in log and "OK Backup" in log
+    assert not (install / "StatusBarLib.prc").exists()
+
+
+def test_an_error_mid_hotsync_still_ends_the_sync_on_the_handheld(run, tmp_path, monkeypatch):
+    monkeypatch.setenv("CLASSICSYNC_HOME", str(tmp_path))
+    events = []
+    palm = RecordingPalm(handheld_databases(), failing_command=0x11)
+    run(lambda: service_for(palm, events)._hotsync(None))
+    succeeded, message, _logged = events[-1][1]
+    assert not succeeded and "write_user_info" in message and palm.ended == [END_OF_SYNC_OTHER]

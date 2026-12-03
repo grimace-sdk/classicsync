@@ -7,7 +7,7 @@ from ...i18n import _
 from ...link.usb import usb_available
 from ...palm import DlpClient, NetSyncLink, PalmUsbTransport
 from ...palm.conduits import BackupConduit
-from ...palm.dlp import END_OF_SYNC_CANCELLED
+from ...palm.dlp import END_OF_SYNC_CANCELLED, END_OF_SYNC_OTHER, DlpError
 from ...palm.install import InstallError, install_files, load_installables
 from ...palm.sync import create_palm_partnership, find_palm_partnership, synchronize_handheld
 from ...palm.usb import attached_palm
@@ -17,6 +17,7 @@ from .hotsync_log import append_session, conduit_line, stamp
 log = logging.getLogger("classicsync.gui.palm")
 
 POLL_SECONDS = 0.5
+END_OF_SYNC_SECONDS = 5
 INSTALL_FOLDER = "Install"
 
 EVENT_STARTED = "started"
@@ -138,7 +139,7 @@ class PalmService:
 
     async def _install_queue(self, client, partnership):
         folder = Path(partnership.directory) / INSTALL_FOLDER
-        files = sorted(path for path in folder.iterdir() if path.is_file()) if folder.is_dir() else []
+        files = sorted(path for path in folder.iterdir() if path.is_file() and not path.name.startswith(".")) if folder.is_dir() else []
         if not files:
             return []
         self.emit(EVENT_STATUS, _("Installing handheld applications"))
@@ -146,7 +147,7 @@ class PalmService:
         for path in files:
             try:
                 result = await install_files(client, load_installables([path]))
-            except InstallError as error:
+            except (InstallError, DlpError) as error:
                 lines.append(_("Install failed: {name} ({error})").format(name=path.name, error=error))
                 continue
             path.unlink()
@@ -200,6 +201,7 @@ class PalmService:
             await self._end_quietly(client, END_OF_SYNC_CANCELLED)
             self.emit(EVENT_FINISHED, (False, "", False))
         except Exception as error:
+            await self._end_quietly(client, END_OF_SYNC_OTHER)
             lines.append(_("HotSync Error: {error}").format(error=error))
             self.emit(EVENT_FINISHED, (False, str(error), partnership is not None))
         finally:
@@ -224,6 +226,6 @@ class PalmService:
         if client is None:
             return
         try:
-            await client.end_of_sync(status)
+            await asyncio.wait_for(client.end_of_sync(status), END_OF_SYNC_SECONDS)
         except Exception:
             pass

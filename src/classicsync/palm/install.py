@@ -2,7 +2,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from ..formats.pdb import PdbError, read_pdb
-from .dlp import DB_ATTRIBUTE_BACKUP
+from .dlp import DB_ATTRIBUTE_BACKUP, DlpError, DlpStatus
 
 NAME_LIMIT = 31
 DB_ATTRIBUTE_RESET_AFTER_INSTALL = 0x0020
@@ -39,7 +39,12 @@ def load_installable(path):
 
 
 async def install_database(client, database):
-    replaced = await client.delete_database(database.name)
+    try:
+        replaced = await client.delete_database(database.name)
+    except DlpError as error:
+        if error.status != DlpStatus.READ_ONLY:
+            raise
+        replaced = False
     attributes = database.attributes
     if database.creator != database.creator.lower():
         attributes |= DB_ATTRIBUTE_BACKUP
