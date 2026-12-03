@@ -2,12 +2,13 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from ..formats.pdb import PalmDatabase, PdbError, PdbRecord, PdbResource, palm_seconds, read_pdb, write_pdb
-from .dlp import DB_ATTRIBUTE_BACKUP, DB_ATTRIBUTE_READ_ONLY, DlpError, DlpStatus
+from .dlp import DB_ATTRIBUTE_BACKUP, DB_ATTRIBUTE_READ_ONLY, LAST_OFFSET, READ_PIECE, DlpCommand, DlpError, DlpStatus
 
 UNSAFE_CHARACTERS = ' *+,./:;<=>?[]|\\^"'
 ALWAYS_BACKED_UP = {"AddressDB", "DatebookDB", "ExpenseDB", "MailDB", "MemoDB", "ToDoDB"}
 RECORD_FLAGS_MASK = 0xF0
 CATEGORY_MASK = 0x0F
+LARGEST_PIECEWISE_READ = LAST_OFFSET + READ_PIECE
 
 
 @dataclass
@@ -58,6 +59,9 @@ async def read_resources(client, handle, count):
     index = unread[0][0]
     sizes = await client.read_open_database_sizes(handle)
     size = sizes.data_bytes - sum(len(resource.data) for resource in resources)
+    if size > LARGEST_PIECEWISE_READ:
+        raise DlpError(DlpCommand.READ_RESOURCE, DlpStatus.LIMIT_EXCEEDED,
+                       f"resource {index} ({size:,} bytes, more than this handheld can send)")
     kind, resource_id, data = await client.read_resource_by_index(handle, index, size)
     resources.insert(index, PdbResource(kind, resource_id, data))
     return resources

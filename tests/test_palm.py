@@ -401,3 +401,20 @@ def test_resources_beyond_piecewise_reads_use_the_large_read(run):
         return await DlpClient(link).read_resource_by_index(3, 0)
 
     assert run(scenario) == ("J9cl", 1, LARGE_RESOURCE)
+
+
+def test_resources_too_large_for_the_handheld_are_reported_with_their_size(run):
+    from classicsync.palm.backup import read_resources
+    from classicsync.palm.dlp import DatabaseSizes
+
+    class T3Client:
+        async def read_resource_by_index(self, handle, index, size=None):
+            if index == 0:
+                raise DlpError(DlpCommand.READ_RESOURCE, DlpStatus.LIMIT_EXCEEDED)
+            return "tver", index, b"12345"
+
+        async def read_open_database_sizes(self, handle):
+            return DatabaseSizes(3, 727822, 727666, 0, 0, 0)
+
+    with pytest.raises(DlpError, match=r"read_resource resource 0 \(727,656 bytes, more than this handheld can send\): limit exceeded"):
+        run(lambda: read_resources(T3Client(), 1, 3))
