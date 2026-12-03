@@ -203,6 +203,15 @@ def encode_request(command, arguments, first=0, short=False, wide=False):
     return bytes([command, len(arguments)]) + encoded
 
 
+class DlpArguments(dict):
+    def __init__(self, command):
+        super().__init__()
+        self.command = command
+
+    def __missing__(self, identifier):
+        raise DlpError(self.command, DlpStatus.ARGUMENT_MISSING)
+
+
 MISLABELLED_REPLIES = {
     DlpCommand.VFS_VOLUME_INFO: DlpCommand.VFS_VOLUME_SIZE,
     DlpCommand.WRITE_RESOURCE: DlpCommand.END_OF_SYNC,
@@ -218,7 +227,7 @@ def decode_response(command, payload):
         raise ValueError(f"reply {reply_command:#x} to command {command:#x}")
     if status:
         raise DlpError(command, status)
-    arguments = {}
+    arguments = DlpArguments(command)
     offset = 4
     for _ in range(count):
         identifier = payload[offset]

@@ -127,6 +127,8 @@ def test_dlp_errors_and_argument_forms():
     with pytest.raises(DlpError) as raised:
         decode_response(DlpCommand.READ_DB_LIST, bytes.fromhex("96000005"))
     assert raised.value.status == DlpStatus.NOT_FOUND
+    with pytest.raises(DlpError, match="read_resource: argument missing"):
+        decode_response(DlpCommand.READ_RESOURCE, bytes.fromhex("a3000000"))[0x20]
     long_data = bytes(300)
     request = encode_request(0x21, [b"\x01", long_data])
     assert request[:5] == bytes.fromhex("2102200101") and request[5:9] == bytes.fromhex("a100012c")
@@ -180,14 +182,14 @@ def database_entry(name, kind, creator, attributes, index):
 def test_backup_reads_each_database(run, tmp_path):
     memo = [(0x111111, 0x40, 1, b"First memo\0"), (0x111112, 0x10, 0, b"Private\0")]
     entries = (database_entry("MemoDB", "DATA", "memo", 0x0008, 0) + database_entry("Saved Preferences", "sprf", "psys", 0x0001, 1)
-               + database_entry("Giraffe", "appl", "Gira", 0x0001, 2))
+               + database_entry("J9 MIDP Bundle", "J9cl", "J9MS", 0x0009, 2) + database_entry("Giraffe", "appl", "Gira", 0x0001, 3))
 
     def open_database(payload):
         name = payload[6:-1].decode()
-        return bytes.fromhex("970100002001") + bytes([{"MemoDB": 1, "Giraffe": 2}[name]])
+        return bytes.fromhex("970100002001") + bytes([{"MemoDB": 1, "Giraffe": 2, "J9 MIDP Bundle": 3}[name]])
 
     def record_count(payload):
-        return bytes.fromhex("ab0100002002") + struct.pack(">H", {1: len(memo), 2: 1}[payload[4]])
+        return bytes.fromhex("ab0100002002") + struct.pack(">H", {1: len(memo), 2: 1, 3: 1}[payload[4]])
 
     def read_record(payload):
         index = struct.unpack(">H", payload[6:8])[0]
@@ -196,12 +198,14 @@ def test_backup_reads_each_database(run, tmp_path):
         return bytes.fromhex("a0010000") + bytes([0x20, len(body)]) + body
 
     def read_resource(payload):
+        if payload[4] == 3:
+            return bytes.fromhex("a3000000")
         body = struct.pack(">4sHHH", b"code", 0, 0, 2) + b"\x4e\x75"
         return bytes.fromhex("a3010000") + bytes([0x20, len(body)]) + body
 
     handheld = FakeHandheld(m500_replies())
     handheld.replies.update({
-        0x16: database_list_reply(entries, 3, 2, False),
+        0x16: database_list_reply(entries, 4, 3, False),
         0x17: open_database,
         0x2B: record_count,
         0x1B: bytes.fromhex("9b0100002004") + b"\0\x02AB",
@@ -218,6 +222,7 @@ def test_backup_reads_each_database(run, tmp_path):
 
     result = run(scenario)
     assert result.written == [("MemoDB.PDB", 2), ("Giraffe.PRC", 1)] and result.skipped == ["Saved Preferences"]
+    assert result.failed == [("J9 MIDP Bundle", "read_resource: argument missing")]
     memo_file = read_pdb((tmp_path / "MemoDB.PDB").read_bytes())
     assert memo_file.app_info == b"AB" and memo_file.sort_info == b""
     assert [(record.unique_id, record.attributes, record.data) for record in memo_file.records] == [
