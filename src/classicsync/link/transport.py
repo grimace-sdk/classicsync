@@ -29,6 +29,9 @@ class Transport:
     async def set_dtr(self, active):
         pass
 
+    async def set_flow_control(self, active):
+        pass
+
     @property
     def baud(self):
         return None
@@ -125,6 +128,10 @@ class SerialTransport(Transport):
     async def set_dtr(self, active):
         if self.port:
             self.port.dtr = active
+
+    async def set_flow_control(self, active):
+        if self.port:
+            self.port.rtscts = active
 
     async def close(self):
         self.stopping.set()

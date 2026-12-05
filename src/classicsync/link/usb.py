@@ -1,4 +1,5 @@
 import asyncio
+import errno
 import functools
 import logging
 import threading
@@ -94,7 +95,7 @@ def parse_spec(spec):
         return int(parts[0], 16), int(parts[1], 16)
     attached = attached_devices()
     if not attached:
-        raise OSError("no Windows CE USB device found")
+        raise OSError(errno.ENOENT, "no Windows CE USB device found")
     known = attached[0][1]
     return known.vendor_id, known.product_id
 
@@ -155,7 +156,7 @@ class UsbSerialTransport(Transport):
         except core.NoBackendError as error:
             raise OSError("USB connections need libusb, which was not found (see the README)") from error
         if device is None:
-            raise OSError(f"USB device {vendor_id:04x}:{product_id:04x} is not attached")
+            raise OSError(errno.ENOENT, f"USB device {vendor_id:04x}:{product_id:04x} is not attached")
         try:
             configuration = device.get_active_configuration()
         except core.USBError:

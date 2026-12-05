@@ -1,3 +1,4 @@
+import asyncio
 import struct
 
 from test_palm_sync import FakePalm, handheld_databases
@@ -131,3 +132,32 @@ def test_an_error_mid_hotsync_still_ends_the_sync_on_the_handheld(run, tmp_path,
     run(lambda: service_for(palm, events)._hotsync(None))
     succeeded, message, _logged = events[-1][1]
     assert not succeeded and "write_user_info" in message and palm.ended == [END_OF_SYNC_OTHER]
+
+
+def test_serial_port_hands_a_connected_handheld_to_a_session(run, monkeypatch):
+    from test_palm_serial import FakeSerialHandheld, serial_replies
+
+    from classicsync.gui.palm import service as service_module
+    from classicsync.palm import PadpLink
+
+    handheld = FakeSerialHandheld(serial_replies())
+    monkeypatch.setattr(service_module, "open_transport", lambda port, baud: handheld)
+    service = PalmService(Settings(), lambda kind, payload: None)
+    handed = []
+
+    async def scenario():
+        service.session_lock = asyncio.Lock()
+
+        async def session(link):
+            handed.append(link)
+            raise asyncio.CancelledError
+        service._run = session
+        try:
+            await service._watch_serial("/dev/ttyS0", 57600)
+        except asyncio.CancelledError:
+            pass
+
+    run(scenario)
+    assert isinstance(handed[0], PadpLink)
+    assert handheld.bauds == [57600]
+    assert service.transport_for(handed[0]) is handheld

@@ -14,11 +14,12 @@ from ..connection.scanner import AUTOBAUD_SPEEDS, DTR_DROP_SECONDS
 from ..i18n import _
 from ..link.transport import open_transport, port_has_baud
 from ..link.pcconnect import DEFAULT_USB_SPEC as PC_CONNECT_USB_SPEC
-from ..link.usb import attached_devices, parse_spec, require_pyusb, usb_available, usb_backend
+from ..link.usb import KNOWN_DEVICES, attached_devices, parse_spec, require_pyusb, usb_available, usb_backend
 from ..pcconnect import PcConnectSession, open_pc_connect_transport
 from ..rapi.structures import datetime_to_filetime
 from ..sync import Partnership
 from ..sync.partners import match_partnership
+from .settings import USE_WINDOWS_CE
 
 log = logging.getLogger("classicsync.gui")
 
@@ -32,6 +33,7 @@ USB_POLL_SECONDS = 0.5
 AUTOBAUD_ATTEMPT_SECONDS = 30.0
 PC_CONNECT_POLL_SECONDS = 1.0
 PC_CONNECT_USB_SETTING = "usb"
+CALLER_POLL_SECONDS = 0.25
 REMOTE_STATUS_WAIT = 30.0
 
 
@@ -42,6 +44,16 @@ def pc_connect_attached():
         return core.find(backend=usb_backend(), idVendor=vendor_id, idProduct=product_id) is not None
     except Exception as error:
         log.info("USB enumeration unavailable: %s", error)
+        return False
+
+
+def found_by_usb_watch(port):
+    vendor_product = port.split(":")[1:]
+    if not port.startswith("usb:") or len(vendor_product) != 2:
+        return False
+    try:
+        return (int(vendor_product[0], 16), int(vendor_product[1], 16)) in KNOWN_DEVICES
+    except ValueError:
         return False
 
 
@@ -180,10 +192,14 @@ class DeviceService:
     def is_network(self):
         return self.desktop is not None and self.desktop is self.network
 
-    def _serial_port(self):
+    def _pc_connect_port(self):
         if self.settings.pcconnect_enabled and self.settings.pcconnect_port not in ("", PC_CONNECT_USB_SETTING):
             return self.settings.pcconnect_port
-        return self.settings.serial_port if self.settings.serial_enabled else ""
+        return ""
+
+    def _serial_ports(self, usb=False):
+        ports = [entry["port"] for entry in self.settings.listening_ports(USE_WINDOWS_CE)]
+        return [port for port in ports if not (usb and found_by_usb_watch(port))]
 
     def is_pc_connect(self, port):
         return port == PC_CONNECT_USB_SPEC or bool(self.settings.pcconnect_port) and port == self.settings.pcconnect_port
@@ -214,7 +230,7 @@ class DeviceService:
     async def _supervise(self):
         while True:
             usb = await self._usb_enabled()
-            if not (self._serial_port() or usb or self.settings.network_enabled):
+            if not (self._pc_connect_port() or self._serial_ports(usb) or usb or self.settings.network_enabled):
                 await self._close_network()
                 self._set_state(STATE_DISABLED)
                 return
@@ -239,7 +255,6 @@ class DeviceService:
             pass
 
     async def _run_next_session(self, usb):
-        serial_port = self._serial_port()
         spec = await self._attached_usb() if usb else None
         if spec:
             await self._run_session(spec)
@@ -250,41 +265,99 @@ class DeviceService:
             watches[asyncio.create_task(self._usb_while_waiting())] = "usb"
         if network:
             watches[asyncio.create_task(network.wait_for_device())] = "network"
-        if not watches:
-            if not serial_port:
-                raise ConnectionError(_("network connections are not available"))
-            await self._run_session(serial_port)
-            return
-        serial_session = None
-        if serial_port:
-            serial_session = asyncio.create_task(self._run_session(serial_port))
+        pc_connect_port = self._pc_connect_port()
+        if pc_connect_port:
+            watches[asyncio.create_task(self._run_session(pc_connect_port))] = "session"
         else:
+            for port in self._serial_ports(usb):
+                watches[asyncio.create_task(self._listen(port))] = "serial"
+        if not watches:
+            raise ConnectionError(_("network connections are not available"))
+        if not pc_connect_port:
             self._set_state(STATE_WAITING)
-        tasks = set(watches) | ({serial_session} if serial_session else set())
         try:
-            done, pending = await asyncio.wait(tasks, return_when=asyncio.FIRST_COMPLETED)
+            done, pending = await asyncio.wait(watches, return_when=asyncio.FIRST_COMPLETED)
         finally:
-            for task in tasks:
+            for task in watches:
                 if not task.done():
                     task.cancel()
-        if serial_session in done:
-            serial_session.result()
-            return
-        if serial_session:
-            try:
-                await serial_session
-            except (asyncio.CancelledError, Exception):
-                pass
-            await self._close_desktop()
         winner = next(task for task in watches if task in done)
-        if watches[winner] == "network":
+        for task in watches:
+            if task is winner:
+                continue
+            try:
+                result = await task
+            except (asyncio.CancelledError, Exception):
+                continue
+            if watches[task] == "serial":
+                await result.close()
+        kind = watches[winner]
+        if kind == "session":
             winner.result()
-            log.info("network device connected; switching from %s", serial_port or "waiting")
+            return
+        if kind == "network":
+            winner.result()
+            log.info("network device connected")
             await self._run_network_session(network)
             return
         await self._close_network()
-        log.info("USB device %s attached; switching from %s", winner.result(), serial_port)
-        await self._run_session(winner.result())
+        if kind == "usb":
+            log.info("USB device %s attached", winner.result())
+            await self._run_session(winner.result())
+            return
+        self.desktop = winner.result()
+        log.info("device calling on %s", self.desktop.transport.name)
+        self._set_state(STATE_CONNECTING)
+        await self._serve_session()
+
+    async def _listen(self, port):
+        reported = None
+        while True:
+            desktop = Desktop(open_transport(port, self._starting_baud(port)), password_provider=self._password_provider,
+                              partnership_policy=self._partnership_policy)
+            try:
+                await desktop.start()
+            except BaseException as error:
+                await self._close_quietly(desktop)
+                if not isinstance(error, OSError):
+                    raise
+                if str(error) != reported:
+                    reported = str(error)
+                    log.info("%s unavailable: %s", port, error)
+                    if error.errno != errno.ENOENT:
+                        self._set_state(STATE_WAITING, error=str(error))
+                await asyncio.sleep(RESTART_SECONDS)
+                continue
+            try:
+                if await self._wait_for_caller(desktop, port):
+                    return desktop
+            except BaseException:
+                await self._close_quietly(desktop)
+                raise
+            await self._close_quietly(desktop)
+
+    async def _close_quietly(self, desktop):
+        try:
+            await desktop.close()
+        except Exception:
+            pass
+
+    async def _wait_for_caller(self, desktop, port):
+        autobaud = None
+        if port_has_baud(port) and not self._fixed_baud(port):
+            autobaud = asyncio.create_task(self._autobaud(desktop))
+        try:
+            while not (desktop.link.handshaken or desktop.device):
+                if desktop.link.finished.done():
+                    return False
+                desktop.device_changed.clear()
+                waiter = asyncio.create_task(desktop.device_changed.wait())
+                await asyncio.wait({waiter, desktop.link.finished}, timeout=CALLER_POLL_SECONDS, return_when=asyncio.FIRST_COMPLETED)
+                waiter.cancel()
+            return True
+        finally:
+            if autobaud:
+                autobaud.cancel()
 
     async def _run_network_session(self, network):
         self.desktop = network
@@ -304,24 +377,21 @@ class DeviceService:
             elif request == REQUEST_CLOSED:
                 log.info("device closed its sync status window")
 
-    def _starting_baud(self):
-        return self.settings.serial_baud or self.settings.last_baud or AUTOBAUD_SPEEDS[0]
+    def _fixed_baud(self, port):
+        return next((entry["baud"] for entry in self.settings.serial_ports if entry["port"] == port), 0)
+
+    def _starting_baud(self, port):
+        return self._fixed_baud(port) or self.settings.last_baud or AUTOBAUD_SPEEDS[0]
 
     async def _run_session(self, port):
         if self.is_pc_connect(port):
             await self._run_pc_connect_session(port)
             return
-        transport = open_transport(port, self._starting_baud())
-        self.desktop = Desktop(transport, password_provider=self._password_provider, partnership_policy=self._partnership_policy)
+        self.desktop = Desktop(open_transport(port, self._starting_baud(port)), password_provider=self._password_provider,
+                               partnership_policy=self._partnership_policy)
         await self.desktop.start()
-        autobaud = None
-        if port_has_baud(port) and not self.settings.serial_baud:
-            autobaud = asyncio.create_task(self._autobaud(transport))
-        try:
-            await self._serve_session()
-        finally:
-            if autobaud:
-                autobaud.cancel()
+        self._set_state(STATE_WAITING)
+        await self._serve_session()
 
     async def _run_pc_connect_session(self, port):
         session = PcConnectSession(open_pc_connect_transport(port))
@@ -357,19 +427,20 @@ class DeviceService:
             except asyncio.TimeoutError:
                 pass
 
-    async def _autobaud(self, transport):
+    async def _autobaud(self, desktop):
+        transport = desktop.transport
         speeds = list(AUTOBAUD_SPEEDS)
         index = speeds.index(transport.baud) if transport.baud in speeds else 0
         while True:
             await asyncio.sleep(AUTOBAUD_ATTEMPT_SECONDS)
-            if self.state != STATE_WAITING or self.desktop.link.handshaken:
+            if desktop.link.handshaken:
                 continue
             index = (index + 1) % len(speeds)
-            log.info("autobaud: trying %d", speeds[index])
+            log.info("autobaud %s: trying %d", transport.name, speeds[index])
             await transport.set_dtr(False)
             await asyncio.sleep(DTR_DROP_SECONDS)
             await transport.set_baud(speeds[index])
-            self.desktop.link.decoder.reset()
+            desktop.link.decoder.reset()
             await transport.set_dtr(True)
 
     async def _serve_session(self):
@@ -379,7 +450,6 @@ class DeviceService:
         except OSError as error:
             log.warning("RAPI proxy unavailable on %s: %s", self.settings.rapi_proxy, error)
         self.desktop.link.add_listener(self._link_event)
-        self._set_state(STATE_WAITING)
         while True:
             self.desktop.device_changed.clear()
             if self.desktop.device:

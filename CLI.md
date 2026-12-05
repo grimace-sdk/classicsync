@@ -137,9 +137,12 @@ classicsync backup-info Backup.stg --files
 
 `palm` commands wait for the HotSync button. Quit the app first if its HotSync Manager is watching the cradle.
 
+USB cradles need nothing extra. For a serial cradle or cable, give the port with `--port`; the handheld calls at 9600 and both sides switch to its fastest speed (up to 115200), or to `--baud`. Lower `--baud` if a long sync stalls.
+
 ```
 classicsync palm info
 classicsync palm install PalmReaderEN.prc TheWizardOfOz.pdb
+classicsync palm info --port /dev/cu.usbserial-1120  # serial cradle; add --baud 57600 to slow down
 classicsync palm install --card TheWizardOfOz.pdb     # into the card folder the handheld uses for .pdb, usually /PALM/Launcher
 classicsync palm ereader Book.epub --install          # Palm Reader book from EPUB, PML, HTML, text, RTF, Word or OpenDocument
 classicsync palm plucker https://example.com --depth 1  # Plucker document from web pages or files

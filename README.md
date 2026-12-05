@@ -44,7 +44,7 @@ On Linux, wxPython has no prebuilt wheel on PyPI; add `--find-links https://extr
 ## Connect your device
 
 1. Plug the device into its cradle or serial cable, and the cable into your computer.
-2. Start ClassicSync. The first time, it opens Connection Settings: pick your port, or click Get Connected to have ClassicSync find the device. Leave the speed on Automatic.
+2. Start ClassicSync. The first time, it opens Connection Settings: pick your port, or click Get Connected to have ClassicSync find the device. Leave the speed on Automatic. To listen on more than one port, or to use a port for a Palm handheld, add the ports in Settings > Serial Ports.
 3. On the device, start the PC connection if it doesn't start by itself. Older devices dial at the speed set in their PC Link or Communications settings; 19200 is the safe default, 115200 is faster.
 
 | Cable | Port to choose |
@@ -54,6 +54,7 @@ On Linux, wxPython has no prebuilt wheel on PyPI; add `--find-links https://extr
 | Infrared | an IR serial port, where your computer has one |
 | An emulator offering its serial port over TCP | `tcp:HOST:PORT` |
 | Casio BE-300 cradle (USB) | Nothing to choose: ClassicSync switches to PC Connect when the BE-300 docks. Explore, install `.cbea` programs and back up the whole flash memory; PIM synchronization is not available. |
+| Palm OS handheld in a serial cradle or cable | Add the port in Settings > Serial Ports with Use for set to Palm, then press the HotSync button. Local Serial in the HotSync Manager menu turns it on and off. From the command line: `--port` (see [CLI.md](CLI.md)). |
 | Palm OS handheld in a USB cradle (m500 series and similar) | Nothing to choose: press the HotSync button. The HotSync Manager icon and Settings > Palm control it; addresses, date book, to do items and memos synchronize, and databases are backed up. |
 | Network card, Wi-Fi or dial-in (CE 2.x and 3.x, after a first sync by cable) | Tick "Allow network" in Connection Settings. See [docs/network-sync.md](docs/network-sync.md). |
 

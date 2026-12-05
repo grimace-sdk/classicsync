@@ -450,7 +450,7 @@ def test_device_service_runs_pc_connect_sessions(run, tmp_path, monkeypatch):
     fake = ThreadedFakeDevice()
     fake.thread.start()
     fake.ready.wait(5)
-    settings = Settings(serial_enabled=False, usb_enabled=False, pcconnect_port=f"tcp:127.0.0.1:{fake.port}", rapi_proxy="127.0.0.1:0")
+    settings = Settings(usb_enabled=False, pcconnect_port=f"tcp:127.0.0.1:{fake.port}", rapi_proxy="127.0.0.1:0")
     states = []
 
     async def scenario():

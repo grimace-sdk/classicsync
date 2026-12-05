@@ -5,8 +5,10 @@ import threading
 from pathlib import Path
 
 from ...i18n import _
+from ...link.transport import open_transport
 from ...link.usb import usb_available
-from ...palm import DlpClient, NetSyncLink, PalmUsbTransport
+from ...palm import DlpClient, NetSyncLink, PadpLink, PalmUsbTransport
+from ...palm.serial import LISTEN_BAUD
 from ...palm.card import CardError, choose_volume, install_to_card
 from ...palm.conduits import BackupConduit
 from ...palm.dlp import END_OF_SYNC_CANCELLED, END_OF_SYNC_OTHER, DlpError
@@ -14,11 +16,13 @@ from ...palm.install import InstallError, install_files, load_installables
 from ...palm.sync import create_palm_partnership, find_palm_partnership, synchronize_handheld
 from ...palm.usb import hotsync_palm
 from ...palm.users import new_identifier, set_user
+from ..settings import USE_PALM
 from .hotsync_log import append_session, conduit_line, stamp
 
 log = logging.getLogger("classicsync.gui.palm")
 
 POLL_SECONDS = 0.5
+SERIAL_RETRY_SECONDS = 3
 END_OF_SYNC_SECONDS = 5
 INSTALL_FOLDER = "Install"
 CARD_INSTALL_FOLDER = "Card"
@@ -47,8 +51,9 @@ class PalmService:
         self.notify = notify
         self.loop = asyncio.new_event_loop()
         self.thread = threading.Thread(target=self._run_loop, name="classicsync-palm", daemon=True)
-        self.watcher = None
+        self.watchers = []
         self.session = None
+        self.session_lock = None
         self.syncing = False
         self.ask_user_name = None
         self.card_listener = None
@@ -79,18 +84,23 @@ class PalmService:
             self.loop.call_soon_threadsafe(self.session.cancel)
 
     async def _stop_watching(self):
-        if self.watcher:
-            self.watcher.cancel()
+        watchers, self.watchers = self.watchers, []
+        for watcher in watchers:
+            watcher.cancel()
+        for watcher in watchers:
             try:
-                await self.watcher
+                await watcher
             except (asyncio.CancelledError, Exception):
                 pass
-            self.watcher = None
 
     async def _restart(self):
         await self._stop_watching()
+        if self.session_lock is None:
+            self.session_lock = asyncio.Lock()
         if self.settings.palm_usb_enabled and await asyncio.to_thread(usb_available):
-            self.watcher = asyncio.create_task(self._watch())
+            self.watchers.append(asyncio.create_task(self._watch()))
+        for entry in self.settings.listening_ports(USE_PALM):
+            self.watchers.append(asyncio.create_task(self._watch_serial(entry["port"], entry["baud"] or None)))
 
     async def _watch(self):
         while True:
@@ -98,6 +108,33 @@ class PalmService:
             if device is None:
                 await asyncio.sleep(POLL_SECONDS)
                 continue
+            await self._run(device)
+            while await asyncio.to_thread(hotsync_palm) is not None:
+                await asyncio.sleep(POLL_SECONDS)
+
+    async def _watch_serial(self, port, baud):
+        reported = None
+        while True:
+            transport = open_transport(port, LISTEN_BAUD)
+            try:
+                await transport.open()
+                link = PadpLink(transport, baud)
+                await link.accept()
+            except asyncio.CancelledError:
+                await transport.close()
+                raise
+            except Exception as error:
+                await transport.close()
+                if str(error) != reported:
+                    reported = str(error)
+                    log.info("serial HotSync on %s: %s", port, error)
+                await asyncio.sleep(SERIAL_RETRY_SECONDS)
+                continue
+            reported = None
+            await self._run(link)
+
+    async def _run(self, device):
+        async with self.session_lock:
             session = self._card_session(device) if self.card_listener else self._hotsync(device)
             self.session = asyncio.create_task(session)
             try:
@@ -108,11 +145,19 @@ class PalmService:
             except Exception as error:
                 log.info("HotSync failed: %s", error)
             self.session = None
-            while await asyncio.to_thread(hotsync_palm) is not None:
-                await asyncio.sleep(POLL_SECONDS)
 
     def transport_for(self, device):
+        if isinstance(device, PadpLink):
+            return device.transport
         return PalmUsbTransport(device)
+
+    async def _connect(self, device, transport):
+        if isinstance(device, PadpLink):
+            return device
+        await transport.open()
+        link = NetSyncLink(transport)
+        await link.accept()
+        return link
 
     def emit(self, kind, payload=None):
         self.notify(kind, payload)
@@ -208,10 +253,7 @@ class PalmService:
         client = None
         self.card_operations = asyncio.Queue()
         try:
-            await transport.open()
-            link = NetSyncLink(transport)
-            await link.accept()
-            client = DlpClient(link)
+            client = DlpClient(await self._connect(device, transport))
             self.emit(EVENT_CARD_CONNECTED, client)
             while self.card_listener:
                 try:
@@ -257,10 +299,7 @@ class PalmService:
         completed = False
         started = stamp()
         try:
-            await transport.open()
-            link = NetSyncLink(transport)
-            await link.accept()
-            client = DlpClient(link)
+            client = DlpClient(await self._connect(device, transport))
             self.emit(EVENT_STATUS, _("Identifying user"))
             user, partnership = await self._identify(client)
             self.emit(EVENT_USER, user.name)

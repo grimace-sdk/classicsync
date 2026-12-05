@@ -1,10 +1,11 @@
 import asyncio
 
 import pytest
+from types import SimpleNamespace
 
 from classicsync.gui import service as service_module
 from classicsync.gui.service import STATE_WAITING, DeviceService
-from classicsync.gui.settings import Settings
+from classicsync.gui.settings import USE_PALM, Settings, port_entry
 
 USB_SPEC = "usb:03f0:2016"
 
@@ -33,8 +34,10 @@ def fake_usb(monkeypatch):
     return fake
 
 
-def make_service(**settings):
-    device_service = DeviceService(Settings(**settings), lambda state, announcement, error: None)
+def make_service(serial_port=None, ports=(), **settings):
+    entries = [port_entry(serial_port)] if serial_port else []
+    entries += [port_entry(port) for port in ports]
+    device_service = DeviceService(Settings(serial_ports=entries, **settings), lambda state, announcement, error: None)
     device_service.sessions = []
 
     async def fake_session(port):
@@ -45,7 +48,41 @@ def make_service(**settings):
         finally:
             device_service.sessions.append(f"closed {port}")
     device_service._run_session = fake_session
+    device_service._listen = fake_session
     return device_service
+
+
+class FakeDesktop:
+    callers = {}
+    opened = []
+    failures = {}
+
+    def __init__(self, transport, **_options):
+        self.port = transport.device
+        self.transport = transport
+        self.closed = False
+
+    async def start(self):
+        if self.port in self.failures:
+            raise self.failures[self.port]
+        self.opened.append(self.port)
+
+    async def close(self):
+        self.closed = True
+
+
+@pytest.fixture
+def fake_desktops(monkeypatch):
+    FakeDesktop.callers, FakeDesktop.opened, FakeDesktop.failures = {}, [], {}
+    monkeypatch.setattr(service_module, "Desktop", FakeDesktop)
+    monkeypatch.setattr(service_module, "open_transport", lambda port, baud: SimpleNamespace(device=port, name=port, baud=baud))
+
+    async def wait_for_caller(service, desktop, port):
+        caller = FakeDesktop.callers.setdefault(port, asyncio.Event())
+        await caller.wait()
+        return True
+    monkeypatch.setattr(DeviceService, "_wait_for_caller", wait_for_caller)
+    return FakeDesktop
 
 
 async def wait_until(condition):
@@ -67,7 +104,7 @@ def test_usb_device_replaces_a_waiting_serial_session(run, fake_usb):
 
 def test_usb_only_waits_for_a_device(run, fake_usb):
     async def scenario():
-        device_service = make_service(serial_enabled=False)
+        device_service = make_service()
         supervisor = asyncio.create_task(device_service._supervise())
         await wait_until(lambda: fake_usb.scans > 3)
         assert device_service.sessions == []
@@ -103,19 +140,67 @@ def test_missing_libusb_falls_back_to_serial(run, fake_usb):
     run(scenario)
 
 
-def test_missing_serial_adapter_is_not_an_error_while_usb_is_enabled(run, fake_usb):
+def test_missing_serial_adapter_is_not_an_error_while_usb_is_enabled(run, fake_usb, fake_desktops):
     async def scenario():
+        fake_desktops.failures["/dev/cu.usbserial-110"] = OSError(2, "could not open port /dev/cu.usbserial-110: [Errno 2]")
         device_service = make_service(serial_port="/dev/cu.usbserial-110")
+        del device_service._listen
         states = []
         device_service.notify = lambda state, announcement, error: states.append((state, error))
-
-        async def missing_port(port):
-            raise OSError(2, f"could not open port {port}: [Errno 2]")
-        device_service._run_session = missing_port
         supervisor = asyncio.create_task(device_service._supervise())
-        await wait_until(lambda: len(states) >= 2)
+        await wait_until(lambda: states)
+        await asyncio.sleep(0.2)
         supervisor.cancel()
         assert all(error is None for state, error in states)
+    run(scenario)
+
+
+def test_first_port_to_be_called_wins_and_the_others_close(run, fake_usb, fake_desktops):
+    async def scenario():
+        device_service = make_service(ports=["/dev/ttyS0", "/dev/ttyS1"], usb_enabled=False)
+        del device_service._listen
+        served = []
+
+        async def serve():
+            served.append(device_service.desktop.port)
+            await asyncio.Event().wait()
+        device_service._serve_session = serve
+        supervisor = asyncio.create_task(device_service._supervise())
+        await wait_until(lambda: sorted(fake_desktops.opened) == ["/dev/ttyS0", "/dev/ttyS1"])
+        fake_desktops.callers["/dev/ttyS1"].set()
+        await wait_until(lambda: served)
+        supervisor.cancel()
+        assert served == ["/dev/ttyS1"]
+    run(scenario)
+
+
+def test_a_missing_port_waits_quietly_beside_the_others(run, fake_usb, fake_desktops):
+    monkeypatch_errors = {"usb:07cf:2002": OSError(2, "USB device 07cf:2002 is not attached"),
+                          "/dev/ttyS9": OSError(13, "could not open port /dev/ttyS9: permission denied")}
+
+    async def scenario():
+        fake_desktops.failures.update(monkeypatch_errors)
+        device_service = make_service(ports=["usb:07cf:2002", "/dev/ttyS9", "/dev/ttyS0"], usb_enabled=False)
+        del device_service._listen
+        errors = []
+        device_service.notify = lambda state, announcement, error: errors.append(error)
+        supervisor = asyncio.create_task(device_service._supervise())
+        await wait_until(lambda: fake_desktops.opened == ["/dev/ttyS0"])
+        await asyncio.sleep(0.2)
+        supervisor.cancel()
+        assert [error for error in errors if error] == ["[Errno 13] could not open port /dev/ttyS9: permission denied"]
+    run(scenario)
+
+
+def test_palm_ports_are_left_alone(run, fake_usb):
+    async def scenario():
+        device_service = make_service(serial_port="/dev/ttyS0", usb_enabled=False)
+        device_service.settings.serial_ports.append(port_entry("/dev/ttyS1", use=USE_PALM))
+        supervisor = asyncio.create_task(device_service._supervise())
+        await wait_until(lambda: device_service.sessions)
+        await asyncio.sleep(0.05)
+        supervisor.cancel()
+        assert device_service.sessions == ["/dev/ttyS0"]
     run(scenario)
 
 
@@ -159,7 +244,7 @@ def test_network_device_replaces_a_waiting_serial_session(run, fake_usb):
 
 def test_network_only_waits_for_a_device(run, fake_usb):
     async def scenario():
-        device_service = make_service(serial_enabled=False, usb_enabled=False, network_enabled=True)
+        device_service = make_service(usb_enabled=False, network_enabled=True)
         network = FakeNetwork()
         with_fake_network(device_service, network)
         supervisor = asyncio.create_task(device_service._supervise())
@@ -173,7 +258,7 @@ def test_network_only_waits_for_a_device(run, fake_usb):
 
 def test_unavailable_network_alone_is_reported(run, fake_usb):
     async def scenario():
-        device_service = make_service(serial_enabled=False, usb_enabled=False, network_enabled=True)
+        device_service = make_service(usb_enabled=False, network_enabled=True)
         errors = []
         device_service.notify = lambda state, announcement, error: errors.append(error)
 
@@ -209,4 +294,15 @@ def test_gui_sync_reports_to_a_remote_device(run):
         assert await asyncio.wait_for(reader.readexactly(len(expected)), 5) == expected
         writer.close()
         status.close()
+    run(scenario)
+
+
+def test_known_usb_cradles_in_the_port_list_are_left_to_the_usb_watch(run, fake_usb):
+    async def scenario():
+        device_service = make_service(ports=["usb:07cf:2002", "usb:1234:5678", "/dev/ttyS0"])
+        supervisor = asyncio.create_task(device_service._supervise())
+        await wait_until(lambda: len(device_service.sessions) == 2)
+        await asyncio.sleep(0.05)
+        supervisor.cancel()
+        assert sorted(device_service.sessions) == ["/dev/ttyS0", "usb:1234:5678"]
     run(scenario)

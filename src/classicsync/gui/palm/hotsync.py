@@ -7,6 +7,7 @@ from ...palm.sync import palm_partnerships
 from ..branding import about_headline, palm_disclaimer, rebrand, title
 from ..common.artwork import Artwork, draw_sync_badge, drawn_icon
 from ..common.layout import dialog_size, place
+from ..settings import USE_PALM
 from .hotsync_log import read_log
 from .service import (
     EVENT_CARD_CLOSED, EVENT_CARD_CONNECTED, EVENT_FINISHED, EVENT_STAGE, EVENT_STARTED, EVENT_STATUS, EVENT_USER, STAGE_CONNECTING, STAGE_IDENTIFIED, STAGE_SYNCHRONIZING,
@@ -216,7 +217,10 @@ class HotSyncTray(wx.adv.TaskBarIcon):
     def CreatePopupMenu(self):
         settings = self.manager.settings
         menu = wx.Menu()
-        menu.AppendCheckItem(ID_LOCAL_SERIAL, _("&Local Serial")).Enable(False)
+        palm_ports = [entry for entry in settings.serial_ports if entry["use"] == USE_PALM]
+        local_serial = menu.AppendCheckItem(ID_LOCAL_SERIAL, _("&Local Serial"))
+        local_serial.Enable(bool(palm_ports))
+        local_serial.Check(any(entry["enabled"] for entry in palm_ports))
         menu.AppendCheckItem(ID_LOCAL_USB, _("Local &USB")).Check(settings.palm_usb_enabled)
         menu.AppendCheckItem(ID_MODEM, _("&Modem")).Enable(False)
         menu.AppendCheckItem(ID_NETWORK, _("&Network")).Enable(False)
@@ -239,6 +243,8 @@ class HotSyncTray(wx.adv.TaskBarIcon):
         identifier = event.GetId()
         if identifier == ID_LOCAL_USB:
             self.manager.toggle_usb()
+        elif identifier == ID_LOCAL_SERIAL:
+            self.manager.toggle_serial()
         elif identifier == ID_SETUP:
             self.manager.show_setup()
         elif identifier == ID_VIEW_LOG:
@@ -275,7 +281,8 @@ class HotSyncManager:
             self.progress = None
 
     def apply_tray_setting(self):
-        wanted = self.settings.show_hotsync_tray and self.settings.palm_usb_enabled and wx.adv.TaskBarIcon.IsAvailable()
+        palm_serial = any(entry["use"] == USE_PALM for entry in self.settings.serial_ports)
+        wanted = self.settings.show_hotsync_tray and (self.settings.palm_usb_enabled or palm_serial) and wx.adv.TaskBarIcon.IsAvailable()
         if wanted and not self.tray:
             self.tray = HotSyncTray(self)
         elif not wanted and self.tray:
@@ -288,6 +295,14 @@ class HotSyncManager:
         self.settings.save()
         self.service.restart()
         self.apply_tray_setting()
+
+    def toggle_serial(self):
+        palm_ports = [entry for entry in self.settings.serial_ports if entry["use"] == USE_PALM]
+        enabled = not any(entry["enabled"] for entry in palm_ports)
+        for entry in palm_ports:
+            entry["enabled"] = enabled
+        self.settings.save()
+        self.service.restart()
 
     def on_event(self, kind, payload):
         if kind in (EVENT_CARD_CONNECTED, EVENT_CARD_CLOSED):
