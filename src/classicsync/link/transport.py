@@ -172,6 +172,24 @@ class MemoryTransport(Transport):
             self.peer.queue.put_nowait(b"")
 
 
+class OpenedTransport:
+    def __init__(self, transport, received=b""):
+        self.transport = transport
+        self.received = bytes(received)
+
+    def __getattr__(self, name):
+        return getattr(self.transport, name)
+
+    async def open(self):
+        pass
+
+    async def read(self):
+        if self.received:
+            data, self.received = self.received, b""
+            return data
+        return await self.transport.read()
+
+
 def port_has_baud(spec):
     return not (spec.startswith("tcp:") or spec == "usb" or spec.startswith("usb:"))
 

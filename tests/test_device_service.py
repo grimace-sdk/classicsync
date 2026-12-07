@@ -29,6 +29,7 @@ def fake_usb(monkeypatch):
     fake = FakeUsb()
     monkeypatch.setattr(service_module, "usb_available", fake.usb_available)
     monkeypatch.setattr(service_module, "attached_devices", fake.attached_devices)
+    monkeypatch.setattr(service_module, "pc_connect_attached", lambda: False)
     monkeypatch.setattr(service_module, "USB_POLL_SECONDS", 0.01)
     monkeypatch.setattr(service_module, "RESTART_SECONDS", 0.05)
     return fake
@@ -305,4 +306,98 @@ def test_known_usb_cradles_in_the_port_list_are_left_to_the_usb_watch(run, fake_
         await asyncio.sleep(0.05)
         supervisor.cancel()
         assert sorted(device_service.sessions) == ["/dev/ttyS0", "usb:1234:5678"]
+    run(scenario)
+
+
+class SharedCasioUsb:
+    def __init__(self, calls):
+        self.calls = calls
+        self.coalesce_writes = False
+        self.queue = asyncio.Queue()
+        self.opened = False
+        self.closed = False
+        if calls:
+            self.queue.put_nowait(b"CLI")
+            self.queue.put_nowait(b"ENT")
+
+    async def open(self):
+        self.opened = True
+
+    async def read(self):
+        return await self.queue.get()
+
+    async def close(self):
+        self.closed = True
+
+
+@pytest.fixture
+def shared_casio_usb(monkeypatch):
+    sessions = SimpleNamespace(transports=[], desktops=[], pc_connect=[])
+
+    def open_shared(port, calls):
+        transport = SharedCasioUsb(calls)
+        sessions.transports.append(transport)
+        return transport
+
+    class RecordingDesktop:
+        def __init__(self, transport, **_options):
+            self.transport = transport
+            sessions.desktops.append(self)
+
+        async def start(self):
+            await self.transport.open()
+
+    async def serve_session(service):
+        pass
+
+    async def run_pc_connect_session(service, port):
+        sessions.pc_connect.append(port)
+
+    monkeypatch.setattr(service_module, "SHARED_USB_LISTEN_SECONDS", 0.05)
+    def open_plain(port, baud):
+        transport = SharedCasioUsb(calls=False)
+        transport.device = port
+        return transport
+
+    monkeypatch.setattr(service_module, "Desktop", RecordingDesktop)
+    monkeypatch.setattr(service_module, "open_transport", open_plain)
+    monkeypatch.setattr(DeviceService, "_serve_session", serve_session)
+    monkeypatch.setattr(DeviceService, "_run_pc_connect_session", run_pc_connect_session)
+    sessions.use = lambda calls: monkeypatch.setattr(service_module, "open_pc_connect_transport", lambda port: open_shared(port, calls))
+    return sessions
+
+
+def test_casio_usb_device_that_calls_with_activesync_gets_an_activesync_session(run, shared_casio_usb):
+    async def scenario():
+        shared_casio_usb.use(calls=True)
+        device_service = DeviceService(Settings(), lambda state, announcement, error: None)
+        await device_service._run_session("usb:07cf:2002")
+        transport, = shared_casio_usb.transports
+        desktop, = shared_casio_usb.desktops
+        assert shared_casio_usb.pc_connect == []
+        assert not transport.closed and transport.coalesce_writes
+        assert await desktop.transport.read() == b"CLIENT"
+    run(scenario)
+
+
+def test_silent_casio_usb_device_gets_a_pc_connect_session(run, shared_casio_usb):
+    async def scenario():
+        shared_casio_usb.use(calls=False)
+        device_service = DeviceService(Settings(), lambda state, announcement, error: None)
+        await device_service._run_session("usb:07cf:2002")
+        transport, = shared_casio_usb.transports
+        assert transport.closed
+        assert shared_casio_usb.desktops == []
+        assert shared_casio_usb.pc_connect == ["usb:07cf:2002"]
+    run(scenario)
+
+
+def test_casio_usb_device_is_activesync_when_pc_connect_is_off(run, shared_casio_usb):
+    async def scenario():
+        shared_casio_usb.use(calls=False)
+        device_service = DeviceService(Settings(pcconnect_enabled=False), lambda state, announcement, error: None)
+        await device_service._run_session("usb:07cf:2002")
+        desktop, = shared_casio_usb.desktops
+        assert shared_casio_usb.transports == [] and shared_casio_usb.pc_connect == []
+        assert desktop.transport.device == "usb:07cf:2002"
     run(scenario)

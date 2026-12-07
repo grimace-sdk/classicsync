@@ -50,7 +50,7 @@ On Linux, wxPython has no prebuilt wheel on PyPI; add `--find-links https://extr
 | Cable | Port to choose |
 | --- | --- |
 | Serial cable or serial cradle | the serial port (`COM1`, `/dev/ttyUSB0`, `/dev/cu.usbserial-...`) |
-| USB cradle (iPAQ, Jornada, Cassiopeia E-series) | Nothing to choose: with "Allow USB connection" ticked (the default), ClassicSync connects as soon as a known cradle appears, alongside the serial port. On Windows the cradle first needs the WinUSB driver (install it with Zadig). On Linux the cradle may instead appear as `/dev/ttyUSB0`; choose that port. Tested with an HP Jornada 720 USB dock on macOS. |
+| USB cradle (iPAQ, Jornada, Cassiopeia E-series) | Nothing to choose: with "Allow USB connection" ticked (the default), ClassicSync connects as soon as a known cradle appears, alongside the serial port. On Windows the cradle first needs the WinUSB driver (install it with Zadig). On Linux the cradle may instead appear as `/dev/ttyUSB0`; choose that port. Tested with an HP Jornada 720 USB dock and a Casio EM-500 cradle on macOS. |
 | Infrared | an IR serial port, where your computer has one |
 | An emulator offering its serial port over TCP | `tcp:HOST:PORT` |
 | Casio BE-300 cradle (USB) | Nothing to choose: ClassicSync switches to PC Connect when the BE-300 docks. Explore, install `.cbea` programs and back up the whole flash memory; PIM synchronization is not available. |

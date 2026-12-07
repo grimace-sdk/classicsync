@@ -12,7 +12,8 @@ from ..connection.status_channel import (
 )
 from ..connection.scanner import AUTOBAUD_SPEEDS, DTR_DROP_SECONDS
 from ..i18n import _
-from ..link.transport import open_transport, port_has_baud
+from ..link.ppp import HANDSHAKE_REQUEST
+from ..link.transport import OpenedTransport, open_transport, port_has_baud
 from ..link.pcconnect import DEFAULT_USB_SPEC as PC_CONNECT_USB_SPEC
 from ..link.usb import KNOWN_DEVICES, attached_devices, parse_spec, require_pyusb, usb_available, usb_backend
 from ..pcconnect import PcConnectSession, open_pc_connect_transport
@@ -32,6 +33,7 @@ RESTART_SECONDS = 3.0
 USB_POLL_SECONDS = 0.5
 AUTOBAUD_ATTEMPT_SECONDS = 30.0
 PC_CONNECT_POLL_SECONDS = 1.0
+SHARED_USB_LISTEN_SECONDS = 2.0
 PC_CONNECT_USB_SETTING = "usb"
 CALLER_POLL_SECONDS = 0.25
 REMOTE_STATUS_WAIT = 30.0
@@ -202,7 +204,7 @@ class DeviceService:
         return [port for port in ports if not (usb and found_by_usb_watch(port))]
 
     def is_pc_connect(self, port):
-        return port == PC_CONNECT_USB_SPEC or bool(self.settings.pcconnect_port) and port == self.settings.pcconnect_port
+        return bool(self.settings.pcconnect_port) and port == self.settings.pcconnect_port
 
     async def _usb_enabled(self):
         if not self.settings.usb_enabled:
@@ -387,11 +389,39 @@ class DeviceService:
         if self.is_pc_connect(port):
             await self._run_pc_connect_session(port)
             return
-        self.desktop = Desktop(open_transport(port, self._starting_baud(port)), password_provider=self._password_provider,
-                               partnership_policy=self._partnership_policy)
+        if port == PC_CONNECT_USB_SPEC and self.settings.pcconnect_enabled:
+            transport = await self._listen_for_activesync(port)
+            if transport is None:
+                await self._run_pc_connect_session(port)
+                return
+        else:
+            transport = open_transport(port, self._starting_baud(port))
+        self.desktop = Desktop(transport, password_provider=self._password_provider, partnership_policy=self._partnership_policy)
         await self.desktop.start()
         self._set_state(STATE_WAITING)
         await self._serve_session()
+
+    async def _listen_for_activesync(self, port):
+        transport = open_pc_connect_transport(port)
+        await transport.open()
+        received = bytearray()
+        loop = asyncio.get_running_loop()
+        deadline = loop.time() + SHARED_USB_LISTEN_SECONDS
+        try:
+            while HANDSHAKE_REQUEST not in received:
+                data = await asyncio.wait_for(transport.read(), max(0.0, deadline - loop.time()))
+                if not data:
+                    raise OSError(errno.ENOENT, f"USB device {port} went away")
+                received += data
+        except asyncio.TimeoutError:
+            await transport.close()
+            return None
+        except BaseException:
+            await transport.close()
+            raise
+        log.info("%s called with ActiveSync", port)
+        transport.coalesce_writes = True
+        return OpenedTransport(transport, received)
 
     async def _run_pc_connect_session(self, port):
         session = PcConnectSession(open_pc_connect_transport(port))
